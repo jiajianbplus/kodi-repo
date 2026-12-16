@@ -1,0 +1,20 @@
+<addon id="script.bilitv" name="哔哩哔哩 · BiliTV" version="0.3.4" provider-name="点">
+<requires>
+<import addon="xbmc.python" version="3.0.0"/>
+<import addon="script.module.qrcode"/>
+
+<import addon="inputstream.adaptive" optional="true"/>
+</requires>
+
+<extension point="xbmc.python.script" library="main.py"><provides>video executable</provides></extension>
+<extension point="xbmc.service" library="guard.py"/>
+<extension point="xbmc.addon.metadata">
+    <summary lang="zh_CN">用遥控器浏览哔哩哔哩，支持扫码登录、分集、弹幕和本机续播。</summary>
+    <description lang="zh_CN">独立全屏界面，提供推荐、热门、分区、搜索、动态、收藏、稍后再看、历史、直播和番剧。画质取决于片源和账号权限。高清播放期间会临时停用 FastVFS，结束后恢复。非官方插件。
+        致谢：本插件由「.大佬」开发维护，感谢分享。</description>
+    <summary lang="en_GB">BiliTV for Kodi</summary>
+    <description lang="en_GB">Unofficial full-screen Bilibili client with QR sign-in, live streams, timed comments and local resume. Temporarily suspends FastVFS for adaptive playback.</description>
+    <platform>all</platform>
+    <assets><icon>icon.png</icon></assets>
+</extension>
+</addon>

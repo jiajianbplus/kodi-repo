@@ -1,0 +1,13 @@
+#!/bin/sh
+
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2023-present Team LibreELEC (https://libreelec.tv)
+
+. /etc/profile
+
+oe_setup_addon service.clouddrive2
+
+chmod a+x "$ADDON_DIR/bin/clouddrive" "$ADDON_DIR/bin/update.sh" "$ADDON_DIR/libexec/fusermount3" || exit 1
+export PATH="$PATH:$ADDON_DIR/libexec"
+cd "$ADDON_DIR/bin" || exit 1
+exec "$ADDON_DIR/bin/clouddrive"
