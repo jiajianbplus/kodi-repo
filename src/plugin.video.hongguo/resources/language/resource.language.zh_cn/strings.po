@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#30010"
+msgid "Playback"
+msgstr "播放"
+
+msgctxt "#30011"
+msgid "Preferred maximum quality"
+msgstr "优先清晰度上限（以片源提供为准）"
+
+msgctxt "#30012"
+msgid "480P"
+msgstr "480P"
+
+msgctxt "#30013"
+msgid "720P"
+msgstr "720P"
+
+msgctxt "#30014"
+msgid "1080P"
+msgstr "1080P"
+
+msgctxt "#30015"
+msgid "Resume unfinished episodes automatically"
+msgstr "自动续播未看完的单集"
+
+msgctxt "#30016"
+msgid "Episodes per group"
+msgstr "每组选集数量"
+
+msgctxt "#30017"
+msgid "20 episodes"
+msgstr "20 集"
+
+msgctxt "#30018"
+msgid "50 episodes"
+msgstr "50 集"
+
+msgctxt "#30019"
+msgid "100 episodes"
+msgstr "100 集"
+
+msgctxt "#30020"
+msgid "Network"
+msgstr "网络"
+
+msgctxt "#30021"
+msgid "Network timeout (seconds)"
+msgstr "单次网络读取超时（秒）"
+
+msgctxt "#30022"
+msgid "Diagnostic logging (no stream URLs or keys)"
+msgstr "诊断日志（不记录播放地址、签名或密钥）"
+
+msgctxt "#30030"
+msgid "Cache"
+msgstr "缓存"
+
+msgctxt "#30031"
+msgid "Cache home and search pages for (minutes)"
+msgstr "首页与搜索结果缓存时长（分钟）"
+
+msgctxt "#30032"
+msgid "Off"
+msgstr "关闭"
+
+msgctxt "#30033"
+msgid "2 minutes"
+msgstr "2 分钟"
+
+msgctxt "#30034"
+msgid "5 minutes"
+msgstr "5 分钟"
+
+msgctxt "#30035"
+msgid "10 minutes"
+msgstr "10 分钟"
+
+msgctxt "#30036"
+msgid "20 minutes"
+msgstr "20 分钟"
+
+msgctxt "#30040"
+msgid "Video display mode"
+msgstr "视频显示方式"
+
+msgctxt "#30041"
+msgid "Complete (no crop; portrait shows side bars)"
+msgstr "完整显示（不裁剪，竖屏两侧留黑）"
+
+msgctxt "#30042"
+msgid "Fill screen (may crop)"
+msgstr "填充全屏（可能被裁剪）"
+
+msgctxt "#30043"
+msgid "Stretch to fill (may distort)"
+msgstr "拉伸铺满（可能变形）"
+
+msgctxt "#30044"
+msgid "Ask before resuming"
+msgstr "续播前弹出选择框"
+
+msgctxt "#30045"
+msgid "When on, a half-watched episode starts where you left off. Turn off to always start from the beginning. (The 'Ask before resuming' option below can still show a confirmation first.)"
+msgstr "开启后，未看完的单集会从上次进度接着播；关闭则每次都从头播放。（下方“续播前弹出选择框”可改为先询问再决定。）"
+
+msgctxt "#30046"
+msgid "Off by default: like the phone app, it resumes immediately so playback starts at once. Turn on to pop a 'continue / restart' choice before playing."
+msgstr "默认关闭：像手机 App 一样直接接着播，起播最快；开启后会在播放前弹出“继续/从头”选择框。"
+
+msgctxt "#30047"
+msgid "How long a single network read may take. Larger is more tolerant of a slow station but makes a dead address fail later. The resolve step also has its own short budget, so this mainly affects lists and playback data."
+msgstr "单次网络读取的最长等待时间。调大对慢速站源更宽容，但失效地址也会更晚才失败。解析播放地址另有独立的短预算，所以此值主要影响列表与播放数据读取。"
+
+msgctxt "#30048"
+msgid "Danmaku subtitles (弹幕字幕)"
+msgstr "弹幕字幕"
+
+msgctxt "#30049"
+msgid "Off by default. When on, each episode overlays flying bullet comments via a generated ASS subtitle track. Comments come from the upstream danmaku service and may be unavailable for some episodes."
+msgstr "默认关闭。开启后，每集通过自动生成的 ASS 字幕轨道叠加飞行弹幕。弹幕来自上游弹幕服务，部分剧集可能暂无弹幕。"
+
+msgctxt "#30050"
+msgid "Original size (no scaling; may crop)"
+msgstr "原始尺寸（不缩放；可能被裁剪）"
+
+msgctxt "#30051"
+msgid "Portrait episodes always play in the complete mode so they are never stretched or cropped; the other modes only apply to landscape content."
+msgstr "竖屏剧集始终按「完整显示」播放，避免被拉伸或裁剪；其余模式只对横屏内容生效。"
+
+msgctxt "#30060"
+msgid "代理服务器"
+msgstr "代理服务器"
+
+msgctxt "#30061"
+msgid "部分站源（黄果、黄豆）对大陆 IP 做了网络层封锁，直连会握手后立即断开。填写一个 HTTP 代理即可让这些请求经代理转发，例如 http://192.168.0.191:18080。留空表示直连。改完立即生效，无需重启。"
+msgstr "部分站源（黄果、黄豆）对大陆 IP 做了网络层封锁，直连会握手后立即断开。填写一个 HTTP 代理即可让这些请求经代理转发，例如 http://192.168.0.191:18080。留空表示直连。改完立即生效，无需重启。"

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings version="1">
+  <section id="plugin.video.hongguo">
+    <category id="playback" label="30010">
+      <group id="1">
+        <setting id="max_quality" type="integer" label="30011">
+          <level>0</level><default>1080</default>
+          <constraints><options><option label="30012">480</option><option label="30013">720</option><option label="30014">1080</option></options></constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="resume" type="boolean" label="30015" help="30045">
+          <level>0</level><default>true</default><control type="toggle"/>
+        </setting>
+        <setting id="resume_ask" type="boolean" label="30044" help="30046">
+          <level>0</level><default>false</default>
+          <dependencies><dependency type="enable" setting="resume">true</dependency></dependencies>
+          <control type="toggle"/>
+        </setting>
+        <setting id="group_size" type="integer" label="30016">
+          <level>0</level><default>50</default>
+          <constraints><options><option label="30017">20</option><option label="30018">50</option><option label="30019">100</option></options></constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="video_fit" type="string" label="30040" help="30051">
+          <level>0</level><default>normal</default>
+          <constraints>
+            <options>
+              <option label="30041">normal</option>
+              <option label="30042">zoom</option>
+              <option label="30043">stretch</option>
+              <option label="30050">original</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="danmaku" type="boolean" label="30048" help="30049">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+      </group>
+    </category>
+    <category id="network" label="30020">
+      <group id="2">
+        <setting id="timeout" type="integer" label="30021" help="30047">
+          <level>0</level><default>12</default>
+          <constraints><minimum>10</minimum><step>5</step><maximum>45</maximum></constraints>
+          <control type="spinner" format="integer"/>
+        </setting>
+        <setting id="debug" type="boolean" label="30022">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="proxy_url" type="string" label="30060" help="30061">
+          <level>0</level><default></default>
+          <constraints><allowempty>true</allowempty></constraints>
+          <control type="edit" format="string"><heading>30060</heading></control>
+        </setting>
+      </group>
+    </category>
+    <category id="cache" label="30030">
+      <group id="3">
+        <setting id="home_cache_ttl" type="integer" label="30031">
+          <level>0</level><default>5</default>
+          <constraints><options><option label="30032">0</option><option label="30033">2</option><option label="30034">5</option><option label="30035">10</option><option label="30036">20</option></options></constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>
