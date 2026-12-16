@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.jiajianbplus" name="My Kodi Repo" version="1.0.1" provider-name="jiajianbplus">
+<addon id="repository.jiajianbplus" name="My Kodi Repo" version="1.0.2" provider-name="jiajianbplus">
     <extension point="xbmc.addon.repository" name="My Kodi Repo">
         <!-- 主源：gh-proxy 加速 raw（dist 分支），国内实测 1.7s，清单缓存仅 60 秒 -->
         <dir>

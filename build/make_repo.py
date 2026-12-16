@@ -171,12 +171,10 @@ def build(src: Path, out: Path, clean: bool, check: bool) -> int:
         #   if (!CDirectory::GetDirectory(...) || items.Size() != 1 || !items[0]->m_bIsFolder)
         # 也就是说 addon.xml 必须位于 <addonid>/ 这一层之下，裸露在根会报
         # 「installing addon failed - itemsize: N, first item is folder: false」。
-        # 官方镜像 mirrors.kodi.tv 的包同样是这个结构。
+        # 注意：不要额外写 <addonid>/ 这个目录条目，主流打包工具（以及能在 Kodi 上
+        # 正常安装的第三方仓库包）都不写，顶层目录由文件路径推断出来。
         top = f"{addon_id}/"
         with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-            zi = zipfile.ZipInfo(top)
-            zi.external_attr = (0o755 << 16) | 0x10  # 标记为目录
-            zf.writestr(zi, b"")
             for rel in files:
                 zf.write(addon_dir / rel, arcname=top + rel.as_posix())
 
