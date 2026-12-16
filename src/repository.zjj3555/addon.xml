@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.zjj3555" name="My Kodi Repo" version="1.0.0" provider-name="zjj3555">
+    <extension point="xbmc.addon.repository" name="My Kodi Repo">
+        <dir>
+            <!-- 三行 URL 换成你自己的实际地址，必须能被 Kodi 直接 HTTP GET 到 -->
+            <info compressed="false">https://zjj3555.github.io/kodi-repo/addons.xml</info>
+            <checksum>https://zjj3555.github.io/kodi-repo/addons.xml.md5</checksum>
+            <datadir zip="true">https://zjj3555.github.io/kodi-repo/zips</datadir>
+        </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">My personal Kodi add-on repository</summary>
+        <summary lang="zh_CN">我的 Kodi 插件仓库</summary>
+        <description lang="en_GB">Self-hosted repository for my own add-ons, auto-updated.</description>
+        <description lang="zh_CN">自建插件仓库，存放我自己开发的插件，支持自动检查更新。</description>
+        <platform>all</platform>
+        <license>GPL-2.0-only</license>
+        <source>https://github.com/zjj3555/kodi-repo</source>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>
