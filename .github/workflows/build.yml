@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -44,6 +44,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+
+      # 额外把产物推到一个孤立的 dist 分支，解锁 raw 直链与各类 GitHub 加速站。
+      # raw 地址形如：
+      #   https://raw.githubusercontent.com/<owner>/<repo>/dist/addons.xml
+      # 加速后形如：
+      #   https://gh-proxy.com/https://raw.githubusercontent.com/<owner>/<repo>/dist/addons.xml
+      - name: 发布 dist 分支
+        run: |
+          cd docs
+          git init -q -b dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "dist: ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" dist
 
   deploy:
     needs: build
