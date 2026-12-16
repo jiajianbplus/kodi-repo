@@ -7,7 +7,8 @@
 | 仓库清单 | https://jiajianbplus.github.io/kodi-repo/addons.xml |
 | 清单校验 | https://jiajianbplus.github.io/kodi-repo/addons.xml.md5 |
 | 插件包目录 | https://jiajianbplus.github.io/kodi-repo/zips/ |
-| **仓库插件 zip（Kodi 里装这个）** | https://jiajianbplus.github.io/kodi-repo/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.0.zip |
+| **仓库插件 zip（Kodi 里装这个）** | `https://jiajianbplus.github.io/kodi-repo/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.1.zip` |
+| 同上的加速版（国内更快） | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.1.zip` |
 | 源码仓库 | https://github.com/jiajianbplus/kodi-repo |
 
 原理只有三个部件：
@@ -133,6 +134,61 @@ git config --unset http.proxy                  # 换端口/关代理时清掉
 | Kodi 19/20/21 都想支持 | `xbmc.python` 写 `3.0.0` 可覆盖 19+；Kodi 18 是 Python 2，需要拆成另一个 addon id 单独发，同 id 不能多版本 |
 
 GitHub Pages 默认给 `addons.xml` 约 10 分钟缓存，所以发版后 Kodi 最多晚 10 分钟看到——正常现象。
+
+---
+
+## 国内访问与加速源（实测结论）
+
+### github.akams.cn 这类站不能直接给 Kodi 用
+
+三条实测证据：
+
+1. 它用 `?url=` 前端跳转格式（`https://github.akams.cn/?url=<完整链接>`），返回的是 33KB 的 **HTML 页面**，不是文件内容 → Kodi 拿到会解析失败；
+2. 路径拼接格式 `https://github.akams.cn/<完整链接>` 直接 **404**；
+3. 更根本的原因：这类加速站只反向代理 `github.com` / `raw.githubusercontent.com`，**没有任何一家代理 `*.github.io`**。所以只要主站还是 GitHub Pages，加速站就无从下手。
+
+### 已改成主备双源
+
+仓库插件 `addon.xml` 里现在有两组 `<dir>`。Kodi 会把所有 dir 的 checksum 都取一遍比对（源码 `Repository.cpp` 中 `for (const auto& [_, addonExtensions] : Type(AddonType::REPOSITORY)->GetElements("dir"))` 全量收集，`dirChecksums` 逐个比较），任一变化即判为有更新，下载时按顺序尝试直到成功：
+
+| 源 | 地址 | 实测耗时 | 清单缓存 |
+|---|---|---|---|
+| **主** | `gh-proxy.com` + `raw(dist 分支)` | 1.7s | 60s |
+| **备** | GitHub Pages | 3.5–8.4s（波动大） | ~10min |
+
+### 为什么多出一个 dist 分支
+
+加速站只认 `raw.githubusercontent.com`，所以 CI 每次构建会额外 force push 一个**只含产物**的 `dist` 分支，主分支保持干净。raw 地址形如：
+
+```
+https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/addons.xml
+```
+
+### 各家 CDN 能不能用（同一台机器实测）
+
+| 服务 | 结果 | 能否用于 addons.xml |
+|---|---|---|
+| `gh-proxy.com/<url>` | ✅ 1.7s，内容正确 | **可以**，`s-maxage=60` |
+| `cdn.jsdelivr.net/gh/<user>/<repo>@dist/...` | ✅ 1.2s，内容正确 | **不行**，`s-maxage=43200`（12 小时），更新会延迟半天 |
+| `github.akams.cn/?url=` | ❌ 返回 HTML | 不行 |
+| `github.akams.cn/<url>` | ❌ 404 | 不行 |
+| `ghfast.top` / `hub.gitmirror.com` / `ghp.ci` / `github.moeyy.xyz` | ❌ SSL 握手失败 | — |
+| `ghproxy.net` / `gh.llkk.cc` | ❌ 超时 | — |
+| `raw.githubusercontent.com` 直连 | ❌ 25s 超时 | 不行，国内不稳 |
+
+jsDelivr 唯一合适的用法是只扛 `datadir`（zip 文件名带版本号，命中永久缓存也无害），清单不要放它上面。
+
+### 发版后有 1–3 分钟的清单不一致窗口
+
+gh-proxy 对不同文件独立缓存。刚 push 完可能出现「md5 已更新、addons.xml 还是旧的」这种情况（实测约 2 分 20 秒才同步）。此时盒子若正好检查更新，可能漏掉一次；下次发版 md5 再变会自动补上。**发版后等 2–3 分钟再让 Kodi 检查更新最稳。**
+
+### 想彻底解决速度，换托管而不是堆加速站
+
+公益加速站随时会挂（上面 10 个里 6 个已经不可用），只适合当备源：
+
+- **阿里云 OSS / 腾讯云 COS 静态托管**：国内最快最稳，几块钱/月，`addons.xml` 和 `.md5` 必须设 `Cache-Control: no-store`；
+- **Cloudflare Pages**：比 github.io 略好，但治标不治本；
+- **自建 nginx**：见 `nginx/kodi-repo.conf`。
 
 ---
 
