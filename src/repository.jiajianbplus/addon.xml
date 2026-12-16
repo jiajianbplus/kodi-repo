@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.jiajianbplus" name="kodi jiajia Add-on repository" version="1.0.3" provider-name="jiajianbplus">
+<addon id="repository.jiajianbplus" name="kodi jiajia Add-on repository" version="1.0.4" provider-name="jiajianbplus">
     <extension point="xbmc.addon.repository" name="kodi jiajia Add-on repository">
-        <!-- 主源：gh-proxy 加速 raw（dist 分支），国内实测 1.7s，清单缓存仅 60 秒 -->
+        <!-- 只保留一个源。不要加备源：Kodi 的 CRepository::FetchIfChanged() 对多个 <dir> 是
+             「全有或全无」—— 任何一个 dir 的 checksum 读失败就 return STATUS_ERROR，
+             整个仓库更新作废，并且 1 小时内不再重试。备源抖动会把主源一起拖死。 -->
         <dir>
             <info compressed="false">https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/addons.xml</info>
             <checksum>https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/addons.xml.md5</checksum>
             <datadir zip="true">https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips</datadir>
-        </dir>
-        <!-- 备源：GitHub Pages，加速站失效时自动回退 -->
-        <dir>
-            <info compressed="false">https://jiajianbplus.github.io/kodi-repo/addons.xml</info>
-            <checksum>https://jiajianbplus.github.io/kodi-repo/addons.xml.md5</checksum>
-            <datadir zip="true">https://jiajianbplus.github.io/kodi-repo/zips</datadir>
         </dir>
     </extension>
     <extension point="xbmc.addon.metadata">
