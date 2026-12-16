@@ -1,0 +1,1890 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<controls>
+		<include>CommonBackground</include>
+		<control type="image">
+			<left>0</left>
+			<top>150r</top>
+			<width>1920</width>
+			<height>150</height>
+			<texture>floor.png</texture>
+			<include>VisibleFadeEffect</include>
+		</control>
+		<include content="CommonWindowHeader">
+			<param name="Icon" value="icon_system" />
+			<param name="Label" value="$LOCALIZE[20077]" />
+		</include>
+		<control type="group">
+			<left>135</left>
+			<top>45</top>
+			<animation type="WindowOpen" reversible="false">
+				<effect type="zoom" start="80" end="100" center="960,540" easing="out" tween="back" time="225" />
+				<effect type="fade" start="0" end="100" time="225" />
+			</animation>
+			<animation type="WindowClose" reversible="false">
+				<effect type="zoom" start="100" end="80" center="960,540" easing="in" tween="back" time="225" />
+				<effect type="fade" start="100" end="0" time="225" />
+			</animation>
+			<control type="image">
+				<left>8</left>
+				<top>8</top>
+				<width>1635</width>
+				<height>945</height>
+				<texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
+			</control>
+			<control type="image">
+				<left>8</left>
+				<top>938</top>
+				<width>1635</width>
+				<height>96</height>
+				<texture border="15">ContentPanelMirror.png</texture>
+			</control>
+			<control type="image">
+				<description>LOGO</description>
+				<left>45</left>
+				<top>23</top>
+				<width>330</width>
+				<height>80</height>
+				<aspectratio>keep</aspectratio>
+				<texture>$VAR[skinlogoimage]</texture>
+			</control>
+			<control type="list" id="9000">
+				<left>15</left>
+				<top>135</top>
+				<width>390</width>
+				<height>822</height>
+				<onleft>9010</onleft>
+				<onright>9010</onright>
+				<onup>9000</onup>
+				<ondown>9000</ondown>
+				<pagecontrol />
+				<scrolltime>300</scrolltime>
+				<itemlayout height="115" width="390">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>390</width>
+						<height>117</height>
+						<texture border="5">MenuItemNF.png</texture>
+					</control>
+					<control type="label">
+						<left>15</left>
+						<top>23</top>
+						<width>360</width>
+						<height>38</height>
+						<font>font24_title</font>
+						<textcolor>grey3</textcolor>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>15</left>
+						<top>63</top>
+						<width>360</width>
+						<height>38</height>
+						<font>font13</font>
+						<textcolor>grey2</textcolor>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout height="115" width="390">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>390</width>
+						<height>117</height>
+						<texture border="5" colordiffuse="$INFO[Skin.String(customcolor)]">$VAR[selectboxtl]</texture>
+						<animation effect="fade" start="100" end="30" time="75" condition="!Control.HasFocus(9000)">Conditional</animation>
+					</control>
+					<control type="label">
+						<left>15</left>
+						<top>23</top>
+						<width>360</width>
+						<height>38</height>
+						<font>font24_title</font>
+						<textcolor>$VAR[iconblack]</textcolor>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>15</left>
+						<top>63</top>
+						<width>360</width>
+						<height>38</height>
+						<font>font13</font>
+						<textcolor>grey3</textcolor>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+				</focusedlayout>
+				<content>
+				    <item id="6">
+						<label>皮肤说明</label>
+						<label2>备份/恢复/复位</label2>
+					</item>
+					<item id="1">
+						<label>128</label>
+						<label2>5</label2>
+					</item>
+					<item id="2">
+						<label>513</label>
+						<label2>31112</label2>
+					</item>
+					<item id="4">
+						<label>主菜单图标</label>
+						<label2>自定义壁纸</label2>
+					</item>
+					<item id="3">
+						<label>31102</label>
+						<label2>31112</label2>
+					</item>
+					<item id="7">
+						<label>播放页面</label>
+						<label2>相关</label2>
+					</item>
+					<item id="5">
+						<label>所需依赖</label>
+						<label2>插件名称</label2>
+					</item>
+					
+				</content>
+			</control>
+			<control type="image">
+				<left>402</left>
+				<top>15</top>
+				<width>1185</width>
+				<height>927</height>
+				<texture border="5">black-back2.png</texture>
+			</control>
+			<control type="image">
+				<left>402</left>
+				<top>15</top>
+				<width>1185</width>
+				<height>78</height>
+				<texture>dialogheader.png</texture>
+			</control>
+			<control type="label">
+				<description>header label</description>
+				<left>450</left>
+				<top>30</top>
+				<width>1089</width>
+				<height>45</height>
+				<font>font16</font>
+				<label>$LOCALIZE[20077] - $INFO[Container(9000).ListItem.Label]</label>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textcolor>white</textcolor>
+				<shadowcolor>black</shadowcolor>
+			</control>
+			<control type="group" id="9010">
+			    <control type="grouplist" id="9006">
+						<visible>Container(9000).Hasfocus(6) | Window.IsVisible(1126)</visible>
+						<left>435</left>
+						<top>85</top>
+						<width>1125</width>
+						<height>855</height>
+						<itemgap>0</itemgap>
+						<pagecontrol>60</pagecontrol>
+						<onleft>9000</onleft>
+						<onright>60</onright>
+						<onup>9006</onup>
+						<ondown>9006</ondown>
+						<usecontrolcoords>true</usecontrolcoords>
+				 					<control type="image">
+                            <description>Skin Sign</description>
+                            <left>-37</left>
+                            <width>1180</width>
+                            <height>350</height>
+                            <texture>backgrounds/settings.jpg</texture>
+                            <bordersize>5</bordersize>
+                            <aspectratio>keep</aspectratio>
+                        </control>
+					<control type="textbox">
+                            <description>Skin description</description>
+                            <top>10</top>
+							<left>0</left>
+                            <height>372</height>
+                            <width>1120</width>
+                            <font>font12</font>
+							<textcolor>bluemini</textcolor>
+                            <label>本皮肤基于[COLOR purple]KODI官方Confluence皮肤[/COLOR]深度优化打造，在保持流畅运行的前提下融合了多款流行皮肤的精华功能，并加入多项创新设计，致力于提供流畅的视觉体验与操作便利。
+
+主要功能特色：
+- 地平线风格海报墙，三行八列海报展示；
+- 光盘入盒滚动动画（可设置关闭）、剧集列表；
+- 播放页面可选剧集（书签）、剧情详情页与演员列表页；
+- 快捷选择字幕与音轨；
+- 主菜单按钮可自定义图标、名称与壁纸，支持壁纸轮播；
+- 首页“视频插件”快捷入口，一键直达视频插件；
+- 皮肤设置备份/恢复/复位，支持皮肤版本切换。
+更多细节欢迎各位喜爱KODI和CE的朋友深入体验。</label>
+                            <align>left</align>
+                        </control>
+					<control type="label">
+                            <description>Skin description</description>
+                            <top>-110</top>
+					   <left>0</left>
+                            <height>60</height>
+                            <width>1120</width>
+                            <font>font30</font>
+					   <textcolor>orange</textcolor>
+                            <label>期待您的加入，一起探索CE的无限可能！</label>
+                            <align>center</align>
+                        </control>
+<control type="group" id="90061">
+				 <control type="button" id="900612">
+					 <top>25</top>
+					 <left>285</left>
+					 <onleft>9000</onleft>
+					  <onright>900613</onright>
+				        <width>265</width>
+						<height>60</height>
+						<font>font12</font>
+					    <textcolor>black</textcolor>
+					    <focusedcolor>$VAR[iconblack]</focusedcolor>
+					    <aspectratio>stretch</aspectratio>
+				        <include condition="!String.IsEmpty(Skin.String(customcolor)) + !String.IsEqual(Skin.String(customcolor),white)">homebuttonct</include>
+				        <include condition="String.IsEmpty(Skin.String(customcolor)) | String.IsEqual(Skin.String(customcolor),white)">homebuttondf</include>
+						<texturenofocus>diffuse/homebutton.png</texturenofocus>
+					    <label>备份/恢复皮肤设置</label>
+						<align>center</align>
+						<onclick>RunScript(special://skin/scripts/skinbackup.py)</onclick>
+				 </control>
+					<control type="button" id="900613">
+					 <top>25</top>
+					 <left>570</left>
+					 <onleft>900612</onleft>
+					  <onright>9000</onright>
+				        <width>265</width>
+						<height>60</height>
+						<font>font12</font>
+					    <textcolor>black</textcolor>
+					    <focusedcolor>$VAR[iconblack]</focusedcolor>
+					    <aspectratio>stretch</aspectratio>
+				        <include condition="!String.IsEmpty(Skin.String(customcolor)) + !String.IsEqual(Skin.String(customcolor),white)">homebuttonct</include>
+				        <include condition="String.IsEmpty(Skin.String(customcolor)) | String.IsEqual(Skin.String(customcolor),white)">homebuttondf</include>
+						<texturenofocus>diffuse/homebutton.png</texturenofocus>
+					    <label>复位皮肤设置</label>
+						<align>center</align>
+						<onclick>ActivateWindow(1126)</onclick>
+				 </control>
+				 </control>
+				 <control type="grouplist">
+                     <top>120</top>
+					 <width>1120</width>
+				     <align>center</align>
+				     <itemgap>20</itemgap>
+                     <orientation>horizontal</orientation>
+                     <usecontrolcoords>true</usecontrolcoords>
+				  <control type="image">
+				         <left>-10</left>
+						<top>-5</top>
+						<width>auto</width>
+						<height>40</height>
+						<texture>icons/vip.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>!String.IsEmpty(Skin.String(skinauth)) + !String.IsEqual(Skin.String(authfail),1)</visible>
+					</control>
+					<control type="image">
+				        <left>30</left>
+						<top>-5</top>
+						<width>auto</width>
+						<height>41</height>
+						<texture>icons/creat.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>!String.IsEmpty(Skin.String(skinauth)) + !String.IsEqual(Skin.String(authfail),1) + Integer.IsGreater(Skin.String(authdate),250903) + Integer.IsLess(Skin.String(authdate),250911)</visible>
+					</control>
+				  <control type="image">
+				        <left>30</left>
+						<top>-6</top>
+						<width>auto</width>
+						<height>41</height>
+						<texture>icons/manager.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>!String.IsEmpty(Skin.String(skinauth)) + !String.IsEqual(Skin.String(authfail),1) + [String.Contains(Skin.String(skinauth),392229978) | String.Contains(Skin.String(skinauth),282075266) | String.Contains(Skin.String(skinauth),419214799) | String.Contains(Skin.String(skinauth),85069388) | String.Contains(Skin.String(skinauth),623166504) | String.Contains(Skin.String(skinauth),17510707)]</visible>
+					</control>
+				  </control>
+				</control>
+				<control type="scrollbar" id="60">
+					<left>1590</left>
+					<top>90</top>
+					<width>38</width>
+					<height>795</height>
+					<texturesliderbackground border="0,28,0,28">ScrollBarV.png</texturesliderbackground>
+					<texturesliderbar border="0,28,0,28">ScrollBarV_bar.png</texturesliderbar>
+					<texturesliderbarfocus border="0,28,0,28">ScrollBarV_bar_focus.png</texturesliderbarfocus>
+					<textureslidernib>ScrollBarNib.png</textureslidernib>
+					<textureslidernibfocus>ScrollBarNib.png</textureslidernibfocus>
+					<onleft>9006</onleft>
+					<onright>9000</onright>
+					<showonepage>false</showonepage>
+					<orientation>vertical</orientation>
+					<visible>Container(9000).Hasfocus(6)</visible>
+				</control>
+				<control type="grouplist" id="9001">
+					<visible>Container(9000).Hasfocus(1)</visible>
+					<left>435</left>
+					<top>90</top>
+					<width>1125</width>
+					<height>795</height>
+					<itemgap>0</itemgap>
+					<pagecontrol>61</pagecontrol>
+					<onleft>9000</onleft>
+					<onright>61</onright>
+					<onup>9001</onup>
+					<ondown>9001</ondown>
+					<control type="label" id="100">
+						<width>1125</width>
+						<height>68</height>
+						<font>font13_title</font>
+						<label>31106</label>
+						<textcolor>blue</textcolor>
+						<shadowcolor>black</shadowcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+					</control>
+					<control type="radiobutton" id="1012">
+			            <include>Buttonsetting</include>
+						<label>启用开机检测皮肤更新</label>
+						<onclick>Skin.ToggleSetting(allowskinupdate)</onclick>
+						<selected>!Skin.HasSetting(allowskinupdate)</selected>
+					</control>
+					<control type="button" id="10101">
+						<include>Buttonsetting</include>
+						<label>选择皮肤配色风格</label>
+						<label2>$VAR[osdcolorname]</label2>
+				        <onclick>Skin.SetString(daycolor,"")</onclick>
+				        <onclick>SetProperty(osdcolordialog,osdcolor,home)</onclick>
+				        <onclick>SetProperty(osdcolordialog_header,选择配色风格,home)</onclick>
+				        <onclick>ActivateWindow(1117)</onclick>
+					</control>
+					<control type="radiobutton" id="10102">
+				        <font>font12</font>
+			            <include>Buttonsetting</include>
+						<label>  -关闭开机切换随机颜色风格</label>
+						<onclick>Skin.ToggleSetting(daycoloroff)</onclick>
+						<selected>Skin.HasSetting(daycoloroff)</selected>
+					</control>				
+					<control type="radiobutton" id="10121">
+			            <include>Buttonsetting</include>
+						<label>开机检测挂载网盘路径</label>
+						<onclick>Skin.ToggleSetting(checkcd2path)</onclick>
+						<onclick>Skin.SetString(cd2path,"")</onclick>
+						<onclick>RunScript(special://skin/scripts/cd2path.py)</onclick>
+						<selected>!Skin.HasSetting(checkcd2path)</selected>
+					</control>				
+					<control type="radiobutton" id="10122">
+			            <include>Buttonsetting</include>
+						<label>开机检测杜比视界设置</label>
+						<onclick>Skin.ToggleSetting(checkdvset)</onclick>
+						<selected>!Skin.HasSetting(checkdvset)</selected>
+					</control>				
+					<control type="radiobutton" id="10123">
+			            <include>Buttonsetting</include>
+						<label>开机检测显示设备变化</label>
+						<onclick>Skin.ToggleSetting(checkedid)</onclick>
+						<selected>Skin.HasSetting(checkedid)</selected>
+					</control>				
+					<control type="radiobutton" id="10124">
+			            <include>Buttonsetting</include>
+						<label>开机检测更快海报图片下载网址</label>
+						<onclick>Skin.ToggleSetting(checkdns)</onclick>
+						<selected>!Skin.HasSetting(checkdns)</selected>
+					</control>				
+					<control type="radiobutton" id="10125">
+			            <include>Buttonsetting</include>
+						<label>开机检测检测内核自动汉化</label>
+						<onclick>Skin.ToggleSetting(autozhcn)</onclick>
+						<selected>!Skin.HasSetting(autozhcn)</selected>
+					</control>
+					<control type="togglebutton" id="101121">
+			            <include>Buttonsetting</include>
+						<label>  -手动执行中文汉化</label>
+						<onclick>RunScript(special://skin/scripts/avdvplus.py,manaul)</onclick>
+					</control>
+					<control type="button" id="1024">
+			            <include>Buttonsetting</include>
+						<label>设置开机音效</label>
+						<onclick>Skin.SelectBool(31502, 31390|bgmdefault, 31507|custombgmon, 31508|bgmoff)</onclick>
+						<onclick>$VAR[bgmselectpy]</onclick>
+						<label2>$VAR[bgmselect]</label2>
+					</control>
+					<control type="button" id="10241">
+			            <include>Buttonsetting</include>
+						<font>font11</font>
+						<label> -自定义开机音效</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(custombgm)][/COLOR]</label2>
+						<onclick>Skin.SetFile(custombgm)</onclick>
+						<visible>Skin.HasSetting(custombgmon) + !String.IsEqual(Skin.String(authfail),1) + $EXP[skinauthid]</visible>
+					</control>
+					<control type="togglebutton" id="10242">
+			            <include>Buttonsetting</include>
+						<font>font11</font>
+						<label>  -重听开机音效</label>
+						<onclick>RunScript(special://skin/scripts/startbgm.py)</onclick>
+						<visible>!Skin.HasSetting(bgmoff)</visible>
+					</control>
+					<control type="togglebutton" id="10224">
+			            <include>Buttonsetting</include>
+						<label> 自定义开机画面</label>
+						<onclick>RunScript(special://skin/scripts/startlogo.py)</onclick>
+						<visible>!String.IsEqual(Skin.String(authfail),1) + $EXP[skinauthid]</visible>
+					</control>
+					<control type="button" id="1022">
+						<include>Buttonsetting</include>
+						<label>自定义皮肤LOGO</label>
+						<onclick>Skin.SelectBool(31502, 31390|logodefault, 31449|customlogo, 31450|logooff)</onclick>
+						<label2>$VAR[skinlogoselect]</label2>
+						<visible>!String.IsEqual(Skin.String(authfail),1) + $EXP[skinauthid]</visible>
+					</control>
+					<control type="button" id="10221">
+						<include>Buttonsetting</include>
+						<font>font11</font>
+						<label> -选择皮肤LOGO(256*100像素PNG图片)</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(logoimage)][/COLOR]</label2>
+						<onclick>Skin.SetImage(logoimage)</onclick>
+						<visible>Skin.HasSetting(customlogo) + Control.IsVisible(1022)</visible>
+					</control>
+					<control type="button" id="1023">
+						<include>Buttonsetting</include>
+						<label>自定义动画中的播放器封面</label>
+						<onclick>Skin.SelectBool(31512, 31390|6bdefault, 31513|custom6b)</onclick>
+						<label2>$VAR[playerselect]</label2>
+						<visible>!String.IsEqual(Skin.String(authfail),1) + $EXP[skinauthid]</visible>
+					</control>
+					<control type="button" id="10231">
+						<include>Buttonsetting</include>
+						<font>font11</font>
+						<label> -选择播放器图片(320*320像素PNG图片)</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(playerimage)][/COLOR]</label2>
+						<onclick>Skin.SetImage(playerimage)</onclick>
+						<visible>Skin.HasSetting(custom6b) + Control.IsVisible(1023)</visible>
+					</control>
+					<control type="radiobutton" id="10232">
+						<include>Buttonsetting</include>
+						<label>  -关闭播放器显示同人画</label>
+						<onclick>Skin.ToggleSetting(playerfanart)</onclick>
+						<selected>Skin.HasSetting(playerfanart)</selected>
+						<visible>Skin.HasSetting(custom6b) + Control.IsVisible(1023)</visible>
+					</control>
+					<control type="button" id="1011">
+						<include>Buttonsetting</include>
+						<label>UI视窗透明度选择</label>
+						<onclick>Skin.SelectBool(31391, 31390|100trans, 31393|90trans, 31394|80trans, 31395|70trans)</onclick>
+						<label2>$VAR[transselect]</label2>
+					</control>
+					<control type="button" id="1017">
+						<include>Buttonsetting</include>
+						<label>皮肤主题效果选择</label>
+						<onclick>Skin.SelectBool(31437, 31438|themeoff, 31444|autoweek, 31439|autotheme, 31440|spring, 31441|summer, 31442|autumn, 31443|winter)</onclick>
+						<label2>$VAR[themeselect]</label2>
+					</control>
+					<!--control type="radiobutton" id="1019">
+						<include>Buttonsetting</include>
+						<label>文件夹浏览显示已刮削目录标记</label>
+						<onclick>Skin.ToggleSetting(scrapfolderon)</onclick>
+						<selected>Skin.HasSetting(scrapfolderon)</selected>
+					</control-->
+					<control type="radiobutton" id="1015">
+						<include>Buttonsetting</include>
+						<label>主页面网盘开启STRM子菜单</label>
+						<onclick>Skin.ToggleSetting(cd2strm)</onclick>
+						<selected>Skin.HasSetting(cd2strm)</selected>
+					</control>
+				   <control type="radiobutton" id="41">
+					    <include>Buttonsetting</include>
+					    <label>页面底部显示媒体路径</label>
+					    <selected>!Skin.HasSetting(filepathon)</selected>
+					    <onclick>Skin.ToggleSetting(filepathon)</onclick>
+				   </control>
+				   <control type="radiobutton" id="4111">
+					    <include>Buttonsetting</include>
+					    <label>  -页面底部路径后显示文件大小</label>
+					    <selected>!Skin.HasSetting(filesizeon)</selected>
+					    <onclick>Skin.ToggleSetting(filesizeon)</onclick>
+					    <visible>!Skin.HasSetting(filepathon)</visible>
+				   </control>
+					<control type="button" id="10111">
+						<include>Buttonsetting</include>
+						<label>选择适配的遥控器</label>
+						<onclick>Skin.SelectBool(31408, 31457|mx3remote, 31409|CMBremote, 31456|CMCC2remote, 31410|6bur02remote, 31451|6bur02R1, 31419|zidoov12, 31428|zidoov10, 31429|dune, 31424|g20pro, 31452|huaweir22, 31462|aurora4pro)</onclick>
+						<onclick>$VAR[remoteselect]</onclick>
+						<label2>$VAR[remoteselect1]</label2>
+					</control>
+					<control type="togglebutton" id="10114">
+						<include>Buttonsetting</include>
+						<label>      -蓝牙配对遥控器</label>
+						<alttexturefocus>MenuItemFOnew.png</alttexturefocus>
+		                <alttexturenofocus>MenuItemNF.png</alttexturenofocus>
+						<onclick>RunScript(special://skin/scripts/lebtfix.py)</onclick>
+					</control>
+					<control type="togglebutton" id="10112">
+						<include>Buttonsetting</include>
+						<label>      -自定义特色功能按键</label>
+						<alttexturefocus>MenuItemFOnew.png</alttexturefocus>
+		                <alttexturenofocus>MenuItemNF.png</alttexturenofocus>
+						<onclick>RunScript(special://skin/scripts/funkey.py)</onclick>
+					</control>
+					<control type="togglebutton" id="10113">
+						<include>Buttonsetting</include>
+						<label>      -备份/恢复遥控器配置文件</label>
+						<alttexturefocus>MenuItemFOnew.png</alttexturefocus>
+		                <alttexturenofocus>MenuItemNF.png</alttexturenofocus>
+						<onclick>RunScript(special://skin/scripts/backupkey.py)</onclick>
+					</control>
+					<control type="radiobutton" id="102">
+						<include>Buttonsetting</include>
+						<label>显示字母排序列表</label>
+						<onclick>Skin.ToggleSetting(ShowLetterlist)</onclick>
+						<selected>Skin.HasSetting(ShowLetterlist)</selected>
+					</control>
+					<control type="radiobutton" id="106">
+						<include>Buttonsetting</include>
+						<label>隐藏详情页面的角标(CLEARART)</label>
+						<onclick>Skin.ToggleSetting(hideclearart)</onclick>
+						<selected>Skin.HasSetting(hideclearart)</selected>
+					</control>
+					<control type="radiobutton" id="108">
+						<include>Buttonsetting</include>
+						<label>自动隐藏详情页剧情介绍</label>
+						<onclick>Skin.ToggleSetting(hideinfoplot)</onclick>
+						<selected>Skin.HasSetting(hideinfoplot)</selected>
+					</control>
+					<control type="radiobutton" id="103">
+						<include>Buttonsetting</include>
+						<label>影片标题用文字显示(不用CLEARLOGO)</label>
+						<onclick>Skin.ToggleSetting(titlenoclearlogo)</onclick>
+						<selected>Skin.HasSetting(titlenoclearlogo)</selected>
+					</control>
+					<control type="button" id="118">
+						<include>Buttonsetting</include>
+						<label>31021</label>
+						<onclick>Skin.SelectBool(31021, 31030|TitleFormat_nothing, 31036|TitleFormat_only, 31034|TitleFormat_1st, 31035|TitleFormat_2nd)</onclick>
+						<label2>$VAR[ShowOriginalName]</label2>
+					</control>
+				 <control type="button" id="1184">
+					    <include>Buttonsetting</include>
+					    <label>禁用/启用蓝牙功能(包含内外置适配器)</label>
+					    <onclick>RunScript(special://skin/scripts/selectbt.py,setup)</onclick>
+				</control>
+				 <control type="radiobutton" id="1183">
+					    <include>Buttonsetting</include>
+					    <label>启用皮肤DEBUG</label>
+					    <selected>Skin.HasSetting(Skin.ToggleDebug)</selected>
+					    <onclick>Skin.ToggleSetting(Skin.ToggleDebug)</onclick>
+					    <onclick>Skin.ToggleDebug</onclick>
+				</control>
+				</control>
+				<control type="scrollbar" id="61">
+					<left>1590</left>
+					<top>90</top>
+					<width>38</width>
+					<height>795</height>
+					<texturesliderbackground border="0,28,0,28">ScrollBarV.png</texturesliderbackground>
+					<texturesliderbar border="0,28,0,28">ScrollBarV_bar.png</texturesliderbar>
+					<texturesliderbarfocus border="0,28,0,28">ScrollBarV_bar_focus.png</texturesliderbarfocus>
+					<textureslidernib>ScrollBarNib.png</textureslidernib>
+					<textureslidernibfocus>ScrollBarNib.png</textureslidernibfocus>
+					<onleft>9001</onleft>
+					<onright>9000</onright>
+					<showonepage>false</showonepage>
+					<orientation>vertical</orientation>
+					<visible>Container(9000).Hasfocus(1)</visible>
+				</control>
+				<control type="grouplist" id="9002">
+					<visible>Container(9000).Hasfocus(2)</visible>
+					<left>435</left>
+					<top>90</top>
+					<width>1125</width>
+					<height>795</height>
+					<itemgap>0</itemgap>
+					<pagecontrol>62</pagecontrol>
+					<onleft>9000</onleft>
+					<onright>62</onright>
+					<onup>9002</onup>
+					<ondown>9002</ondown>
+					<!-- Home screen options -->
+					<control type="label" id="200">
+						<width>1125</width>
+						<height>68</height>
+						<font>font13_title</font>
+						<label>31101</label>
+						<textcolor>blue</textcolor>
+						<shadowcolor>black</shadowcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+					</control>
+					<control type="button" id="207">
+						<description>Set Home Default Item Button</description>
+						<include>Buttonsetting</include>
+						<label>$LOCALIZE[31018]</label>
+						<label2>$INFO[Skin.String(DefaultHomeFocusItem)]</label2>
+						<onclick>SetProperty(SetDefaultHomeItem,1,home)</onclick>
+						<onclick>ActivateWindow(home)</onclick>
+					</control>
+					<control type="radiobutton" id="214">
+						<include>Buttonsetting</include>
+						<label>主选单子菜单自动弹出</label>
+						<onclick>Skin.ToggleSetting(submenuautopop)</onclick>
+						<selected>Skin.HasSetting(submenuautopop)</selected>
+					</control>
+					<control type="button" id="202">
+						<include>Buttonsetting</include>
+						<label>电影/剧集主页面风格</label>
+						<onclick>Skin.SelectBool(31445, 31448|fuse3fan, 31447|homepagedipingxian, 31446|startfan)</onclick>
+						<label2>$VAR[homeselect]</label2>
+					</control>
+					<control type="radiobutton" id="20211">
+						<include>Buttonsetting</include>
+						<label>    -将"正在观看"放在第一位置</label>
+						<onclick>Skin.ToggleSetting(inprofirst)</onclick>
+						<selected>Skin.HasSetting(inprofirst)</selected>
+						<visible>!Skin.HasSetting(homepagedipingxian) + !Skin.HasSetting(startfan) + !Skin.HasSetting(fuse3new) + !Skin.HasSetting(fuse3inpro)</visible>
+					</control>
+					<control type="radiobutton" id="2021">
+						<include>Buttonsetting</include>
+						<label>    -显示"最新加入"类别</label>
+						<onclick>Skin.ToggleSetting(fuse3new)</onclick>
+						<selected>!Skin.HasSetting(fuse3new)</selected>
+						<visible>!Skin.HasSetting(homepagedipingxian) + !Skin.HasSetting(startfan)</visible>
+					</control>
+					<control type="radiobutton" id="2022">
+						<include>Buttonsetting</include>
+						<label>    -显示"正在观看"类别</label>
+						<onclick>Skin.ToggleSetting(fuse3inpro)</onclick>
+						<selected>!Skin.HasSetting(fuse3inpro)</selected>
+						<visible>!Skin.HasSetting(homepagedipingxian) + !Skin.HasSetting(startfan)</visible>
+					</control>
+					<control type="radiobutton" id="2023">
+						<include>Buttonsetting</include>
+						<label>    -显示"播放记录"类别</label>
+						<onclick>Skin.ToggleSetting(fuse3record)</onclick>
+						<selected>!Skin.HasSetting(fuse3record)</selected>
+						<visible>!Skin.HasSetting(homepagedipingxian) + !Skin.HasSetting(startfan)</visible>
+					</control>
+					<control type="radiobutton" id="2024">
+						<include>Buttonsetting</include>
+						<label>    -显示"电影合集"类别</label>
+						<onclick>Skin.ToggleSetting(fuse3set)</onclick>
+						<selected>!Skin.HasSetting(fuse3set)</selected>
+						<visible>!Skin.HasSetting(homepagedipingxian) + !Skin.HasSetting(startfan)</visible>
+					</control>
+					<control type="radiobutton" id="2025">
+						<include>Buttonsetting</include>
+						<label>    -显示"每日精选"类别</label>
+						<onclick>Skin.ToggleSetting(fuse3random)</onclick>
+						<selected>!Skin.HasSetting(fuse3random)</selected>
+						<visible>!Skin.HasSetting(homepagedipingxian) + !Skin.HasSetting(startfan)</visible>
+					</control>
+					<control type="radiobutton" id="205">
+						<description>Show Recently added Video info</description>
+						<include>Buttonsetting</include>
+						<label>主页面显示进行中电影和剧集</label>
+						<onclick>Skin.ToggleSetting(HomepageHideRecentlyAddedVideo)</onclick>
+						<selected>!Skin.HasSetting(HomepageHideRecentlyAddedVideo)</selected>
+						<enable>Skin.HasSetting(homepagedipingxian) | Skin.HasSetting(startfan)</enable>
+					</control>
+					<control type="radiobutton" id="2052">
+						<description>Show Recently added Video info</description>
+						<include>Buttonsetting</include>
+						<label>进行中剧集采用海报展示(默认为单集展示)</label>
+						<onclick>Skin.ToggleSetting(TVShowsuseposter)</onclick>
+						<selected>Skin.HasSetting(TVShowsuseposter)</selected>
+						<enable>!Skin.HasSetting(HomepageHideRecentlyAddedVideo)</enable>
+					</control>
+					<control type="radiobutton" id="2051">
+						<description>Show Recently added Video info</description>
+						<include>Buttonsetting</include>
+						<label>主页面显示新加入的电影和剧集</label>
+						<onclick>Skin.ToggleSetting(HideRecentlyAddedVideo)</onclick>
+						<selected>!Skin.HasSetting(HideRecentlyAddedVideo)</selected>
+						<enable>Skin.HasSetting(homepagedipingxian) | Skin.HasSetting(startfan)</enable>
+					</control>
+					<!--control type="radiobutton" id="1014">
+						<include>Buttonsetting</include>
+						<label>点击电影页面快捷海报进入信息页(默认选择动作需要设为显示信息)</label>
+						<onclick>Skin.ToggleSetting(moviepageinfo)</onclick>
+						<selected>Skin.HasSetting(moviepageinfo)</selected>
+						<visible>!Skin.HasSetting(offresume)</visible>
+					</control-->
+					<control type="radiobutton" id="2053">
+						<description>Show Recently added Video info</description>
+						<include>Buttonsetting</include>
+						<label>首页/详情页/资料库电影和剧集显示光盘盒</label>
+						<onclick>Skin.ToggleSetting(discboxoffhome)</onclick>
+						<selected>!Skin.HasSetting(discboxoffhome)</selected>
+					</control>
+					<control type="radiobutton" id="2061">
+						<description>Show Recently added info</description>
+						<include>Buttonsetting</include>
+						<label>主页面音乐页展示音乐视频内容</label>
+						<onclick>Skin.ToggleSetting(Homepageaddmusicvideo)</onclick>
+						<selected>Skin.HasSetting(Homepageaddmusicvideo)</selected>
+					</control>		
+					<control type="radiobutton" id="206">
+						<description>Show Recently added info</description>
+						<include>Buttonsetting</include>
+						<label>主页面音乐页面显示新加入专辑</label>
+						<onclick>Skin.ToggleSetting(HomepageHideRecentlyAddedAlbums)</onclick>
+						<selected>!Skin.HasSetting(HomepageHideRecentlyAddedAlbums)</selected>
+						<enable>!Skin.HasSetting(Homepageaddmusicvideo)</enable>
+					</control>		
+					<control type="radiobutton" id="208">
+						<description>使用简洁图标</description>
+						<include>Buttonsetting</include>
+						<label>主菜单使用简洁图标</label>
+						<onclick>Skin.ToggleSetting(UseOldIcon)</onclick>
+						<selected>Skin.HasSetting(UseOldIcon)</selected>
+					</control>		
+					<control type="radiobutton" id="210">
+						<include>Buttonsetting</include>
+						<label>直播页桌面显示快捷栏</label>
+						<onclick>Skin.ToggleSetting(TVshortcut)</onclick>
+						<selected>!Skin.HasSetting(TVshortcut)</selected>
+					</control>		
+					<control type="radiobutton" id="215">
+						<include>Buttonsetting</include>
+						<label>网盘页桌面显示快捷栏</label>
+						<onclick>Skin.ToggleSetting(cdshortcut)</onclick>
+						<selected>!Skin.HasSetting(cdshortcut)</selected>
+					</control>		
+					<control type="radiobutton" id="216">
+						<include>Buttonsetting</include>
+						<label>本地网络页桌面显示快捷栏</label>
+						<onclick>Skin.ToggleSetting(lanshortcut)</onclick>
+						<selected>!Skin.HasSetting(lanshortcut)</selected>
+					</control>
+					<control type="radiobutton" id="213">
+						<include>Buttonsetting</include>
+						<label>资料库桌面显示影视分库</label>
+						<onclick>Skin.ToggleSetting(Hidesublibrary)</onclick>
+						<selected>!Skin.HasSetting(Hidesublibrary)</selected>
+					</control>
+					<control type="button" id="2131">
+						<include>Buttonsetting</include>
+						<label>影视分库展示方式</label>
+						<onclick>Skin.SelectBool(31400, 31448|fusefav, 31401|bigthumb, 31402|smallthumb, 31403|TextTitle)</onclick>
+						<label2>$VAR[setsublibrary]</label2>
+						<visible>!Skin.HasSetting(Hidesublibrary)</visible>
+					</control>
+					<control type="radiobutton" id="2135">
+						<include>Buttonsetting</include>
+						<label>影视分库文字标题采用浅色模式</label>
+						<onclick>Skin.ToggleSetting(textlight)</onclick>
+						<selected>Skin.HasSetting(textlight)</selected>
+						<visible>!Skin.HasSetting(Hidesublibrary) + !Skin.HasSetting(smallthumb) + !Skin.HasSetting(bigthumb)</visible>
+					</control>
+					<control type="radiobutton" id="2132">
+						<include>Buttonsetting</include>
+						<label>选择影视分库后,菜单自动降到最底</label>
+						<onclick>Skin.ToggleSetting(sublibrarybottom)</onclick>
+						<selected>!Skin.HasSetting(sublibrarybottom)</selected>
+						<visible>!Skin.HasSetting(Hidesublibrary) + [Skin.HasSetting(smallthumb) | Skin.HasSetting(TextTitle)]</visible>
+					</control>
+				<control type="radiobutton" id="209">
+					   <include>Buttonsetting</include>
+					<label> -海报设为横向16:9</label>
+					<selected>Skin.HasSetting(postHorizontal)</selected>
+					<onclick>Skin.ToggleSetting(postHorizontal)</onclick>
+					<onclick>ReloadSkin()</onclick>
+					<texturefocus>MenuItemFOnew.png</texturefocus>
+						<texturenofocus>MenuItemNF.png</texturenofocus>
+						<visible>!Skin.HasSetting(Hidesublibrary) + Skin.HasSetting(bigthumb)</visible>
+				</control>
+					<control type="radiobutton" id="204">
+						<description>enable weather info</description>
+						<include>Buttonsetting</include>
+						<label>20084</label>
+						<onclick>Skin.ToggleSetting(homepageWeatherinfo)</onclick>
+						<selected>Skin.HasSetting(homepageWeatherinfo)</selected>
+						<visible>!String.IsEmpty(Weather.Plugin)</visible>
+					</control>
+				</control>
+				<control type="scrollbar" id="62">
+					<left>1590</left>
+					<top>90</top>
+					<width>38</width>
+					<height>795</height>
+					<texturesliderbackground border="0,28,0,28">ScrollBarV.png</texturesliderbackground>
+					<texturesliderbar border="0,28,0,28">ScrollBarV_bar.png</texturesliderbar>
+					<texturesliderbarfocus border="0,28,0,28">ScrollBarV_bar_focus.png</texturesliderbarfocus>
+					<textureslidernib>ScrollBarNib.png</textureslidernib>
+					<textureslidernibfocus>ScrollBarNib.png</textureslidernibfocus>
+					<onleft>9002</onleft>
+					<onright>9000</onright>
+					<showonepage>false</showonepage>
+					<orientation>vertical</orientation>
+					<visible>Container(9000).Hasfocus(2)</visible>
+				</control>
+				<control type="grouplist" id="9003">
+					<visible>Container(9000).Hasfocus(3)</visible>
+					<left>435</left>
+					<top>90</top>
+					<width>1125</width>
+					<height>795</height>
+					<itemgap>0</itemgap>
+					<pagecontrol>63</pagecontrol>
+					<onleft>9000</onleft>
+					<onright>63</onright>
+					<onup>9003</onup>
+					<ondown>9003</ondown>
+					<control type="label" id="300">
+						<width>1125</width>
+						<height>68</height>
+						<font>font13_title</font>
+						<label>31106</label>
+						<textcolor>blue</textcolor>
+						<shadowcolor>black</shadowcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+					</control>
+					<control type="radiobutton" id="314">
+						<description>降低三行八列背景亮度</description>
+						<include>Buttonsetting</include>
+						<label>降低三行八列海报墙背景亮度</label>
+						<onclick>Skin.ToggleSetting(dimbackground)</onclick>
+						<selected>Skin.HasSetting(dimbackground)</selected>
+					</control>
+					<control type="radiobutton" id="3141">
+						<include>Buttonsetting</include>
+						<label>地平线海报墙底部暗色</label>
+						<onclick>Skin.ToggleSetting(dimfloor)</onclick>
+						<selected>!Skin.HasSetting(dimfloor)</selected>
+					</control>
+					<control type="radiobutton" id="3146">
+						<include>Buttonsetting</include>
+						<label>远程海报图片自动本地化</label>
+						<onclick>Skin.ToggleSetting(localposter)</onclick>
+						<selected>Skin.HasSetting(localposter)</selected>
+					</control>
+					<control type="radiobutton" id="315">
+						<include>Buttonsetting</include>
+						<label>关闭动态背景</label>
+						<onclick>Skin.ToggleSetting(dynamicbackgroundoff)</onclick>
+						<selected>!Skin.HasSetting(dynamicbackgroundoff)</selected>
+					</control>
+					<control type="radiobutton" id="3151">
+						<include>Buttonsetting</include>
+						<label>关闭详情页动态同人画</label>
+						<onclick>Skin.ToggleSetting(dynamicdetailoff)</onclick>
+						<selected>!Skin.HasSetting(dynamicdetailoff)</selected>
+					</control>
+					<control type="button" id="31511">
+						<include>Buttonsetting</include>
+						<label>详情页播放预告片</label>
+						<onclick>Skin.SelectBool(31453,31454|trailerloop, 31455|traileronce, 31458|infotrailoff)</onclick>
+						<label2>$VAR[trailerplay]</label2>
+					</control>
+					<control type="radiobutton" id="31512">
+						<include>Buttonsetting</include>
+						<label>  - 优先播放本地文件夹内预告片</label>
+						<onclick>Skin.ToggleSetting(foldertrailer)</onclick>
+						<selected>Skin.HasSetting(foldertrailer)</selected>
+					</control>
+				<!--control type="button" id="31512">
+				        <include>Buttonsetting</include>
+					    <label>  -海报墙播放预告片延迟时间(输入3-10秒)</label>
+					    <label2>$VAR[trailerAutoplaytime]秒</label2>
+					    <onclick>Skin.SetNumeric(trailerAutoplay)</onclick>
+					    <enable>Skin.HasSetting(trailerloop) | Skin.HasSetting(traileronce)</enable>
+				 </control-->	
+					<control type="radiobutton" id="3152">
+						<include>Buttonsetting</include>
+						<label>开启详情页同人画流光溢彩</label>
+						<onclick>Skin.ToggleSetting(detailbgcoveroff)</onclick>
+						<selected>Skin.HasSetting(detailbgcoveroff)</selected>
+					</control>
+					<control type="radiobutton" id="3153">
+						<include>Buttonsetting</include>
+						<label>详情页制片方LOGO位于海报右下角</label>
+						<onclick>Skin.ToggleSetting(studiologoposition)</onclick>
+						<selected>!Skin.HasSetting(studiologoposition)</selected>
+					</control>
+					<control type="radiobutton" id="301">
+						<include>Buttonsetting</include>
+						<label>31119</label>
+						<onclick>Skin.ToggleSetting(HideBackGroundFanart)</onclick>
+						<selected>Skin.HasSetting(HideBackGroundFanart)</selected>
+					</control>
+					<control type="button" id="316">
+				        <include>Buttonsetting</include>
+					    <label>    -轮动同人画启动时间(填入0-30整数,输入0为关闭)</label>
+					    <label2>$VAR[fanartstartuptime]秒</label2>
+					    <onclick>Skin.SetNumeric(fanartstartuptime)</onclick>
+					    <enable>!Skin.HasSetting(HideBackGroundFanart)</enable>
+				 </control>
+				 <control type="button" id="317">
+				        <include>Buttonsetting</include>
+					    <label>    -轮动同人画切换时间(请填入1-20整数)</label>
+					    <label2>$VAR[FanartTimePerImage]秒</label2>
+					    <onclick>Skin.SetNumeric(FanartTimePerImage)</onclick>
+					    <enable>!Skin.HasSetting(HideBackGroundFanart) + !String.IsEqual(Skin.String(fanartstartuptime),0)</enable>
+				 </control>
+					<control type="radiobutton" id="318">
+						<include>Buttonsetting</include>
+						<label>    -关闭轮动同人画影片名字</label>
+						<onclick>Skin.ToggleSetting(Fanartname)</onclick>
+						<selected>Skin.HasSetting(Fanartname)</selected>
+					</control>
+					<control type="radiobutton" id="302">
+						<include>Buttonsetting</include>
+						<label>31129</label>
+						<onclick>Skin.ToggleSetting(HideVisualizationFanart)</onclick>
+						<selected>Skin.HasSetting(HideVisualizationFanart)</selected>
+					</control>
+					<control type="radiobutton" id="305">
+						<include>Buttonsetting</include>
+						<label>31126</label>
+						<onclick>Skin.ToggleSetting(ShowPosterInsteadThumb)</onclick>
+						<selected>Skin.HasSetting(ShowPosterInsteadThumb)</selected>
+					</control>
+				</control>
+				<control type="scrollbar" id="63">
+					<left>1590</left>
+					<top>90</top>
+					<width>38</width>
+					<height>795</height>
+					<texturesliderbackground border="0,28,0,28">ScrollBarV.png</texturesliderbackground>
+					<texturesliderbar border="0,28,0,28">ScrollBarV_bar.png</texturesliderbar>
+					<texturesliderbarfocus border="0,28,0,28">ScrollBarV_bar_focus.png</texturesliderbarfocus>
+					<textureslidernib>ScrollBarNib.png</textureslidernib>
+					<textureslidernibfocus>ScrollBarNib.png</textureslidernibfocus>
+					<onleft>9003</onleft>
+					<onright>9000</onright>
+					<showonepage>false</showonepage>
+					<orientation>vertical</orientation>
+					<visible>Container(9000).Hasfocus(3)</visible>
+				</control>
+					<control type="grouplist" id="9004">
+						<visible>Container(9000).Hasfocus(4)</visible>
+						<left>435</left>
+						<top>90</top>
+						<width>1125</width>
+						<height>795</height>
+						<itemgap>0</itemgap>
+						<pagecontrol>64</pagecontrol>
+						<onleft>9000</onleft>
+						<onright>64</onright>
+						<onup>9004</onup>
+						<ondown>9004</ondown>
+					<!-- Main menu buttons -->
+					<control type="label" id="220">
+						<width>1125</width>
+						<height>68</height>
+						<font>font13_title</font>
+						<label>31108</label>
+						<textcolor>blue</textcolor>
+						<shadowcolor>black</shadowcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+					</control>
+					<!--control type="radiobutton" id="2200">
+						<include>Buttonsetting</include>
+						<label>主页面静态图片做背景</label>
+						<onclick>Skin.ToggleSetting(staticbg)</onclick>
+						<selected>Skin.HasSetting(staticbg)</selected>
+					</control-->
+					<control type="button" id="2203">
+						<include>Buttonsetting</include>
+						<label>轮播壁纸间隔时间(填入0-30整数,0为关闭)</label>
+						<label2>$VAR[autochangebgtime]秒</label2>
+						<onclick>Skin.SetNumeric(autochangebg)</onclick>
+					</control>
+					<control type="button" id="2204">
+						<include>Buttonsetting</include>
+						<label>   -选择同一壁纸文件夹</label>
+						<label2>[COLOR=selected]$VAR[allchangebgfolder][/COLOR]</label2>
+						<onclick condition="!String.IsEmpty(Skin.String(allchangebgimg))">Skin.SetString(allchangebgimg,"")</onclick>
+						<onclick>Skin.SetPath(allchangebgimg)</onclick>
+						<visible>!String.IsEqual(Skin.String(autochangebg),0)</visible>
+					</control>
+					<control type="radiobutton" id="2201">
+						<include>Buttonsetting</include>
+						<label>自定义默认背景</label>
+						<onclick>Skin.ToggleSetting(allowcustombg)</onclick>
+						<selected>Skin.HasSetting(allowcustombg)</selected>
+					</control>
+					<control type="button" id="2202">
+						<include>Buttonsetting</include>
+						<label>   -选择默认背景</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(Defaultbgimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(Defaultbgimg)</onclick>
+						<visible>Skin.HasSetting(allowcustombg)</visible>
+					</control>
+					<control type="radiobutton" id="2292">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>$LOCALIZE[31111] - 直播</label>
+						<onclick>Skin.ToggleSetting(HomeMenuNoTVButton)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocus)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocusItem)</onclick>
+						<selected>Skin.HasSetting(HomeMenuNoTVButton)</selected>
+					</control>
+					<control type="button" id="22921">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义直播图标和壁纸</label>
+						<onclick>Skin.SelectBool(31399, 31390|tvdefault, 31396|tvonlyicon, 31397|tvonlybg, 31398|tviconandbg)</onclick>
+						<label2>$VAR[tviconbgselect]</label2>
+						<visible>!Skin.HasSetting(HomeMenuNoTVButton)</visible>
+					</control>
+					<control type="button" id="22922">
+						<include>Buttonsetting</include>
+						<label>   -选择直播图标</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(tvCustomiconimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(tvCustomiconimg)</onclick>
+						<visible>Skin.HasSetting(tvonlyicon) | Skin.HasSetting(tviconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoTVButton)</visible>
+					</control>
+					<control type="button" id="22923">
+						<include>Buttonsetting</include>
+						<label>   -选择直播页壁纸</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(tvCustombgimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(tvCustombgimg)</onclick>
+						<visible>Skin.HasSetting(tvonlybg) | Skin.HasSetting(tviconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoTVButton)</visible>
+					</control>
+					<control type="button" id="22924">
+						<include>Buttonsetting</include>
+						<label>   -直播页壁纸文件夹</label>
+						<label2>[COLOR=selected]$VAR[tvpagecustomfolder][/COLOR]</label2>
+						<onclick>Skin.SetString(tvCustombgfolder,"")</onclick>
+						<onclick>Skin.SetPath(tvCustombgfolder)</onclick>
+						<visible>Skin.HasSetting(tvonlybg) | Skin.HasSetting(tviconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoTVButton) + !String.IsEqual(Skin.String(autochangebg),0)</visible>
+					</control>
+					<control type="radiobutton" id="212">
+						<description>Show Search button</description>
+						<include>Buttonsetting</include>
+						<label>31148</label>
+						<onclick>Skin.ToggleSetting(HomepageHideSearch)</onclick>
+						<selected>Skin.HasSetting(HomepageHideSearch)</selected>
+					</control>
+					<control type="button" id="2121">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义搜索图标和壁纸</label>
+						<onclick>Skin.SelectBool(31399, 31390|searchdefault, 31396|searchonlyicon, 31397|searchonlybg, 31398|searchiconandbg)</onclick>
+						<label2>$VAR[searchiconbgselect]</label2>
+						<visible>!Skin.HasSetting(HomepageHideSearch)</visible>
+					</control>
+					<control type="button" id="2122">
+						<include>Buttonsetting</include>
+						<label>   -选择搜索图标</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(searchCustomiconimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(searchCustomiconimg)</onclick>
+						<visible>Skin.HasSetting(searchonlyicon) | Skin.HasSetting(searchiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomepageHideSearch)</visible>
+					</control>
+					<control type="button" id="2123">
+						<include>Buttonsetting</include>
+						<label>   -选择搜索页壁纸</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(searchCustombgimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(searchCustombgimg)</onclick>
+						<visible>Skin.HasSetting(searchonlybg) | Skin.HasSetting(searchiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomepageHideSearch)</visible>
+					</control>
+					<control type="button" id="2124">
+						<include>Buttonsetting</include>
+						<label>   -搜索页壁纸文件夹</label>
+						<label2>[COLOR=selected]$VAR[searchpagecustomfolder][/COLOR]</label2>
+						<onclick>Skin.SetString(searchCustombgfolder,"")</onclick>
+						<onclick>Skin.SetPath(searchCustombgfolder)</onclick>
+						<visible>Skin.HasSetting(searchonlybg) | Skin.HasSetting(searchiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomepageHideSearch) + !String.IsEqual(Skin.String(autochangebg),0)</visible>
+					</control>
+					<control type="radiobutton" id="2211">
+						<description>Hide Videos Button</description>
+						<include>Buttonsetting</include>
+						<label>$LOCALIZE[31111] - $VAR[menuname1var]</label>
+						<onclick>Skin.ToggleSetting(HomeMenuNoclouddrive)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocus)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocusItem)</onclick>
+						<selected>Skin.HasSetting(HomeMenuNoclouddrive)</selected>
+					</control>
+					<control type="button" id="21111">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义名称</label>
+						<onclick>Skin.SetString(menuname1)</onclick>
+						<label2>$VAR[menuname1var]</label2>
+						<visible>!Skin.HasSetting(HomeMenuNoclouddrive)</visible>
+					</control>
+					<control type="button" id="21112">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义图标和壁纸</label>
+						<onclick>Skin.SelectBool(31399, 31390|clouddriveiconbgdefault, 31396|clouddriveonlyicon, 31397|clouddriveonlybg, 31398|clouddriveiconandbg)</onclick>
+						<label2>$VAR[clouddriveiconbgselect]</label2>
+						<visible>!Skin.HasSetting(HomeMenuNoclouddrive)</visible>
+					</control>
+					<control type="button" id="21113">
+						<include>Buttonsetting</include>
+						<label>   -选择图标</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(clouddriveCustomiconimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(clouddriveCustomiconimg)</onclick>
+						<visible>Skin.HasSetting(clouddriveonlyicon) | Skin.HasSetting(clouddriveiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoclouddrive)</visible>
+					</control>
+					<control type="button" id="21114">
+						<include>Buttonsetting</include>
+						<label>   -选择壁纸</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(clouddriveCustombgimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(clouddriveCustombgimg)</onclick>
+						<visible>Skin.HasSetting(clouddriveonlybg) | Skin.HasSetting(clouddriveiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoclouddrive)</visible>
+					</control>
+					<control type="button" id="21115">
+						<include>Buttonsetting</include>
+						<label>   -壁纸文件夹</label>
+						<label2>[COLOR=selected]$VAR[clouddrivepagecustomfolder][/COLOR]</label2>
+						<onclick>Skin.SetString(clouddriveCustombgfolder,"")</onclick>
+						<onclick>Skin.SetPath(clouddriveCustombgfolder)</onclick>
+						<visible>Skin.HasSetting(clouddriveonlybg) | Skin.HasSetting(clouddriveiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoclouddrive) + !String.IsEqual(Skin.String(autochangebg),0)</visible>
+					</control>
+				    <control type="radiobutton" id="311">
+						<include>Buttonsetting</include>
+						<label>   -使用自定义路径</label>
+						<onclick>Skin.ToggleSetting(cd2UseCustompath)</onclick>
+						<onclick>Skin.SetString(cd2Custompath,"")</onclick>
+						<selected>Skin.HasSetting(cd2UseCustompath)</selected>
+					</control>
+					<control type="button" id="312">
+						<include>Buttonsetting</include>
+						<label>   -自定义路径</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(cd2Custompath)][/COLOR]</label2>
+						<onclick>Skin.SetPath(cd2Custompath)</onclick>
+						<visible>Skin.HasSetting(cd2UseCustompath)</visible>
+					</control>
+					<control type="radiobutton" id="2212">
+						<description>Hide Videos Button</description>
+						<include>Buttonsetting</include>
+						<label>$LOCALIZE[31111] - $VAR[menuname2var]</label>
+						<onclick>Skin.ToggleSetting(HomeMenuNolandrive)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocus)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocusItem)</onclick>
+						<selected>Skin.HasSetting(HomeMenuNolandrive)</selected>
+					</control>
+					<control type="button" id="22125">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义名称</label>
+						<onclick>Skin.SetString(menuname2)</onclick>
+						<label2>$VAR[menuname2var]</label2>
+						<visible>!Skin.HasSetting(HomeMenuNoclouddrive)</visible>
+					</control>
+					<control type="button" id="22121">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义图标和壁纸</label>
+						<onclick>Skin.SelectBool(31399, 31390|laniconbgdefault, 31396|lanonlyicon, 31397|lanonlybg, 31398|laniconandbg)</onclick>
+						<label2>$VAR[laniconbgselect]</label2>
+						<visible>!Skin.HasSetting(HomeMenuNolandrive)</visible>
+					</control>
+					<control type="button" id="22123">
+						<include>Buttonsetting</include>
+						<label>   -选择图标</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(lanCustomiconimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(lanCustomiconimg)</onclick>
+						<visible>Skin.HasSetting(lanonlyicon) | Skin.HasSetting(laniconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNolandrive)</visible>
+					</control>
+					<control type="button" id="22122">
+						<include>Buttonsetting</include>
+						<label>   -选择壁纸</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(lanCustombgimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(lanCustombgimg)</onclick>
+						<visible>Skin.HasSetting(lanonlybg) | Skin.HasSetting(laniconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNolandrive)</visible>
+					</control>
+					<control type="button" id="22124">
+						<include>Buttonsetting</include>
+						<label>   -本地壁纸文件夹</label>
+						<label2>[COLOR=selected]$VAR[lanpagecustomfolder][/COLOR]</label2>
+						<onclick>Skin.SetString(lanCustombgfolder,"")</onclick>
+						<onclick>Skin.SetPath(lanCustombgfolder)</onclick>
+						<visible>Skin.HasSetting(lanonlybg) | Skin.HasSetting(laniconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNolandrive) + !String.IsEqual(Skin.String(autochangebg),0)</visible>
+					</control>
+				    <control type="radiobutton" id="3111">
+						<include>Buttonsetting</include>
+						<label>   -允许自定义路径</label>
+						<onclick>Skin.ToggleSetting(lanUseCustompath)</onclick>
+						<selected>Skin.HasSetting(lanUseCustompath)</selected>
+					</control>
+					<control type="button" id="313">
+						<include>Buttonsetting</include>
+						<label>   -自定义路径</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(lanCustompath)][/COLOR]</label2>
+						<onclick>Skin.SetPath(lanCustompath)</onclick>
+						<visible>Skin.HasSetting(lanUseCustompath)</visible>
+					</control>
+					<control type="radiobutton" id="2213">
+						<include>Buttonsetting</include>
+						<label>$LOCALIZE[31111] - 本地硬盘</label>
+						<onclick>Skin.ToggleSetting(HomeMenuNolocaldrive)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocus)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocusItem)</onclick>
+						<selected>!Skin.HasSetting(HomeMenuNolocaldrive)</selected>
+					</control>
+					<control type="button" id="22131">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义本地硬盘图标和壁纸</label>
+						<onclick>Skin.SelectBool(31399, 31390|localdriveiconbgdefault, 31396|localdriveonlyicon, 31397|localdriveonlybg, 31398|localdriveiconandbg)</onclick>
+						<label2>$VAR[localdriveiconbgselect]</label2>
+						<visible>Skin.HasSetting(HomeMenuNolocaldrive)</visible>
+					</control>
+					<control type="button" id="22133">
+						<include>Buttonsetting</include>
+						<label>   -选择本地硬盘图标</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(localdriveCustomiconimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(localdriveCustomiconimg)</onclick>
+						<visible>Skin.HasSetting(localdriveonlyicon) | Skin.HasSetting(localdriveiconandbg)</visible>
+						<visible>Skin.HasSetting(HomeMenuNolocaldrive)</visible>
+					</control>
+					<control type="button" id="22132">
+						<include>Buttonsetting</include>
+						<label>   -选择本地硬盘页壁纸</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(localdriveCustombgimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(localdriveCustombgimg)</onclick>
+						<visible>Skin.HasSetting(localdriveonlybg) | Skin.HasSetting(localdriveiconandbg)</visible>
+						<visible>Skin.HasSetting(HomeMenuNolocaldrive)</visible>
+					</control>
+					<control type="button" id="22134">
+						<include>Buttonsetting</include>
+						<label>   -本地硬盘页壁纸文件夹</label>
+						<label2>[COLOR=selected]$VAR[localdrivepagecustomfolder][/COLOR]</label2>
+						<onclick>Skin.SetString(localdriveCustombgfolder,"")</onclick>
+						<onclick>Skin.SetPath(localdriveCustombgfolder)</onclick>
+						<visible>Skin.HasSetting(localdriveonlybg) | Skin.HasSetting(localdriveiconandbg)</visible>
+						<visible>Skin.HasSetting(HomeMenuNolocaldrive) + !String.IsEqual(Skin.String(autochangebg),0)</visible>
+					</control>
+										<control type="radiobutton" id="2214">
+						<description>Hide Video Addons Button</description>
+						<include>Buttonsetting</include>
+						<label>$LOCALIZE[31111] - 视频插件</label>
+						<onclick>Skin.ToggleSetting(HomeMenuNovideoaddons)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocus)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocusItem)</onclick>
+						<selected>Skin.HasSetting(HomeMenuNovideoaddons)</selected>
+					</control>
+<control type="radiobutton" id="221">
+						<description>Hide Videos Button</description>
+						<include>Buttonsetting</include>
+						<label>$LOCALIZE[31111] - 资料库</label>
+						<onclick>Skin.ToggleSetting(HomeMenuNoVideosButton)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocus)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocusItem)</onclick>
+						<selected>Skin.HasSetting(HomeMenuNoVideosButton)</selected>
+					</control>
+					<control type="button" id="22111">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义资料库图标和壁纸</label>
+						<onclick>Skin.SelectBool(31399, 31390|libraryiconbgdefault, 31396|libraryonlyicon, 31397|libraryonlybg, 31398|libraryiconandbg)</onclick>
+						<label2>$VAR[libraryiconbgselect]</label2>
+						<visible>!Skin.HasSetting(HomeMenuNoVideosButton)</visible>
+					</control>
+					<control type="button" id="22113">
+						<include>Buttonsetting</include>
+						<label>   -选择资料库图标</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(libraryCustomiconimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(libraryCustomiconimg)</onclick>
+						<visible>Skin.HasSetting(libraryonlyicon) | Skin.HasSetting(libraryiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoVideosButton)</visible>
+					</control>
+					<control type="button" id="22112">
+						<include>Buttonsetting</include>
+						<label>   -选择资料库壁纸</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(libraryCustombgimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(libraryCustombgimg)</onclick>
+						<visible>Skin.HasSetting(libraryonlybg) | Skin.HasSetting(libraryiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoVideosButton)</visible>
+					</control>
+					<control type="button" id="22114">
+						<include>Buttonsetting</include>
+						<label>   -资料库页壁纸文件夹</label>
+						<label2>[COLOR=selected]$VAR[librarypagecustomfolder][/COLOR]</label2>
+						<onclick>Skin.SetString(libraryCustombgfolder,"")</onclick>
+						<onclick>Skin.SetPath(libraryCustombgfolder)</onclick>
+						<visible>Skin.HasSetting(libraryonlybg) | Skin.HasSetting(libraryiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoVideosButton) + !String.IsEqual(Skin.String(autochangebg),0)</visible>
+					</control>
+				    <control type="radiobutton" id="3112">
+						<include>Buttonsetting</include>
+						<label>   -主页面资料库使用自定义路径</label>
+						<onclick>Skin.ToggleSetting(libraryUseCustompath)</onclick>
+						<selected>Skin.HasSetting(libraryUseCustompath)</selected>
+					</control>
+					<control type="button" id="31411">
+						<include>Buttonsetting</include>
+						<label>   -资料库路径</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(libraryCustompath)][/COLOR]</label2>
+						<onclick>Skin.SetPath(libraryCustompath)</onclick>
+						<visible>Skin.HasSetting(libraryUseCustompath)</visible>
+					</control>
+					<control type="radiobutton" id="222">
+						<description>Hide Movies Button</description>
+						<include>Buttonsetting</include>
+						<label>$LOCALIZE[31111] - $LOCALIZE[20342]</label>
+						<onclick>Skin.ToggleSetting(HomeMenuNoMovieButton)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocus)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocusItem)</onclick>
+						<selected>Skin.HasSetting(HomeMenuNoMovieButton)</selected>
+					</control>
+					<control type="button" id="2221">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义电影图标和壁纸</label>
+						<onclick>Skin.SelectBool(31399, 31390|movieiconbgdefault, 31396|movieonlyicon, 31397|movieonlybg, 31398|movieiconandbg)</onclick>
+						<label2>$VAR[movieiconbgselect]</label2>
+						<visible>!Skin.HasSetting(HomeMenuNoMovieButton)</visible>
+					</control>
+					<control type="button" id="2223">
+						<include>Buttonsetting</include>
+						<label>   -选择电影图标</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(movieCustomiconimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(movieCustomiconimg)</onclick>
+						<visible>Skin.HasSetting(movieonlyicon) | Skin.HasSetting(movieiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoMovieButton)</visible>
+					</control>
+					<control type="button" id="2222">
+						<include>Buttonsetting</include>
+						<label>   -选择电影页壁纸</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(movieCustombgimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(movieCustombgimg)</onclick>
+						<visible>Skin.HasSetting(movieonlybg) | Skin.HasSetting(movieiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoMovieButton)</visible>
+					</control>
+					<control type="button" id="2224">
+						<include>Buttonsetting</include>
+						<label>   -电影页壁纸文件夹</label>
+						<label2>[COLOR=selected]$VAR[moviepagecustomfolder][/COLOR]</label2>
+						<onclick>Skin.SetString(movieCustombgfolder,"")</onclick>
+						<onclick>Skin.SetPath(movieCustombgfolder)</onclick>
+						<visible>Skin.HasSetting(movieonlybg) | Skin.HasSetting(movieiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNomovieButton) + !String.IsEqual(Skin.String(autochangebg),0)</visible>
+					</control>
+					<control type="radiobutton" id="223">
+						<description>Hide TV Shows Button</description>
+						<include>Buttonsetting</include>
+						<label>$LOCALIZE[31111] - $LOCALIZE[20343]</label>
+						<onclick>Skin.ToggleSetting(HomeMenuNoTVShowButton)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocus)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocusItem)</onclick>
+						<selected>Skin.HasSetting(HomeMenuNoTVShowButton)</selected>
+					</control>
+					<control type="button" id="2231">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义剧集图标和壁纸</label>
+						<onclick>Skin.SelectBool(31399, 31390|TVShowiconbgdefault, 31396|TVShowonlyicon, 31397|TVShowonlybg, 31398|TVShowiconandbg)</onclick>
+						<label2>$VAR[TVShowiconbgselect]</label2>
+						<visible>!Skin.HasSetting(HomeMenuNoTVShowButton)</visible>
+					</control>
+					<control type="button" id="2233">
+						<include>Buttonsetting</include>
+						<label>   -选择剧集图标</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(TVShowCustomiconimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(TVShowCustomiconimg)</onclick>
+						<visible>Skin.HasSetting(TVShowonlyicon) | Skin.HasSetting(TVShowiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoTVShowButton)</visible>
+					</control>
+					<control type="button" id="2232">
+						<include>Buttonsetting</include>
+						<label>   -选择剧集页壁纸</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(TVShowCustombgimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(TVShowCustombgimg)</onclick>
+						<visible>Skin.HasSetting(TVShowonlybg) | Skin.HasSetting(TVShowiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoTVShowButton)</visible>
+					</control>
+					<control type="button" id="2234">
+						<include>Buttonsetting</include>
+						<label>   -剧集页壁纸文件夹</label>
+						<label2>[COLOR=selected]$VAR[TVShowpagecustomfolder][/COLOR]</label2>
+						<onclick>Skin.SetString(TVShowCustombgfolder,"")</onclick>
+						<onclick>Skin.SetPath(TVShowCustombgfolder)</onclick>
+						<visible>Skin.HasSetting(TVShowonlybg) | Skin.HasSetting(TVShowiconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoTVShowButton) + !String.IsEqual(Skin.String(autochangebg),0)</visible>
+					</control>
+					<control type="radiobutton" id="224">
+						<description>Hide Music Button</description>
+						<include>Buttonsetting</include>
+						<label>$LOCALIZE[31111] - $LOCALIZE[2]</label>
+						<onclick>Skin.ToggleSetting(HomeMenuNoMusicButton)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocus)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocusItem)</onclick>
+						<selected>Skin.HasSetting(HomeMenuNoMusicButton)</selected>
+					</control>
+					<control type="button" id="2241">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义音乐图标和壁纸</label>
+						<onclick>Skin.SelectBool(31399, 31390|Musiciconbgdefault, 31396|Musiconlyicon, 31397|Musiconlybg, 31398|Musiciconandbg)</onclick>
+						<label2>$VAR[Musiciconbgselect]</label2>
+						<visible>!Skin.HasSetting(HomeMenuNoMusicButton)</visible>
+					</control>
+					<control type="button" id="2243">
+						<include>Buttonsetting</include>
+						<label>   -选择音乐图标</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(MusicCustomiconimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(MusicCustomiconimg)</onclick>
+						<visible>Skin.HasSetting(Musiconlyicon) | Skin.HasSetting(Musiciconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoMusicButton)</visible>
+					</control>
+					<control type="button" id="2242">
+						<include>Buttonsetting</include>
+						<label>   -选择音乐页壁纸</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(MusicCustombgimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(MusicCustombgimg)</onclick>
+						<visible>Skin.HasSetting(Musiconlybg) | Skin.HasSetting(Musiciconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoMusicButton)</visible>
+					</control>
+					<control type="button" id="2244">
+						<include>Buttonsetting</include>
+						<label>   -音乐页壁纸文件夹</label>
+						<label2>[COLOR=selected]$VAR[Musicpagecustomfolder][/COLOR]</label2>
+						<onclick>Skin.SetString(MusicCustombgfolder,"")</onclick>
+						<onclick>Skin.SetPath(MusicCustombgfolder)</onclick>
+						<visible>Skin.HasSetting(Musiconlybg) | Skin.HasSetting(Musiciconandbg)</visible>
+						<visible>!Skin.HasSetting(HomeMenuNoMusicButton) + !String.IsEqual(Skin.String(autochangebg),0)</visible>
+					</control>
+					<control type="radiobutton" id="226">
+						<description>Hide Programs Button</description>
+						<include>Buttonsetting</include>
+						<label>$LOCALIZE[31111] - $LOCALIZE[24001]</label>
+						<onclick>Skin.ToggleSetting(HomeMenuNoProgramsButton)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocus)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocusItem)</onclick>
+						<selected>!Skin.HasSetting(HomeMenuNoProgramsButton)</selected>
+					</control>
+					<control type="button" id="2261">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义插件图标和壁纸</label>
+						<onclick>Skin.SelectBool(31399, 31390|Programsiconbgdefault, 31396|Programsonlyicon, 31397|Programsonlybg, 31398|Programsiconandbg)</onclick>
+						<label2>$VAR[Programsiconbgselect]</label2>
+						<visible>Skin.HasSetting(HomeMenuNoProgramsButton)</visible>
+					</control>
+					<control type="button" id="2263">
+						<include>Buttonsetting</include>
+						<label>   -选择插件图标</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(ProgramsCustomiconimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(ProgramsCustomiconimg)</onclick>
+						<visible>Skin.HasSetting(Programsonlyicon) | Skin.HasSetting(Programsiconandbg)</visible>
+						<visible>Skin.HasSetting(HomeMenuNoProgramsButton)</visible>
+					</control>
+					<control type="button" id="2262">
+						<include>Buttonsetting</include>
+						<label>   -选择插件页壁纸</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(ProgramsCustombgimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(ProgramsCustombgimg)</onclick>
+						<visible>Skin.HasSetting(Programsonlybg) | Skin.HasSetting(Programsiconandbg)</visible>
+						<visible>Skin.HasSetting(HomeMenuNoProgramsButton)</visible>
+					</control>
+					<control type="button" id="2264">
+						<include>Buttonsetting</include>
+						<label>   -插件页壁纸文件夹</label>
+						<label2>[COLOR=selected]$VAR[Programspagecustomfolder][/COLOR]</label2>
+						<onclick>Skin.SetString(ProgramsCustombgfolder,"")</onclick>
+						<onclick>Skin.SetPath(ProgramsCustombgfolder)</onclick>
+						<visible>Skin.HasSetting(Programsonlybg) | Skin.HasSetting(Programsiconandbg)</visible>
+						<visible>Skin.HasSetting(HomeMenuNoProgramsButton) + !String.IsEqual(Skin.String(autochangebg),0)</visible>
+					</control>
+					<control type="radiobutton" id="225">
+						<include>Buttonsetting</include>
+						<label>$LOCALIZE[31111] - 设置</label>
+						<onclick>Skin.ToggleSetting(HomeMenuNosettingButton)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocus)</onclick>
+						<onclick>Skin.Reset(DefaultHomeFocusItem)</onclick>
+						<selected>Skin.HasSetting(HomeMenuNosettingButton)</selected>
+						<enable>!true</enable>
+					</control>
+					<control type="button" id="2251">
+						<description>Hide TV Button</description>
+						<include>Buttonsetting</include>
+						<label>   -自定义设置图标和壁纸</label>
+						<onclick>Skin.SelectBool(31399, 31390|settingsiconbgdefault, 31396|settingsonlyicon, 31397|settingsonlybg, 31398|settingsiconandbg)</onclick>
+						<label2>$VAR[settingsiconbgselect]</label2>
+					</control>
+					<control type="button" id="2253">
+						<include>Buttonsetting</include>
+						<label>   -选择设置图标</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(settingsCustomiconimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(settingsCustomiconimg)</onclick>
+						<visible>Skin.HasSetting(settingsonlyicon) | Skin.HasSetting(settingsiconandbg)</visible>
+					</control>
+					<control type="button" id="2252">
+						<include>Buttonsetting</include>
+						<label>   -选择设置页壁纸</label>
+						<label2>[COLOR=selected]$INFO[Skin.String(settingsCustombgimg)][/COLOR]</label2>
+						<onclick>Skin.SetImage(settingsCustombgimg)</onclick>
+						<visible>Skin.HasSetting(settingsonlybg) | Skin.HasSetting(settingsiconandbg)</visible>
+					</control>
+					<control type="button" id="2254">
+						<include>Buttonsetting</include>
+						<label>   -设置页壁纸文件夹</label>
+						<label2>[COLOR=selected]$VAR[settingspagecustomfolder][/COLOR]</label2>
+						<onclick>Skin.SetString(settingsCustombgfolder,"")</onclick>
+						<onclick>Skin.SetPath(settingsCustombgfolder)</onclick>
+						<visible>Skin.HasSetting(settingsonlybg) | Skin.HasSetting(settingsiconandbg)</visible>
+						<visible>!String.IsEqual(Skin.String(autochangebg),0)</visible>
+					</control>
+					</control>
+				<control type="scrollbar" id="64">
+					<left>1590</left>
+					<top>90</top>
+					<width>38</width>
+					<height>795</height>
+					<texturesliderbackground border="0,28,0,28">ScrollBarV.png</texturesliderbackground>
+					<texturesliderbar border="0,28,0,28">ScrollBarV_bar.png</texturesliderbar>
+					<texturesliderbarfocus border="0,28,0,28">ScrollBarV_bar_focus.png</texturesliderbarfocus>
+					<textureslidernib>ScrollBarNib.png</textureslidernib>
+					<textureslidernibfocus>ScrollBarNib.png</textureslidernibfocus>
+					<onleft>9004</onleft>
+					<onright>9000</onright>
+					<showonepage>false</showonepage>
+					<orientation>vertical</orientation>
+					<visible>Container(9000).Hasfocus(4)</visible>
+				</control>
+				<control type="grouplist" id="9007">
+						<visible>Container(9000).Hasfocus(7)</visible>
+						<left>435</left>
+						<top>90</top>
+						<width>1125</width>
+						<height>795</height>
+						<itemgap>0</itemgap>
+						<pagecontrol>67</pagecontrol>
+						<onleft>9000</onleft>
+						<onright>67</onright>
+						<onup>9007</onup>
+						<ondown>9007</ondown>
+						<control type="label" id="400">
+							<width>1125</width>
+							<height>68</height>
+							<font>font13_title</font>
+							<label>播放页面</label>
+							<textcolor>blue</textcolor>
+							<shadowcolor>black</shadowcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+						</control>
+					<control type="button" id="101">
+						<include>Buttonsetting</include>
+						<label>启用VS10转SDR播放方式</label>
+						<onclick>Skin.SelectBool(31425, 31426|autosdr, 31427|forcesdr, 31417|offsdr)</onclick>
+						<label2>$VAR[transfersdr]</label2>
+					</control>	
+					<control type="button" id="1013">
+						<include>Buttonsetting</include>
+						<label>开启修复版续播(ISO字幕/音轨并可切换)</label>
+						<onclick>Skin.SelectBool(31414, 31415|allvideos,31417|offresume)</onclick>
+						<label2>$VAR[resumeplayvar]</label2>
+					</control>
+					<control type="radiobutton" id="1020">
+						<include>Buttonsetting</include>
+						<label>开启剧集跳过片头/片尾功能</label>
+						<onclick>Skin.ToggleSetting(tvshowjump)</onclick>
+						<selected>!Skin.HasSetting(tvshowjump)</selected>
+					</control>
+					<control type="radiobutton" id="10203">
+						<include>Buttonsetting</include>
+						<label>  -自动播放下一集(即使未标记片尾点)</label>
+						<onclick>Skin.ToggleSetting(autoplaynext)</onclick>
+						<selected>Skin.HasSetting(autoplaynext)</selected>
+						<visible>!Skin.HasSetting(tvshowjump)</visible>
+					</control>
+					<control type="radiobutton" id="10201">
+						<include>Buttonsetting</include>
+						<label>  -关闭跳过片头/片尾提示窗</label>
+						<onclick>Skin.ToggleSetting(tvshowjumpinfo)</onclick>
+						<selected>Skin.HasSetting(tvshowjumpinfo)</selected>
+						<visible>!Skin.HasSetting(tvshowjump)</visible>
+					</control>
+					<control type="button" id="10202">
+			            <include>Buttonsetting</include>
+						<label>   -删除(复位)所有片头/片尾记录</label>
+						<onclick>RunScript(special://skin/scripts/deletjump.py)</onclick>
+					</control>
+					<control type="radiobutton" id="2133">
+						<include>Buttonsetting</include>
+						<label>启用播放记录功能</label>
+						<onclick>Skin.ToggleSetting(subhistory)</onclick>
+						<selected>!Skin.HasSetting(subhistory)</selected>
+					</control>
+					<control type="button" id="2134">
+						<include>Buttonsetting</include>
+						<label>  -播放记录存储数量(默认为50条)</label>
+						<label2>$VAR[historynumvar]条</label2>
+						<onclick>Skin.SetNumeric(historynum)</onclick>
+						<visible>!Skin.HasSetting(subhistory)</visible>
+					</control>
+				   <control type="radiobutton" id="411">
+					    <include>Buttonsetting</include>
+					    <label>点击剧集直接播放(不进入详情页)</label>
+					    <selected>Skin.HasSetting(noepdetail)</selected>
+					    <onclick>Skin.ToggleSetting(noepdetail)</onclick>
+				   </control>
+					<control type="radiobutton" id="107">
+						<include>Buttonsetting</include>
+						<label>使用简易一键音轨选择窗</label>
+						<onclick>Skin.ToggleSetting(simpleaudio)</onclick>
+						<selected>Skin.HasSetting(simpleaudio)</selected>
+					</control>
+					<control type="radiobutton" id="1042">
+						<include>Buttonsetting</include>
+						<label>字幕移动和缩放只对当前影片有效(不再记忆)</label>
+						<onclick>Skin.ToggleSetting(subautoreset)</onclick>
+						<selected>Skin.HasSetting(subautoreset)</selected>
+					</control>
+					<control type="radiobutton" id="104">
+						<include>Buttonsetting</include>
+						<label>一键选择字幕后自动回退1秒(快速显示新字幕)</label>
+						<onclick>Skin.ToggleSetting(autosubback)</onclick>
+						<selected>!Skin.HasSetting(autosubback)</selected>
+					</control>
+					<control type="radiobutton" id="1041">
+						<include>Buttonsetting</include>
+						<label>呼出一键字幕/音轨自动暂停播放</label>
+						<onclick>Skin.ToggleSetting(popautopause)</onclick>
+						<selected>Skin.HasSetting(popautopause)</selected>
+					</control>
+					<control type="radiobutton" id="105">
+						<include>Buttonsetting</include>
+						<label>按返回键直接停止播放(不再弹出确认窗)</label>
+						<onclick>Skin.ToggleSetting(backstopplay)</onclick>
+						<selected>Skin.HasSetting(backstopplay)</selected>
+					</control>
+					<control type="radiobutton" id="1051">
+						<include>Buttonsetting</include>
+						<label>隐藏暂停时屏幕上方的进度小窗及暂停图标</label>
+						<onclick>Skin.ToggleSetting(pausefullscreen)</onclick>
+						<selected>Skin.HasSetting(pausefullscreen)</selected>
+					</control>
+					<control type="radiobutton" id="112">
+						<include>Buttonsetting</include>
+						<label>播放页面展示海报(替代光盘转动)</label>
+						<onclick>Skin.ToggleSetting(posterinplaypage)</onclick>
+						<selected>Skin.HasSetting(posterinplaypage)</selected>
+					</control>
+					<control type="radiobutton" id="1181">
+					    <include>Buttonsetting</include>
+					    <label>自动延迟关闭播放进度条和快捷字幕/音轨选择窗</label>
+					    <selected>Skin.HasSetting(OSDAutoClose)</selected>
+					    <onclick>Skin.ToggleSetting(OSDAutoClose)</onclick>
+				</control>
+				<control type="button" id="1182">
+				        <include>Buttonsetting</include>
+					    <label>- 设定自动关闭时间</label>
+					    <label2>$VAR[SkinSettingOSDAutoCloseTime]秒</label2>
+					    <onclick>Skin.SetNumeric(OSDAutoCloseTime)</onclick>
+					    <enable>Skin.HasSetting(OSDAutoClose)</enable>
+				 </control>		
+					<control type="button" id="307">
+						<include>Buttonsetting</include>
+						<label>一键缩放画面比例(填入50-200整数)</label>
+					    <label2>$VAR[zoomratiovar]</label2>
+						<onclick>Skin.SetString(zoomnumber,1)</onclick>
+						<onclick>Skin.SetNumeric(zoomratio)</onclick>
+					</control>
+					<control type="radiobutton" id="3071">
+						<include>Buttonsetting</include>
+						<label>  - 下次播放自动执行画面缩放</label>
+						<onclick>Skin.ToggleSetting(autozoom)</onclick>
+						<selected>Skin.HasSetting(autozoom)</selected>
+			            <visible>!String.IsEmpty(Skin.String(zoomratio)) | String.IsEqual(Skin.String(zoomratio),100)</visible>
+					</control>
+					<control type="radiobutton" id="309">
+						<include>Buttonsetting</include>
+						<label>信息页及OSD格式标识采用简约风格</label>
+						<onclick>Skin.ToggleSetting(simpleflags)</onclick>
+						<selected>!Skin.HasSetting(simpleflags)</selected>
+					</control>
+					<control type="radiobutton" id="310">
+						<include>Buttonsetting</include>
+						<label>开启OSD简约风格布局</label>
+						<onclick>Skin.ToggleSetting(osdfuse3)</onclick>
+						<selected>!Skin.HasSetting(osdfuse3)</selected>
+					</control>
+					<control type="radiobutton" id="308">
+						<include>Buttonsetting</include>
+						<label>播放页面显示实时帧率</label>
+						<onclick>Skin.ToggleSetting(realfps)</onclick>
+						<selected>Skin.HasSetting(realfps)</selected>
+					</control>
+					<control type="radiobutton" id="306">
+						<include>Buttonsetting</include>
+						<label>开启上下黑边遮罩(适用于2.35屏幕)</label>
+						<onclick>Skin.ToggleSetting(235mask)</onclick>
+						<selected>Skin.HasSetting(235mask)</selected>
+					</control>
+					<control type="radiobutton" id="303">
+						<include>Buttonsetting</include>
+						<label>31124</label>
+						<onclick>Skin.ToggleSetting(ShowBackgroundVideo)</onclick>
+						<selected>!Skin.HasSetting(ShowBackgroundVideo)</selected>
+					</control>
+					<control type="radiobutton" id="304">
+						<include>Buttonsetting</include>
+						<label>31125</label>
+						<onclick>Skin.ToggleSetting(ShowBackgroundVis)</onclick>
+						<selected>!Skin.HasSetting(ShowBackgroundVis)</selected>
+					</control>				
+					<control type="radiobutton" id="3006">
+						<include>Buttonsetting</include>
+						<label>31966</label>
+						<onclick>Skin.ToggleSetting(ShowLogosFullscreen)</onclick>
+						<selected>!Skin.HasSetting(ShowLogosFullscreen)</selected>
+					</control>
+					<control type="radiobutton" id="3005">
+						<include>Buttonsetting</include>
+						<label>31965</label>
+						<onclick>Skin.ToggleSetting(ShowBigLogosOSD)</onclick>
+						<selected>!Skin.HasSetting(ShowBigLogosOSD)</selected>
+					</control>
+						</control>
+					<control type="scrollbar" id="67">
+					<left>1590</left>
+					<top>90</top>
+					<width>38</width>
+					<height>795</height>
+					<texturesliderbackground border="0,28,0,28">ScrollBarV.png</texturesliderbackground>
+					<texturesliderbar border="0,28,0,28">ScrollBarV_bar.png</texturesliderbar>
+					<texturesliderbarfocus border="0,28,0,28">ScrollBarV_bar_focus.png</texturesliderbarfocus>
+					<textureslidernib>ScrollBarNib.png</textureslidernib>
+					<textureslidernibfocus>ScrollBarNib.png</textureslidernibfocus>
+					<onleft>9007</onleft>
+					<onright>9000</onright>
+					<showonepage>false</showonepage>
+					<orientation>vertical</orientation>
+					<visible>Container(9000).Hasfocus(7)</visible>
+				</control>
+					
+			
+				<control type="grouplist" id="9005">
+						<visible>Container(9000).Hasfocus(5)</visible>
+						<left>435</left>
+						<top>90</top>
+						<width>1125</width>
+						<height>795</height>
+						<itemgap>0</itemgap>
+						<pagecontrol>65</pagecontrol>
+						<onleft>9000</onleft>
+						<onright>65</onright>
+						<onup>9005</onup>
+						<ondown>9005</ondown>
+						<control type="label" id="400">
+							<width>1125</width>
+							<height>68</height>
+							<font>font13_title</font>
+							<label>依赖插件</label>
+							<textcolor>blue</textcolor>
+							<shadowcolor>black</shadowcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+						</control>
+						<control type="radiobutton" id="501">
+							<width>1125</width>
+							<height>60</height>
+							<font>font13</font>
+							<label>plugin.video.themoviedb.helper</label>
+							<label2>$VAR[tmdbhelpercon]       </label2>
+							<textcolor>grey2</textcolor>
+							<focusedcolor>white</focusedcolor>
+							<texturefocus>MenuItemFOnew.png</texturefocus>
+							<texturenofocus>MenuItemNF.png</texturenofocus>
+							<onclick condition="System.HasAddon(plugin.video.themoviedb.helper) + System.AddonIsEnabled(plugin.video.themoviedb.helper)">RunScript(special://skin/scripts/tmdbhelper.py)</onclick>
+							<onclick condition="System.HasAddon(plugin.video.themoviedb.helper) + !System.AddonIsEnabled(plugin.video.themoviedb.helper)">EnableAddon(plugin.video.themoviedb.helper)</onclick>
+                            <onclick condition="!System.HasAddon(plugin.video.themoviedb.helper)">InstallAddon(plugin.video.themoviedb.helper)</onclick>
+                            <selected>System.HasAddon(plugin.video.themoviedb.helper) + System.AddonIsEnabled(plugin.video.themoviedb.helper)</selected>
+						</control>
+					   <control type="button" id="5011">
+						    <width>1125</width>
+						    <height>60</height>
+						    <font>font13</font>
+						    <label>输入TMDB  API  KEY</label>
+						    <label2>$VAR[tmdbapikey_1]</label2>
+						    <textcolor>grey2</textcolor>
+						    <focusedcolor>white</focusedcolor>
+						    <texturefocus>MenuItemFOnew.png</texturefocus>
+						    <texturenofocus>MenuItemNF.png</texturenofocus>
+						    <onclick>Skin.SetString(tmdbapikey)</onclick>
+						    <visible>System.HasAddon(plugin.video.themoviedb.helper) + System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
+					    </control>
+						<control type="radiobutton" id="502">
+							<width>1125</width>
+							<height>60</height>
+							<font>font13</font>
+							<label>script.skinvariables</label>
+							<label2>$VAR[skinvariablescon]       </label2>
+							<textcolor>grey2</textcolor>
+							<focusedcolor>white</focusedcolor>
+							<texturefocus>MenuItemFOnew.png</texturefocus>
+							<texturenofocus>MenuItemNF.png</texturenofocus>
+							<onclick condition="!System.HasAddon(script.skinvariables)">InstallAddon(script.skinvariables)</onclick>
+                            <onclick condition="!System.AddonIsEnabled(script.skinvariables) + System.HasAddon(script.skinvariables)">EnableAddon(script.skinvariables)</onclick>
+                            <onclick condition="System.AddonIsEnabled(script.skinvariables) + System.HasAddon(script.skinvariables)">Addon.OpenSettings(script.skinvariables)</onclick>
+                            <selected>System.AddonIsEnabled(script.skinvariables) + System.HasAddon(script.skinvariables)</selected>
+						</control>
+						<control type="radiobutton" id="5003">
+							<width>1125</width>
+							<height>60</height>
+							<font>font13</font>
+							<label>script.embuary.info</label>
+							<label2>$VAR[embuaryinfocon]       </label2>
+							<textcolor>grey2</textcolor>
+							<focusedcolor>white</focusedcolor>
+							<texturefocus>MenuItemFOnew.png</texturefocus>
+							<texturenofocus>MenuItemNF.png</texturenofocus>
+							<onclick condition="!System.HasAddon(script.embuary.info)">InstallAddon(script.embuary.info)</onclick>
+                            <onclick condition="!System.AddonIsEnabled(script.embuary.info) + System.HasAddon(script.embuary.info)">EnableAddon(script.embuary.info)</onclick>
+                            <onclick condition="System.AddonIsEnabled(script.embuary.info) + System.HasAddon(script.embuary.info)">Addon.OpenSettings(script.embuary.info)</onclick>
+                            <selected>System.AddonIsEnabled(script.embuary.info) + System.HasAddon(script.embuary.info)</selected>
+						</control>
+						<control type="radiobutton" id="5004">
+							<width>1125</width>
+							<height>60</height>
+							<font>font13</font>
+							<label>script.globalsearch</label>
+							<label2>$VAR[globalsearchcon]       </label2>
+							<textcolor>grey2</textcolor>
+							<focusedcolor>white</focusedcolor>
+							<texturefocus>MenuItemFOnew.png</texturefocus>
+							<texturenofocus>MenuItemNF.png</texturenofocus>
+							<onclick condition="!System.HasAddon(script.globalsearch)">InstallAddon(script.globalsearch)</onclick>
+                            <onclick condition="!System.AddonIsEnabled(script.globalsearch) + System.HasAddon(script.globalsearch)">EnableAddon(script.globalsearch)</onclick>
+                            <onclick condition="System.AddonIsEnabled(script.globalsearch) + System.HasAddon(script.globalsearch)">Addon.OpenSettings(script.globalsearch)</onclick>
+                            <selected>System.AddonIsEnabled(script.globalsearch) + System.HasAddon(script.globalsearch)</selected>
+						</control>
+					</control>
+					<control type="scrollbar" id="65">
+					<left>1590</left>
+					<top>90</top>
+					<width>38</width>
+					<height>795</height>
+					<texturesliderbackground border="0,28,0,28">ScrollBarV.png</texturesliderbackground>
+					<texturesliderbar border="0,28,0,28">ScrollBarV_bar.png</texturesliderbar>
+					<texturesliderbarfocus border="0,28,0,28">ScrollBarV_bar_focus.png</texturesliderbarfocus>
+					<textureslidernib>ScrollBarNib.png</textureslidernib>
+					<textureslidernibfocus>ScrollBarNib.png</textureslidernibfocus>
+					<onleft>9005</onleft>
+					<onright>9000</onright>
+					<showonepage>false</showonepage>
+					<orientation>vertical</orientation>
+					<visible>Container(9000).Hasfocus(5)</visible>
+				</control>
+					
+			</control>
+		</control>
+		<include>CommonNowPlaying</include>
+		<include>BehindDialogFadeOut</include>
+	</controls>
+</window>

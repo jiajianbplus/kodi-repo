@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window id="1117" type="dialog">
+	<defaultcontrol always="true">11000</defaultcontrol>
+	<onload condition="String.IsEqual(window(home).Property(osdcolordialog),osdcolor)">SetFocus(11300)</onload>
+	<include>dialogeffect</include>
+	<onunload>ClearProperty(osdcolordialog,Home)</onunload>
+	<onunload>ClearProperty(osdcolordialog_header,Home)</onunload>
+	<coordinates>
+		<left>680</left>
+		<top>210</top>
+	</coordinates>
+	<controls>
+		<control type="image">
+			<left>-680</left>
+			<top>-210</top>
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="$VAR[transselect1]">black-back.png</texture>
+		</control>
+		<control type="group" id="11000">
+			<centerleft>50%</centerleft>
+			<centertop>170</centertop>
+			<animation effect="fade" time="150">VisibleChange</animation>
+			<include content="DialogBackgroundCommons">
+				<param name="DialogBackgroundWidth" value="530" />
+				<param name="DialogBackgroundHeight" value="655" />
+				<param name="DialogHeaderWidth" value="490" />
+				<param name="DialogHeaderLabel" value="$INFO[Window(home).Property(osdcolordialog_header)]" />
+				<param name="DialogHeaderId" value="1" />
+				<param name="CloseButtonLeft" value="420" />
+				<param name="CloseButtonNav" value="10" />
+			</include>
+			<control type="grouplist" id="11300">
+				<visible>String.IsEqual(window(home).Property(osdcolordialog),osdcolor)</visible>
+				<animation effect="fade" time="150">VisibleChange</animation>
+				<left>30</left>
+				<top>105</top>
+				<width>450</width>
+				<height>520</height>
+				<itemgap>5</itemgap>
+				<onleft>60</onleft>
+				<onright>60</onright>
+				<onup>11300</onup>
+				<ondown>11300</ondown>
+				<orientation>vertical</orientation>
+			    <pagecontrol>60</pagecontrol>
+				<control type="button" id="11301">
+					<height>60</height>
+					<width>440</width>
+			        <font>fontContextMenu</font>
+			        <align>center</align>
+		            <texturenofocus />
+			        <texturefocus>diffuse/homebutton.png</texturefocus>
+					<label>[COLOR=ff0095e2]皮肤[/COLOR][COLOR=ff00b8d4]默认[/COLOR][COLOR=ff00b9ac]风格[/COLOR]</label>
+					<onclick>Skin.SetString(customcolor,"")</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>Dialog.Close(1117)</onclick>
+				</control>
+				<control type="button" id="11312">
+					<height>60</height>
+					<width>440</width>
+			        <font>fontContextMenu</font>
+			        <align>center</align>
+		            <texturenofocus />
+			        <texturefocus>diffuse/homebutton.png</texturefocus>
+					<label>[COLOR=fff4511e]随[/COLOR][COLOR=ff00a8c8]机[/COLOR][COLOR=ffe91e63]风[/COLOR][COLOR=ffCCFF00]格[/COLOR]</label>
+			        <textcolor>white</textcolor>
+			        <focusedcolor>black</focusedcolor>
+					<onclick>RunScript(special://skin/scripts/colorperday.py)</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>Dialog.Close(1117)</onclick>
+				</control>
+				<control type="button" id="11302">
+					<height>60</height>
+					<width>440</width>
+			        <font>fontContextMenu</font>
+			        <align>center</align>
+		            <texturenofocus />
+			        <texturefocus>diffuse/homebutton.png</texturefocus>
+					<label>亮白色</label>
+			        <textcolor>white</textcolor>
+			        <focusedcolor>black</focusedcolor>
+					<onclick>Skin.SetString(customcolor,white)</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>Dialog.Close(1117)</onclick>
+				</control>
+				<control type="button" id="11303">
+					<height>60</height>
+					<width>440</width>
+			        <font>fontContextMenu</font>
+			        <align>center</align>
+		            <texturenofocus />
+			        <texturefocus>diffuse/homebutton.png</texturefocus>
+					<label>[COLOR=FF5528A8]皇家高贵紫[/COLOR]</label>
+					<onclick>Skin.SetString(customcolor,ff5528a8)</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>Dialog.Close(1117)</onclick>
+				</control>
+				<control type="button" id="11304">
+					<height>60</height>
+					<width>440</width>
+			        <font>fontContextMenu</font>
+			        <align>center</align>
+		            <texturenofocus />
+			        <texturefocus>diffuse/homebutton.png</texturefocus>
+					<label>[COLOR=fff4511e]热带日落[/COLOR]</label>
+					<onclick>Skin.SetString(customcolor,fff4511e)</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>Dialog.Close(1117)</onclick>
+				</control>
+				<control type="button" id="11305">
+					<height>60</height>
+					<width>440</width>
+			        <font>fontContextMenu</font>
+			        <align>center</align>
+		            <texturenofocus />
+			        <texturefocus>diffuse/homebutton.png</texturefocus>
+					<label>[COLOR=ff00b8d4]水蓝经典[/COLOR]</label>
+					<onclick>Skin.SetString(customcolor,ff00b8d4)</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>Dialog.Close(1117)</onclick>
+				</control>
+				<control type="button" id="11306">
+					<height>60</height>
+					<width>440</width>
+			        <font>fontContextMenu</font>
+			        <align>center</align>
+		            <texturenofocus />
+			        <texturefocus>diffuse/homebutton.png</texturefocus>
+					<label>[COLOR=ffe91e63]迈阿密蒸汽波[/COLOR]</label>
+					<onclick>Skin.SetString(customcolor,ffe91e63)</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>Dialog.Close(1117)</onclick>
+				</control>
+				<control type="button" id="11307">
+					<height>60</height>
+					<width>440</width>
+			        <font>fontContextMenu</font>
+			        <align>center</align>
+		            <texturenofocus />
+			        <texturefocus>diffuse/homebutton.png</texturefocus>
+					<label>[COLOR=ff0091ea]蓝岩板[/COLOR]</label>
+					<onclick>Skin.SetString(customcolor,ff0091ea)</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>Dialog.Close(1117)</onclick>
+				</control>
+				<control type="button" id="11308">
+					<height>60</height>
+					<width>440</width>
+			        <font>fontContextMenu</font>
+			        <align>center</align>
+		            <texturenofocus />
+			        <texturefocus>diffuse/homebutton.png</texturefocus>
+					<label>[COLOR=ffCCFF00]荧光绿藻[/COLOR]</label>
+					<onclick>Skin.SetString(customcolor,ffCCFF00)</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>Dialog.Close(1117)</onclick>
+				</control>
+				<control type="button" id="11309">
+					<height>60</height>
+					<width>440</width>
+			        <font>fontContextMenu</font>
+			        <align>center</align>
+		            <texturenofocus />
+			        <texturefocus>diffuse/homebutton.png</texturefocus>
+					<label>[COLOR=ff7C4DFF]暗紫晶[/COLOR]</label>
+					<onclick>Skin.SetString(customcolor,ff7C4DFF)</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>Dialog.Close(1117)</onclick>
+				</control>
+				<control type="button" id="11310">
+					<height>60</height>
+					<width>440</width>
+			        <font>fontContextMenu</font>
+			        <align>center</align>
+		            <texturenofocus />
+			        <texturefocus>diffuse/homebutton.png</texturefocus>
+					<label>[COLOR=ffFFD740]赛博水滴[/COLOR]</label>
+					<onclick>Skin.SetString(customcolor,ffFFD740)</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>Dialog.Close(1117)</onclick>
+				</control>
+				<control type="button" id="11311">
+					<height>60</height>
+					<width>440</width>
+			        <font>fontContextMenu</font>
+			        <align>center</align>
+		            <texturenofocus />
+			        <texturefocus>diffuse/homebutton.png</texturefocus>
+					<label>[COLOR=ffD500F9]紫罗兰电波[/COLOR]</label>
+					<onclick>Skin.SetString(customcolor,ffD500F9)</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>Dialog.Close(1117)</onclick>
+				</control>
+			</control>
+		 <control type="scrollbar" id="60">
+			<left>495</left>
+			<top>80</top>
+			<width>20</width>
+			<height>565</height>
+			<texturesliderbackground border="0,28,0,28">ScrollBarV.png</texturesliderbackground>
+			<texturesliderbar border="0,28,0,28" diffuse="ScrollBarV.png">common/white.png</texturesliderbar>
+			<texturesliderbarfocus border="0,28,0,28">ScrollBarV_bar_focus.png</texturesliderbarfocus>
+			<textureslidernib>ScrollBarNib.png</textureslidernib>
+			<textureslidernibfocus>ScrollBarNib.png</textureslidernibfocus>
+			<onleft>11300</onleft>
+			<onright>11300</onright>
+			<onup>11300</onup>
+			<ondown>11300</ondown>
+			<orientation>vertical</orientation>
+		</control>
+		</control>
+	</controls>
+</window>
+

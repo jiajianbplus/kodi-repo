@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1009">
+    <defaultcontrol always="true">1000</defaultcontrol>
+	<onunload>Skin.SetString(2abc,"")</onunload>
+	<onunload>Skin.SetString(1abc,"")</onunload>
+	<onunload>Skin.SetString(3abc,"")</onunload>
+	<onunload>Skin.SetString(4abc,"")</onunload>
+	<onunload>Skin.SetString(5abc,"")</onunload>
+	<onunload>Skin.SetString(6abc,"")</onunload>
+	<onunload>Skin.SetString(7abc,"")</onunload>
+	<onunload>Skin.SetString(8abc,"")</onunload>
+	<onunload>Skin.SetString(9abc,"")</onunload>
+    <controls>
+	   <control type="button" id="1000">
+                <nested />
+                <top>-1000</top>
+                <left>-1000</left>
+                <width>1</width>
+                <height>1</height>
+                <texturefocus />
+                <texturenofocus />
+                <font />
+                <visible allowhiddenfocus="true">False</visible>
+				<nested />				
+			    <onfocus condition="String.IsEqual(Skin.String(2abc),1)">SetFocus(1021)</onfocus>
+                <onfocus condition="String.IsEqual(Skin.String(1abc),1)">SetFocus(1011)</onfocus>				
+			    <onfocus condition="String.IsEqual(Skin.String(3abc),1)">SetFocus(1031)</onfocus>
+                <onfocus condition="String.IsEqual(Skin.String(4abc),1)">SetFocus(1041)</onfocus>				
+			    <onfocus condition="String.IsEqual(Skin.String(5abc),1)">SetFocus(1051)</onfocus>
+                <onfocus condition="String.IsEqual(Skin.String(6abc),1)">SetFocus(1061)</onfocus>				
+			    <onfocus condition="String.IsEqual(Skin.String(7abc),1)">SetFocus(1071)</onfocus>
+                <onfocus condition="String.IsEqual(Skin.String(8abc),1)">SetFocus(1081)</onfocus>				
+			    <onfocus condition="String.IsEqual(Skin.String(9abc),1)">SetFocus(1091)</onfocus>
+            </control>
+       <control type="group">
+				<animation effect="fade" start="0" end="100" time="50">WindowOpen</animation>
+			    <animation effect="fade" start="100" end="0" time="50">WindowClose</animation>
+			<depth>DepthSideBlade</depth>
+		<control type="group">
+		        <left>775</left>
+				<top>390</top>
+				<visible>String.IsEqual(Skin.String(2abc),1)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>200</width>
+				<height>200</height>
+				<texture border="16" colordiffuse="grey2">common/dialog.png</texture>
+			</control>
+			<control type="button" id="1020">
+				<left>70</left>
+				<top>10</top>
+			    <onup>1024</onup>
+				<ondown>1021</ondown>
+				<onleft>1022</onleft>
+				<onright>1023</onright>
+				<label>@</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/symbol.py,2abc)</onfocus>
+				<onclick>RunScript(special://skin/scripts/symbol.py,2abc)</onclick>
+			</control>
+			<control type="button" id="1021">
+				<left>70</left>
+				<top>70</top>
+			    <onup>1020</onup>
+				<ondown>1024</ondown>
+				<onleft>1022</onleft>
+				<onright>1023</onright>
+				<label>2$INFO[Window(Home).Property(Empty)]</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onclick>RunScript(special://skin/scripts/symbol.py,2abc2)</onclick>
+			</control>
+			<control type="button" id="1022">
+				<left>10</left>
+				<top>70</top>
+			    <onup>1020</onup>
+				<ondown>1024</ondown>
+				<onleft>1023</onleft>
+				<onright>1021</onright>
+				<label>Aa</label>
+				<width>auto</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,a)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,a)</onclick>
+			</control>
+			<control type="button" id="1023">
+				<left>130</left>
+				<top>70</top>
+			    <onup>1020</onup>
+				<ondown>1024</ondown>
+				<onleft>1021</onleft>
+				<onright>1022</onright>
+				<label>Bb</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,b)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,b)</onclick>
+			</control>
+			<control type="button" id="1024">
+				<left>70</left>
+				<top>130</top>
+			    <onup>1021</onup>
+				<ondown>1020</ondown>
+				<onleft>1022</onleft>
+				<onright>1023</onright>
+				<label>Cc</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,c)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,c)</onclick>
+			</control>
+			</control>
+		<control type="group">
+		        <left>625</left>
+				<top>390</top>
+				<visible>String.IsEqual(Skin.String(1abc),1)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>200</width>
+				<height>200</height>
+				<texture border="16" colordiffuse="grey2">common/dialog.png</texture>
+			</control>
+			<control type="button" id="1010">
+				<left>70</left>
+				<top>10</top>
+			    <onup>1014</onup>
+				<ondown>1011</ondown>
+				<onleft>1012</onleft>
+				<onright>1013</onright>
+				<label>:</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/symbol.py,1u)</onfocus>
+				<onclick>RunScript(special://skin/scripts/symbol.py,1u)</onclick>
+			</control>
+			<control type="button" id="1011">
+				<left>70</left>
+				<top>70</top>
+			    <onup>1010</onup>
+				<ondown>1014</ondown>
+				<onleft>1012</onleft>
+				<onright>1013</onright>
+				<label>1$INFO[Window(Home).Property(Empty)]</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onclick>RunScript(special://skin/scripts/symbol.py,11)</onclick>
+			</control>
+			<control type="button" id="1012">
+				<left>10</left>
+				<top>70</top>
+			    <onup>1010</onup>
+				<ondown>1014</ondown>
+				<onleft>1013</onleft>
+				<onright>1011</onright>
+				<label>/</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/symbol.py,1l)</onfocus>
+				<onclick>RunScript(special://skin/scripts/symbol.py,1l)</onclick>
+			</control>
+			<control type="button" id="1013">
+				<left>130</left>
+				<top>70</top>
+			    <onup>1010</onup>
+				<ondown>1014</ondown>
+				<onleft>1011</onleft>
+				<onright>1012</onright>
+				<label>\</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/symbol.py,1r)</onfocus>
+				<onclick>RunScript(special://skin/scripts/symbol.py,1r)</onclick>
+			</control>
+			<control type="button" id="1014">
+				<left>70</left>
+				<top>130</top>
+			    <onup>1011</onup>
+				<ondown>1010</ondown>
+				<onleft>1012</onleft>
+				<onright>1013</onright>
+				<label>%</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/symbol.py,1d)</onfocus>
+				<onclick>RunScript(special://skin/scripts/symbol.py,1d)</onclick>
+			</control>
+			</control>
+		<control type="group">
+		        <left>925</left>
+				<top>330</top>
+				<visible>String.IsEqual(Skin.String(3abc),1)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>60</top>
+				<width>200</width>
+				<height>140</height>
+				<texture border="16" colordiffuse="grey2">common/dialog.png</texture>
+			</control>
+			<control type="button" id="1031">
+				<left>70</left>
+				<top>70</top>
+			    <onup>1030</onup>
+				<ondown>1034</ondown>
+				<onleft>1032</onleft>
+				<onright>1033</onright>
+				<label>3$INFO[Window(Home).Property(Empty)]</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onclick>RunScript(special://skin/scripts/symbol.py,3abc3)</onclick>
+			</control>
+			<control type="button" id="1032">
+				<left>10</left>
+				<top>70</top>
+			    <onup>1030</onup>
+				<ondown>1034</ondown>
+				<onleft>1033</onleft>
+				<onright>1031</onright>
+				<label>Dd</label>
+				<width>62</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,d)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,d)</onclick>
+			</control>
+			<control type="button" id="1033">
+				<left>130</left>
+				<top>70</top>
+			    <onup>1030</onup>
+				<ondown>1034</ondown>
+				<onleft>1031</onleft>
+				<onright>1032</onright>
+				<label>Ee</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,e)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,e)</onclick>
+			</control>
+			<control type="button" id="1034">
+				<left>70</left>
+				<top>130</top>
+			    <onup>1031</onup>
+				<ondown>1030</ondown>
+				<onleft>1032</onleft>
+				<onright>1033</onright>
+				<label>Ff</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,f)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,f)</onclick>
+			</control>
+			</control>
+		<control type="group">
+		        <left>625</left>
+				<top>405</top>
+				<visible>String.IsEqual(Skin.String(4abc),1)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>60</top>
+				<width>200</width>
+				<height>140</height>
+				<texture border="16" colordiffuse="grey2">common/dialog.png</texture>
+			</control>
+			<control type="button" id="1041">
+				<left>70</left>
+				<top>70</top>
+			    <onup>1040</onup>
+				<ondown>1044</ondown>
+				<onleft>1042</onleft>
+				<onright>1043</onright>
+				<label>4$INFO[Window(Home).Property(Empty)]</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onclick>RunScript(special://skin/scripts/symbol.py,4abc4)</onclick>
+			</control>
+			<control type="button" id="1042">
+				<left>5</left>
+				<top>70</top>
+			    <onup>1040</onup>
+				<ondown>1044</ondown>
+				<onleft>1043</onleft>
+				<onright>1041</onright>
+				<label>Gg</label>
+				<width>65</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,g)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,g)</onclick>
+			</control>
+			<control type="button" id="1043">
+				<left>130</left>
+				<top>70</top>
+			    <onup>1040</onup>
+				<ondown>1044</ondown>
+				<onleft>1041</onleft>
+				<onright>1042</onright>
+				<label>Hh</label>
+				<width>65</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,h)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,h)</onclick>
+			</control>
+			<control type="button" id="1044">
+				<left>70</left>
+				<top>130</top>
+			    <onup>1041</onup>
+				<ondown>1040</ondown>
+				<onleft>1042</onleft>
+				<onright>1043</onright>
+				<label>Ii</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,i)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,i)</onclick>
+			</control>
+			</control>
+		<control type="group">
+		        <left>775</left>
+				<top>405</top>
+				<visible>String.IsEqual(Skin.String(5abc),1)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>60</top>
+				<width>200</width>
+				<height>140</height>
+				<texture border="16" colordiffuse="grey2">common/dialog.png</texture>
+			</control>
+			<control type="button" id="1051">
+				<left>70</left>
+				<top>70</top>
+			    <onup>1050</onup>
+				<ondown>1054</ondown>
+				<onleft>1052</onleft>
+				<onright>1053</onright>
+				<label>5$INFO[Window(Home).Property(Empty)]</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onclick>RunScript(special://skin/scripts/symbol.py,5abc5)</onclick>
+			</control>
+			<control type="button" id="1052">
+				<left>5</left>
+				<top>70</top>
+			    <onup>1050</onup>
+				<ondown>1054</ondown>
+				<onleft>1053</onleft>
+				<onright>1051</onright>
+				<label>Jj</label>
+				<width>65</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,j)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,j)</onclick>
+			</control>
+			<control type="button" id="1053">
+				<left>130</left>
+				<top>70</top>
+			    <onup>1050</onup>
+				<ondown>1054</ondown>
+				<onleft>1051</onleft>
+				<onright>1052</onright>
+				<label>Kk</label>
+				<width>65</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,k)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,k)</onclick>
+			</control>
+			<control type="button" id="1054">
+				<left>70</left>
+				<top>130</top>
+			    <onup>1051</onup>
+				<ondown>1050</ondown>
+				<onleft>1052</onleft>
+				<onright>1053</onright>
+				<label>Ll</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,l)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,l)</onclick>
+			</control>
+			</control>
+		<control type="group">
+		        <left>925</left>
+				<top>405</top>
+				<visible>String.IsEqual(Skin.String(6abc),1)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>60</top>
+				<width>200</width>
+				<height>140</height>
+				<texture border="16" colordiffuse="grey2">common/dialog.png</texture>
+			</control>
+			<control type="button" id="1061">
+				<left>70</left>
+				<top>70</top>
+			    <onup>1060</onup>
+				<ondown>1064</ondown>
+				<onleft>1062</onleft>
+				<onright>1063</onright>
+				<label>6$INFO[Window(Home).Property(Empty)]</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onclick>RunScript(special://skin/scripts/symbol.py,6abc6)</onclick>
+			</control>
+			<control type="button" id="1062">
+				<left>4</left>
+				<top>70</top>
+			    <onup>1060</onup>
+				<ondown>1064</ondown>
+				<onleft>1063</onleft>
+				<onright>1061</onright>
+				<label>Mm</label>
+				<width>66</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font10</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,m)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,m)</onclick>
+			</control>
+			<control type="button" id="1063">
+				<left>130</left>
+				<top>70</top>
+			    <onup>1060</onup>
+				<ondown>1064</ondown>
+				<onleft>1061</onleft>
+				<onright>1062</onright>
+				<label>Nn</label>
+				<width>68</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,n)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,n)</onclick>
+			</control>
+			<control type="button" id="1064">
+				<left>70</left>
+				<top>130</top>
+			    <onup>1061</onup>
+				<ondown>1060</ondown>
+				<onleft>1062</onleft>
+				<onright>1063</onright>
+				<label>Oo</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font10</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,o)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,o)</onclick>
+			</control>
+			</control>
+		<control type="group">
+		        <left>625</left>
+				<top>480</top>
+				<visible>String.IsEqual(Skin.String(7abc),1)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>200</width>
+				<height>200</height>
+				<texture border="16" colordiffuse="grey2">common/dialog.png</texture>
+			</control>
+			<control type="button" id="1070">
+				<left>70</left>
+				<top>10</top>
+			    <onup>1074</onup>
+				<ondown>1071</ondown>
+				<onleft>1072</onleft>
+				<onright>1073</onright>
+				<label>Pp</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,p)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,p)</onclick>
+			</control>
+			<control type="button" id="1071">
+				<left>70</left>
+				<top>70</top>
+			    <onup>1070</onup>
+				<ondown>1074</ondown>
+				<onleft>1072</onleft>
+				<onright>1073</onright>
+				<label>7$INFO[Window(Home).Property(Empty)]</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onclick>RunScript(special://skin/scripts/symbol.py,7abc7)</onclick>
+			</control>
+			<control type="button" id="1072">
+				<left>5</left>
+				<top>70</top>
+			    <onup>1070</onup>
+				<ondown>1074</ondown>
+				<onleft>1073</onleft>
+				<onright>1071</onright>
+				<label>Qq</label>
+				<width>65</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,q)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,q)</onclick>
+			</control>
+			<control type="button" id="1073">
+				<left>130</left>
+				<top>70</top>
+			    <onup>1070</onup>
+				<ondown>1074</ondown>
+				<onleft>1071</onleft>
+				<onright>1072</onright>
+				<label>Rr</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,r)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,r)</onclick>
+			</control>
+			<control type="button" id="1074">
+				<left>70</left>
+				<top>130</top>
+			    <onup>1071</onup>
+				<ondown>1070</ondown>
+				<onleft>1072</onleft>
+				<onright>1073</onright>
+				<label>Ss</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,s)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,s)</onclick>
+			</control>
+			</control>
+		<control type="group">
+		        <left>775</left>
+				<top>480</top>
+				<visible>String.IsEqual(Skin.String(8abc),1)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>60</top>
+				<width>200</width>
+				<height>140</height>
+				<texture border="16" colordiffuse="grey2">common/dialog.png</texture>
+			</control>
+			<control type="button" id="1081">
+				<left>70</left>
+				<top>70</top>
+			    <onup>1080</onup>
+				<ondown>1084</ondown>
+				<onleft>1082</onleft>
+				<onright>1083</onright>
+				<label>8$INFO[Window(Home).Property(Empty)]</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onclick>RunScript(special://skin/scripts/symbol.py,8abc8)</onclick>
+			</control>
+			<control type="button" id="1082">
+				<left>5</left>
+				<top>70</top>
+			    <onup>1080</onup>
+				<ondown>1084</ondown>
+				<onleft>1083</onleft>
+				<onright>1081</onright>
+				<label>Tt</label>
+				<width>65</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,t)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,t)</onclick>
+			</control>
+			<control type="button" id="1083">
+				<left>130</left>
+				<top>70</top>
+			    <onup>1080</onup>
+				<ondown>1084</ondown>
+				<onleft>1081</onleft>
+				<onright>1082</onright>
+				<label>Uu</label>
+				<width>65</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,u)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,u)</onclick>
+			</control>
+			<control type="button" id="1084">
+				<left>70</left>
+				<top>130</top>
+			    <onup>1081</onup>
+				<ondown>1080</ondown>
+				<onleft>1082</onleft>
+				<onright>1083</onright>
+				<label>Vv</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,v)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,v)</onclick>
+			</control>
+			</control>
+		<control type="group">
+		        <left>925</left>
+				<top>480</top>
+				<visible>String.IsEqual(Skin.String(9abc),1)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>200</width>
+				<height>200</height>
+				<texture border="16" colordiffuse="grey2">common/dialog.png</texture>
+			</control>
+			<control type="button" id="1090">
+				<left>68</left>
+				<top>10</top>
+			    <onup>1094</onup>
+				<ondown>1091</ondown>
+				<onleft>1092</onleft>
+				<onright>1093</onright>
+				<label>Ww</label>
+				<width>auto</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font10</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,w)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,w)</onclick>
+			</control>
+			<control type="button" id="1091">
+				<left>70</left>
+				<top>70</top>
+			    <onup>1090</onup>
+				<ondown>1094</ondown>
+				<onleft>1092</onleft>
+				<onright>1093</onright>
+				<label>9$INFO[Window(Home).Property(Empty)]</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onclick>RunScript(special://skin/scripts/symbol.py,9abc9)</onclick>
+			</control>
+			<control type="button" id="1092">
+				<left>5</left>
+				<top>70</top>
+			    <onup>1090</onup>
+				<ondown>1094</ondown>
+				<onleft>1093</onleft>
+				<onright>1091</onright>
+				<label>Xx</label>
+				<width>65</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,x)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,x)</onclick>
+			</control>
+			<control type="button" id="1093">
+				<left>130</left>
+				<top>70</top>
+			    <onup>1090</onup>
+				<ondown>1094</ondown>
+				<onleft>1091</onleft>
+				<onright>1092</onright>
+				<label>Yy</label>
+				<width>65</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,y)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,y)</onclick>
+			</control>
+			<control type="button" id="1094">
+				<left>70</left>
+				<top>130</top>
+			    <onup>1091</onup>
+				<ondown>1090</ondown>
+				<onleft>1092</onleft>
+				<onright>1093</onright>
+				<label>Zz</label>
+				<width>60</width>
+		        <height>60</height>
+		        <texturenofocus border="3">KeyboardKeyNF.png</texturenofocus>
+		        <texturefocus border="5">KeyboardKey.png</texturefocus>
+		        <align>center</align>
+		        <aligny>center</aligny>
+		        <font>font11</font>
+		        <focusedcolor>black</focusedcolor>
+				<onfocus condition="!Skin.HasSetting(numberinput)">RunScript(special://skin/scripts/input.py,z)</onfocus>
+				<onclick>RunScript(special://skin/scripts/input.py,z)</onclick>
+			</control>
+			</control>
+			
+		   </control>
+    </controls>
+</window>

@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">9100</defaultcontrol>
+	<controls>
+		<include>CommonBackground</include>
+		<include>Clock</include>
+		<control type="image">
+				<description>LOGO</description>
+				<left>15</left>
+				<top>8</top>
+				<width>200</width>
+				<height>100</height>
+				<aspectratio aligny="top" align="left">keep</aspectratio>
+				<texture>$VAR[skinlogoimage]</texture>
+				<include>VisibleFadeEffect</include>
+				<include>Window_OpenClose_Animation</include>
+				<visible>!Skin.HasSetting(homepageWeatherinfo)</visible>
+			</control>
+			<control type="label">
+				<description>Date label</description>
+				<right>30</right>
+				<top>53</top>
+				<width>450</width>
+				<height>23</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>font10</font>
+				<textcolor>white</textcolor>
+				<shadowcolor>black</shadowcolor>
+				<label>$INFO[System.Date]</label>
+				<animation effect="slide" start="0,0" end="-60,0" time="75" condition="Player.Muted">conditional</animation>
+			</control>
+			 <control type="image">
+                    <top>110</top>
+                    <left>40</left>
+                    <width>60</width>
+                    <height>60</height>
+                    <texture>$VAR[settingspagecustomicon]</texture>
+                </control>
+                <control type="label">
+                    <top>130</top>
+                    <left>120</left>
+				    <width>450</width>
+				    <height>23</height>
+                    <font>font30_title</font>
+                    <width>auto</width>
+                    <align>left</align>
+                    <aligny>center</aligny>
+					<textcolor>white</textcolor>
+                    <label>设置页</label>
+                </control>
+		<control type="group">
+			<left>80</left>
+            <width>1760</width>
+            <top>200</top>
+            <height>652</height>
+			<animation type="WindowOpen" reversible="false">
+				<effect type="zoom" start="80" end="100" center="960,540" easing="out" tween="back" time="225" />
+				<effect type="fade" start="0" end="100" time="225" />
+			</animation>
+			<animation type="WindowClose" reversible="false">
+				<effect type="zoom" start="100" end="80" center="960,540" easing="in" tween="back" time="225" />
+				<effect type="fade" start="100" end="0" time="225" />
+			</animation>
+			<control type="image">
+				<left>-8</left>
+                <right>-8</right>
+                <top>-8</top>
+                <bottom>-8</bottom>
+				<texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
+			</control>
+			<control type="image">
+				<left>-8</left>
+                <right>-8</right>
+                <top>660</top>
+				<height>96</height>
+				<texture border="15">ContentPanelMirror.png</texture>
+			</control>
+			<control type="group">
+                <top>10</top>
+                <bottom>10</bottom>
+                <right>10</right>
+                <left>1220</left>
+                <control type="textbox">
+                    <top>30</top>
+                    <bottom>30</bottom>
+                    <width>450</width>
+                    <left>30</left>
+                    <align>left</align>
+                    <font>font13</font>
+                    <textcolor>white</textcolor>
+                    <label>$INFO[Container(9100).ListItem.Label2]</label>
+                </control>
+            </control>
+            <control type="image">
+                <left>1218</left>
+                <top>11</top>
+                <bottom>11</bottom>
+                <width>1</width>
+                <texture colordiffuse="$INFO[Skin.String(customcolor)]">common/white.png</texture>
+            </control>
+			<control type="Panel" id="9100">
+                <left>0</left>
+                <width>1356</width>
+                <top>0</top>
+                <height>662</height>
+                <itemlayout width="302" height="214">
+                    <control type="image">
+                        <left>10</left>
+                        <top>11</top>
+                        <bottom>0</bottom>
+                        <width>290</width>
+                        <texture colordiffuse="FF1F1E1D" border="5">common/box.png</texture>
+                    </control>
+                    <control type="label">
+                        <top>139</top>
+                        <left>30</left>
+                        <right>25</right>
+                        <height>50</height>
+                        <aligny>center</aligny>
+                        <align>center</align>
+                        <font>font13</font>
+                        <textcolor>white</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="image">
+                        <top>52</top>
+                        <left>113</left>
+                        <width>80</width>
+                        <height>80</height>
+                        <aspectratio align="center">keep</aspectratio>
+                        <texture colordiffuse="white">$INFO[ListItem.Icon]</texture>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="302" height="214">
+                    <control type="image">
+                        <left>10</left>
+                        <top>11</top>
+                        <bottom>0</bottom>
+                        <width>290</width>
+                        <texture border="5" colordiffuse="$VAR[settingfo]">common/box.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>10</left>
+                        <top>11</top>
+                        <bottom>0</bottom>
+                        <width>290</width>
+                        <texture border="8" colordiffuse="ff00b36c">common/gradient-box-wide.png</texture>
+				        <visible>String.IsEmpty(Skin.String(customcolor))</visible>
+                    </control>
+                    <control type="label">
+                        <top>139</top>
+                        <left>30</left>
+                        <right>25</right>
+                        <height>50</height>
+                        <aligny>center</aligny>
+                        <align>center</align>
+                        <font>font13</font>
+                        <textcolor>$VAR[iconblack]</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="image">
+                        <top>52</top>
+                        <left>113</left>
+                        <width>80</width>
+                        <height>80</height>
+                        <aspectratio align="center">keep</aspectratio>
+                        <texture colordiffuse="$VAR[iconblack]">$INFO[ListItem.Icon]</texture>
+                    </control>
+                </focusedlayout>
+                <content>
+                    <item id="8">
+						<label>皮肤设置</label>
+						<label2>皮肤设置[CR][CR]·设置皮肤的各项参数[CR]·主页面[CR]·背景[CR]·海报墙[CR]·播放页面[CR]·依赖插件</label2>
+						<onclick>ActivateWindow(skinSettings)</onclick>
+						<icon>icons/skinset.png</icon>
+					</item>
+                    <item id="12">
+						<label>文件管理</label>
+						<label2>文件管理[CR][CR]·左右屏浏览CE文件系统[CR]·添加文件源[CR]·移动文件[CR]·复制文件[CR]·删除文件[CR]·简易播放</label2>
+						<onclick>ActivateWindow(FileManager)</onclick>
+						<icon>icons/filemanager.png</icon>
+					</item>
+					<item id="11">
+						<label>系统信息</label>
+						<label2>系统信息[CR][CR]·播放页面查看IP地址[CR]·是否支持HDR/杜比视界[CR]·CPU版本/温度[CR]·存储状况[CR]·IP地址</label2>
+						<onclick>ActivateWindow(SystemInfo)</onclick>
+						<icon>icons/cpu.png</icon>
+					</item>
+					<item id="1">
+						<label>14200</label>
+						<label2>[B]播放器设置[/B][CR][CR]·自适应帧率关闭[CR]·拖动进度步幅[CR]·ISO播放方式[CR]·默认语种[CR]·字幕风格</label2>
+						<onclick>ActivateWindow(PlayerSettings)</onclick>
+						<icon>icons/player.png</icon>
+					</item>
+					<item id="2">
+						<label>14211</label>
+						<label2>[B]资料库设置[/B][CR][CR]·设置资料库/文件[CR]·导入/导出媒体库[CR]·隐藏上级目录项[CR]·点击后动作[CR]·关闭缩略图</label2>
+						<onclick>ActivateWindow(MediaSettings)</onclick>
+						<icon>icons/videos1.png</icon>
+					</item>
+					<item id="3">
+						<label>14204</label>
+						<label2>[B]PVR 设置[/B][CR][CR]·设置直播源[CR]·设置频道和指南管理方式[CR]·设置直播电视和录像管理方式</label2>
+						<onclick>ActivateWindow(PVRSettings)</onclick>
+						<icon>icons/tv1.png</icon>
+					</item>
+					<item id="4">
+						<label>插件管理</label>
+						<label2>[B]插件设置[/B][CR][CR]·设置已安装的插件[CR]·安装ZIP插件[CR]·从库安装插件</label2>
+						<onclick>ActivateWindow(AddonBrowser)</onclick>
+						<icon>icons/addon1.png</icon>
+					</item>
+					<item id="5">
+						<label>14036</label>
+						<label2>[B]服务设置[/B][CR][CR]·设置和管理媒体共享服务[CR]·设置 Web 服务器[CR]·设备和管理天气服务[CR]·缓存设置</label2>
+						<onclick>ActivateWindow(ServiceSettings)</onclick>
+						<icon>icons/system.png</icon>
+					</item>
+					<item id="6">
+						<label>14206</label>
+						<label2>[B]界面设置[/B][CR][CR]·设置皮肤[CR]·设置区域[CR]·设置控制[CR]·设置屏幕保护[CR]·设置管理员锁定</label2>
+						<onclick>ActivateWindow(InterfaceSettings)</onclick>
+						<icon>icons/cache.png</icon>
+					</item>
+					<item id="7">
+						<label>系统设置</label>
+						<label2>[B]系统设置[/B][CR][CR]·设置显示[CR]·设置杜比视界[CR]·设置音频[CR]·设置互联网访问[CR]·设置节电[CR]·设置日志</label2>
+						<onclick>ActivateWindow(SystemSettings)</onclick>
+						<icon>icons/settings1.png</icon>
+					</item>
+					<item id="9">
+						<label>[COLOR FFFF6B4A]CoreELEC[/COLOR]</label>
+						<label2>CoreELEC系统设置[CR][CR]·系统备份、恢复[CR]·手动IP地址设置[CR]·蓝牙配对</label2>
+						<onclick>RunAddon(service.coreelec.settings)</onclick>
+						<icon>icons/coreelec.png</icon>
+			            <visible>System.AddonIsEnabled(service.coreelec.settings)</visible>
+					</item>
+					<item id="10">
+						<label>[COLOR FFFF6B4A]LibreELEC[/COLOR]</label>
+						<label2>LibreELEC系统设置[CR][CR]·系统备份、恢复[CR]·手动IP地址设置[CR]·蓝牙配对</label2>
+						<icon>icons/libreelec.png</icon>
+			            <onclick>RunAddon(service.libreelec.settings)</onclick>
+			            <visible>System.AddonIsEnabled(service.libreelec.settings)</visible>
+					</item>
+					<item id="13">
+						<label>[COLOR FFFF6B4A]关机菜单[/COLOR]</label>
+						<label2>系统关机菜单[CR][CR]·快速关机[CR]·快速重启[CR]·切换内核</label2>
+						<icon>icons/power.png</icon>
+			            <onclick>ActivateWindow(ShutdownMenu)</onclick>
+					</item>
+                </content>
+            </control>
+		</control>
+		<control type="group">
+			<depth>DepthFooter</depth>
+			<include>CommonNowPlaying</include>
+		</control>
+		<include>BehindDialogFadeOut</include>
+		<include content="CommonWindowHeader">
+			<param name="Icon" value="icon_system" />
+			<param name="Label" value="$LOCALIZE[5]" />
+		</include>
+	</controls>
+</window>

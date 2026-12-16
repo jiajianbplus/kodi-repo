@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol>50</defaultcontrol>
+	<menucontrol>9000</menucontrol>
+	<views>50,5000,51,500,505,504,550,551,560,508,503,515,511</views>
+	<onload condition="Skin.HasSetting(filtenable) + !String.IsEqual(Skin.String(tvshow_view),2)">RunScript(special://skin/scripts/tvshow_view.py)</onload>
+	<onload condition="!Skin.HasSetting(filepathon)">RunScript(special://skin/scripts/videosnav.py)</onload>
+	<onload condition="!String.IsEqual(Skin.String(libfirstrun),1)">RunScript(special://skin/scripts/libhelper.py)</onload>
+	<onunload condition="String.IsEqual(Skin.String(allowdemo),1) + Player.HasVideo">Stop</onunload>
+	<onunload condition="Skin.HasSetting(filtenable)">RunScript(special://skin/scripts/filtreset.py)</onunload>
+    <onunload condition="!String.IsEmpty(Skin.String(allowdemo))">Skin.SetString(allowdemo,"")</onunload>
+	<onunload condition="String.IsEqual(Skin.String(ratechange),1)">RunScript(special://skin/scripts/refreshrate.py,on)</onunload>
+	<controls>
+	    <control type="list" id="99950">
+			<left>-100</left>
+		<top>-100</top>
+		<width>100</width>
+		<height>100</height>
+		<itemlayout height="100" width="100" />
+		<focusedlayout height="100" width="100" />
+		</control>
+		<control type="label" id="666">
+			<width>225</width>
+			<align>left</align>
+			<font>font13</font>
+			<textcolor>white</textcolor>
+			<shadowcolor>black</shadowcolor>
+			<label>$VAR[typehackflagging]</label>
+		</control>
+		<include>CommonBackground</include>
+		<include>ContentPanelBackgrounds</include>
+		<control type="group">
+			<include>Window_OpenClose_Animation</include>
+			<!-- view id = 50 -->
+			<include>CommonRootView</include>
+			<!-- view id = 501 -->
+			<include>widelistView</include>
+			<!-- view id = 51 -->
+			<include>FullWidthList</include>
+			<!-- view id = 500 -->
+			<include>ThumbnailView</include>
+			<!--include>PosterWrapView</include-->
+			<!-- view id = 508 >
+			<include>PosterWrapView2_Fanart</include-->
+			<!-- view id = 503 -->
+			<include>MediaListView3</include>
+			<!-- view id = 504 -->
+			<include>MediaListView2</include>
+			<!-- view id = 515 -->
+			<!--include>MediaListView4</include-->
+			<!-- view id = 505 -->
+			<include>WideIconView</include>
+			<!-- view id = 511 -->
+			<include>MusicVideoInfoListView</include>
+			<!-- view id = 550 -->
+			<include>AddonInfoListView1</include>
+			<!-- view id = 551 -->
+			<include>AddonInfoThumbView1</include>
+			<!-- view id = 560 -->
+			<include>LiveTVView1</include>
+		</control>
+		<control type="group">
+			<depth>DepthFooter</depth>
+			<include>CommonPageCount</include>
+			<include>CommonNowPlaying</include>
+		</control>
+		<include>BehindDialogFadeOut</include>
+		<include>ScrollOffsetLabel</include>
+		<include content="CommonWindowHeader">
+			<param name="Icon" value="icon_video"/>
+			<param name="Label" value="$LOCALIZE[3]"/>
+		</include>
+		<control type="group">
+			<left>-375</left>
+			<include>SideBladeLeft</include>
+			<control type="grouplist" id="9000">
+				<left>0</left>
+				<top>90</top>
+				<width>375</width>
+				<height>975</height>
+				<onleft>50</onleft>
+				<onright>50</onright>
+				<onup>9000</onup>
+				<ondown>9000</ondown>
+				<onback>50</onback>
+				<itemgap>0</itemgap>
+				<defaultcontrol>1</defaultcontrol>
+				<control type="label" id="200">
+					<width>375</width>
+					<height>53</height>
+					<font>font12</font>
+					<label>31006</label>
+					<textcolor>blue</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+				</control>
+				<control type="button" id="990">
+					<label>多功能搜索</label>
+					<onclick>back</onclick>
+					<onclick>RunScript(special://skin/scripts/search.py,select)</onclick>
+					<include>ButtonCommonValues</include>
+				</control>
+				<!--control type="edit" id="19">
+					<visible>Container.CanFilter + !Container.CanFilterAdvanced</visible>
+					<description>Filter</description>
+					<textwidth>345</textwidth>
+					<include>ButtonCommonValues</include>
+					<label>本页文件搜索</label>
+				</control-->
+				<control type="togglebutton" id="43">
+					<include>ButtonCommonValues</include>
+		            <include border="5" condition="!String.IsEmpty(Skin.String(customcolor))">sidebuttonct</include>
+		            <include condition="String.IsEmpty(Skin.String(customcolor))">sidebuttondf</include>
+		            <include border="5" condition="!String.IsEmpty(Skin.String(customcolor))">sidebuttonct</include>
+		            <include condition="String.IsEmpty(Skin.String(customcolor))">sidebuttondf</include>
+		            <alttexturenofocus />
+					<label>添加文件夹扫描刮削</label>
+					<onclick>back</onclick>
+					<onclick condition="!System.AddonIsEnabled(metadata.tmdb.cn.optimization) | !System.AddonIsEnabled(metadata.tvshows.tmdb.cn.optimization)">RunScript(special://skin/scripts/checkforbxy.py,library)</onclick>
+					<onclick condition="System.AddonIsEnabled(metadata.tmdb.cn.optimization) + System.AddonIsEnabled(metadata.tvshows.tmdb.cn.optimization)">RunScript(special://skin/scripts/autotmdb.py,library)</onclick>
+				</control>
+				<control type="togglebutton" id="45">
+					<include>ButtonCommonValues</include>
+		            <include border="5" condition="!String.IsEmpty(Skin.String(customcolor))">sidebuttonct</include>
+		            <include condition="String.IsEmpty(Skin.String(customcolor))">sidebuttondf</include>
+		            <include border="5" condition="!String.IsEmpty(Skin.String(customcolor))">sidebuttonct</include>
+		            <include condition="String.IsEmpty(Skin.String(customcolor))">sidebuttondf</include>
+		            <alttexturenofocus />
+					<label>已刮削文件夹列表</label>
+					<onclick>back</onclick>
+					<onclick>RunScript(special://skin/scripts/libfolder.py)</onclick>
+				</control>
+				<control type="togglebutton" id="20">
+					<description>Update library</description>
+					<textwidth>353</textwidth>
+					<include>ButtonCommonValues</include>
+					<label>653</label>
+					<altlabel>13353</altlabel>
+					<alttexturefocus border="5">button-focus.png</alttexturefocus>
+					<alttexturenofocus/>
+					<usealttexture>library.isscanningvideo</usealttexture>
+				</control>
+				<control type="button" id="2">
+					<description>View As button</description>
+					<textwidth>353</textwidth>
+					<include>ButtonCommonValues</include>
+					<label/>
+				</control>
+				<control type="togglebutton" id="21">
+					<include>ButtonCommonValues</include>
+		            <include border="5" condition="!String.IsEmpty(Skin.String(customcolor))">sidebuttonct</include>
+		            <include condition="String.IsEmpty(Skin.String(customcolor))">sidebuttondf</include>
+					<alttexturenofocus/>
+					<label>禁用/可用视图模式</label>
+					<onclick>back</onclick>
+					<onclick>RunScript(special://skin/scripts/postertype.py)</onclick>
+				</control>
+				<control type="button" id="3">
+					<description>Sort by button</description>
+					<include>ButtonCommonValues</include>
+					<label>103</label>
+				</control>
+				<control type="togglebutton" id="4">
+					<description>Sort asc</description>
+					<include>ButtonCommonValues</include>
+		            <include border="5" condition="!String.IsEmpty(Skin.String(customcolor))">sidebuttonct</include>
+		            <include condition="String.IsEmpty(Skin.String(customcolor))">sidebuttondf</include>
+					<alttexturenofocus/>
+					<label>31051</label>
+					<altlabel>31050</altlabel>
+					<usealttexture>Container.SortDirection(Ascending)</usealttexture>
+				</control>
+					<control type="button" id="2134">
+						<include>ButtonCommonValues</include>
+						<label>播放记录存储数量</label>
+						<label2>$VAR[historynumvar]</label2>
+						<onclick>Skin.SetNumeric(historynum)</onclick>
+						<visible>!Skin.HasSetting(subhistory) + String.IsEqual(Skin.String(plhistory),1)</visible>
+					</control>
+					<control type="button" id="2135">
+						<font>font13</font>
+		                <textwidth>330</textwidth>
+						<include>ButtonCommonValues</include>
+						<label>影视分库加入播放记录</label>
+						<onclick>RunScript(special://skin/scripts/favrecord.py)</onclick>
+						<visible>!Skin.HasSetting(subhistory) + String.IsEqual(Skin.String(plhistory),1)</visible>
+					</control>
+				<control type="togglebutton" id="41">
+					<include>ButtonCommonValues</include>
+		            <include border="5" condition="!String.IsEmpty(Skin.String(customcolor))">sidebuttonct</include>
+		            <include condition="String.IsEmpty(Skin.String(customcolor))">sidebuttondf</include>
+					<label>随机轮播预告片</label>
+					<onclick condition="!System.AddonIsEnabled(plugin.video.bili)">RunScript(special://skin/scripts/bili.py,demo)</onclick>
+					<onclick condition="System.AddonIsEnabled(plugin.video.bili)">RunScript(special://skin/scripts/demotrailer.py)</onclick>
+			        <visible>Window.IsVisible(videos) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)]</visible>
+				</control>
+				<control type="radiobutton" id="44">
+					<include>ButtonCommonValues</include>
+					<label>简易刮削放在底部</label>
+					<selected>Skin.HasSetting(simpletmdb)</selected>
+					<onclick>Skin.ToggleSetting(simpletmdb)</onclick>
+			        <visible>Window.IsVisible(videos) + String.IsEmpty(ListItem.DBTYPE) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+				</control>
+				<control type="radiobutton" id="42">
+					<include>ButtonCommonValues</include>
+					<label>启动筛选功能</label>
+					<selected>Skin.HasSetting(filtenable)</selected>
+					<onclick>Skin.ToggleSetting(filtenable)</onclick>
+					<visible>!String.IsEqual(Skin.String(plhistory),1)</visible> 
+				</control>
+				<!--control type="button" id="41">
+					<include>ButtonCommonValues</include>
+					<label>管理已刮削目录</label>
+					<onclick>back</onclick>
+					<onclick condition="!Container.Content(Movies) + !Container.Content(Tvshows)">RunScript(special://skin/scripts/scrapfolder.py,folder)</onclick>
+					<onclick condition="Container.Content(Movies)">RunScript(special://skin/scripts/scrapfolder.py,mofolder)</onclick>
+					<onclick condition="Container.Content(Tvshows)">RunScript(special://skin/scripts/scrapfolder.py,tvfolder)</onclick>
+					<visible>!String.IsEqual(Skin.String(authfail),1) + Skin.HasSetting(scrapfolderon)</visible>
+				</control-->
+				<control type="button" id="5115">
+					<visible>Control.IsVisible(51) + !Container.Content(episodes) + !Container.Content(musicvideos)</visible>
+					<include>ButtonCommonValues</include>
+					<label>模式选择</label>
+					<onclick>Skin.SelectBool(31404,31406|Use3Dposter, 31407|Use3Dposter2)</onclick>
+					<onclick>ReloadSkin()</onclick>
+					<label2>$VAR[postermethodselect]</label2>
+				</control>
+				<control type="button" id="5117">
+					<visible>Control.IsVisible(504) + !Container.Content(episodes) + !Container.Content(musicvideos)</visible>
+					<include>ButtonCommonValues</include>
+					<label>模式选择</label>
+					<onclick>Skin.SelectBool(31404, 31418|defaultposter, 31405|Usemiddleposition)</onclick>
+					<label2>$VAR[posterselect504]</label2>
+				</control>
+				<control type="radiobutton" id="51151">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(episodes) + !Container.Content(musicvideos)</visible>
+					<include>ButtonCommonValues</include>
+					<label>3D效果降低负载</label>
+					<selected>!Skin.HasSetting(3D1reduceload)</selected>
+					<onclick>Skin.ToggleSetting(3D1reduceload)</onclick>
+					<visible>Control.IsVisible(51) + !Skin.HasSetting(Use3Dposter2)</visible>
+				</control>
+				<control type="radiobutton" id="5110">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(episodes) + !Container.Content(musicvideos) + [Container.Content(movies) | Container.Content(sets)]</visible>
+					<include>ButtonCommonValues</include>
+					<label>同人画纯净背景(电影)</label>
+					<selected>Skin.HasSetting(mainfanart)</selected>
+					<onclick>Skin.ToggleSetting(mainfanart)</onclick>
+					<onclick condition="Skin.HasSetting(Hidehorizone5)">Skin.ToggleSetting(Hidehorizone5)</onclick>
+					<visible>Control.IsVisible(504) | !Skin.HasSetting(Use3Dposter2)</visible>
+				</control>
+				<control type="radiobutton" id="5111">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(musicvideos) + [Container.Content(tvshows) | Container.Content(episodes) | Container.Content(seasons)]</visible>
+					<include>ButtonCommonValues</include>
+					<label>同人画纯净背景(剧集)</label>
+					<selected>Skin.HasSetting(tvshowfanart)</selected>
+					<onclick>Skin.ToggleSetting(tvshowfanart)</onclick>
+					<onclick condition="Skin.HasSetting(Hidehorizone5)">Skin.ToggleSetting(Hidehorizone5)</onclick>
+					<visible>Control.IsVisible(504) | !Skin.HasSetting(Use3Dposter2)</visible>
+				</control>
+				<control type="radiobutton" id="51101">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(episodes) + !Container.Content(musicvideos) + [Container.Content(movies) | Container.Content(sets)]</visible>
+					<include>ButtonCommonValues</include>
+					<label>  -隐藏时间行(电影)</label>
+					<selected>Skin.HasSetting(Hidehorizone2)</selected>
+					<onclick>Skin.ToggleSetting(Hidehorizone2)</onclick>
+					<visible>!Skin.HasSetting(mainfanart) | Skin.HasSetting(Use3Dposter2)</visible>
+				</control>
+				<control type="radiobutton" id="51111">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(musicvideos) + [Container.Content(tvshows) | Container.Content(episodes) | Container.Content(seasons)]</visible>
+					<include>ButtonCommonValues</include>
+					<label>  -隐藏时间行(剧集)</label>
+					<selected>Skin.HasSetting(Hidehorizone2tvshow)</selected>
+					<onclick>Skin.ToggleSetting(Hidehorizone2tvshow)</onclick>
+					<visible>!Skin.HasSetting(tvshowfanart) | Skin.HasSetting(Use3Dposter2)</visible>
+				</control>
+				<control type="radiobutton" id="51102">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(episodes) + !Container.Content(musicvideos) + [Container.Content(movies) | Container.Content(sets)]</visible>
+					<include>ButtonCommonValues</include>
+					<label>  -隐藏评分行(电影)</label>
+					<selected>Skin.HasSetting(Hidehorizone3)</selected>
+					<onclick>Skin.ToggleSetting(Hidehorizone3)</onclick>
+					<visible>!Skin.HasSetting(mainfanart) | Skin.HasSetting(Use3Dposter2)</visible>
+				</control>
+				<control type="radiobutton" id="51112">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(musicvideos) + [Container.Content(tvshows) | Container.Content(episodes) | Container.Content(seasons)]</visible>
+					<include>ButtonCommonValues</include>
+					<label>  -隐藏评分行(剧集)</label>
+					<selected>Skin.HasSetting(Hidehorizone3tvshow)</selected>
+					<onclick>Skin.ToggleSetting(Hidehorizone3tvshow)</onclick>
+					<visible>!Skin.HasSetting(tvshowfanart) | Skin.HasSetting(Use3Dposter2)</visible>
+				</control>
+				<control type="radiobutton" id="51103">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(episodes) + !Container.Content(musicvideos) + [Container.Content(movies) | Container.Content(sets)]</visible>
+					<include>ButtonCommonValues</include>
+					<label>  -隐藏简介行(电影)</label>
+					<selected>Skin.HasSetting(Hidehorizone4)</selected>
+					<onclick>Skin.ToggleSetting(Hidehorizone4)</onclick>
+					<visible>!Skin.HasSetting(mainfanart) | Skin.HasSetting(Use3Dposter2)</visible>
+				</control>
+				<control type="radiobutton" id="51113">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(musicvideos) + [Container.Content(tvshows) | Container.Content(episodes) | Container.Content(seasons)]</visible>
+					<include>ButtonCommonValues</include>
+					<label>  -隐藏简介行(剧集)</label>
+					<selected>Skin.HasSetting(Hidehorizone4tvshow)</selected>
+					<onclick>Skin.ToggleSetting(Hidehorizone4tvshow)</onclick>
+					<visible>!Skin.HasSetting(tvshowfanart) | Skin.HasSetting(Use3Dposter2)</visible>
+				</control>
+				<control type="radiobutton" id="51104">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(episodes) + !Container.Content(musicvideos) + [Container.Content(movies) | Container.Content(sets)]</visible>
+					<include>ButtonCommonValues</include>
+					<label>  -底部片名(电影)</label>
+					<selected>Skin.HasSetting(Hidehorizone5)</selected>
+					<onclick>Skin.ToggleSetting(Hidehorizone5)</onclick>
+					<visible>!Skin.HasSetting(mainfanart) | Skin.HasSetting(Use3Dposter2)</visible>
+				</control>
+				<control type="radiobutton" id="51114">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(musicvideos) + [Container.Content(tvshows) | Container.Content(episodes) | Container.Content(seasons)]</visible>
+					<include>ButtonCommonValues</include>
+					<label>  -底部片名(剧集)</label>
+					<selected>Skin.HasSetting(Hidehorizone5tvshow)</selected>
+					<onclick>Skin.ToggleSetting(Hidehorizone5tvshow)</onclick>
+					<visible>!Skin.HasSetting(tvshowfanart) | Skin.HasSetting(Use3Dposter2)</visible>
+				</control>
+				<!--control type="radiobutton" id="5111">
+					<visible>Control.IsVisible(51) + !Container.Content(episodes) + !Container.Content(musicvideos)</visible>
+					<description>地平线海报墙中间位</description>
+					<include>ButtonCommonValues</include>
+					<label>中间位海报作为焦点</label>
+					<selected>Skin.HasSetting(Usemiddleposition)</selected>
+					<onclick>Skin.ToggleSetting(Usemiddleposition)</onclick>
+					<enable>!Skin.HasSetting(Use3Dposter)</enable>
+					<visible>!Skin.HasSetting(Use3Dposter)</visible>
+				</control-->
+				<control type="radiobutton" id="5114">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(episodes) + !Container.Content(musicvideos)</visible>
+					<include>ButtonCommonValues</include>
+					<label>关闭光盘盒外套</label>
+					<selected>Skin.HasSetting(discboxoff)</selected>
+					<onclick>Skin.ToggleSetting(discboxoff)</onclick>
+					<visible>Control.IsVisible(504) | !Skin.HasSetting(Use3Dposter2)</visible>
+					<visible>!String.IsEqual(Skin.String(plhistory),1)</visible> 
+				</control>
+				<control type="radiobutton" id="51141">
+					<visible>[[Control.IsVisible(500) | Control.IsVisible(505)] | [!Control.IsVisible(504) + !Control.IsVisible(51) + Control.IsVisible(50)]] + !Container.Content(episodes)</visible>
+					<include>ButtonCommonValues</include>
+					<label>关闭光盘盒外套</label>
+					<selected>Skin.HasSetting(discboxoff500)</selected>
+					<onclick>Skin.ToggleSetting(discboxoff500)</onclick>
+					<visible>!String.IsEqual(Skin.String(plhistory),1)</visible> 
+				</control>
+				<control type="radiobutton" id="51142">
+					<visible>Control.IsVisible(500) | Control.IsVisible(50) | Control.IsVisible(505)</visible>
+					<include>ButtonCommonValues</include>
+					<label>关闭标题</label>
+					<selected>Skin.HasSetting(titleoff)</selected>
+					<onclick>Skin.ToggleSetting(titleoff)</onclick>
+				</control>
+				<control type="radiobutton" id="51143">
+					<visible>Control.IsVisible(505)</visible>
+					<include>ButtonCommonValues</include>
+					<label>关闭简易详情页</label>
+					<selected>Skin.HasSetting(siminfooff)</selected>
+					<onclick>Skin.ToggleSetting(siminfooff)</onclick>
+				</control>
+				<control type="radiobutton" id="5116">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(episodes) + !Container.Content(musicvideos)</visible>
+					<include>ButtonCommonValues</include>
+					<label>关闭合集散落效果</label>
+					<selected>Skin.HasSetting(setsdropoff)</selected>
+					<onclick>Skin.ToggleSetting(setsdropoff)</onclick>
+				</control>
+				<control type="radiobutton" id="5112">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(episodes) + !Container.Content(musicvideos)</visible>
+					<include>ButtonCommonValues</include>
+					<label>关闭光盘动画</label>
+					<selected>Skin.HasSetting(discAnimationoff)</selected>
+					<onclick>Skin.ToggleSetting(discAnimationoff)</onclick>
+					<onclick condition="!Skin.HasSetting(3ddiscAnimationoff)">Skin.ToggleSetting(3ddiscAnimationoff)</onclick>
+				</control>
+				<control type="radiobutton" id="51121">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(episodes) + !Container.Content(musicvideos)</visible>
+					<include>ButtonCommonValues</include>
+					<label>关闭合集光盘动画</label>
+					<selected>Skin.HasSetting(3ddiscAnimationoff)</selected>
+					<onclick>Skin.ToggleSetting(3ddiscAnimationoff)</onclick>
+					<visible>Control.IsVisible(51) + Skin.HasSetting(Use3Dposter2) + !Skin.HasSetting(discAnimationoff)</visible>
+				</control>
+				<control type="radiobutton" id="5113">
+					<visible>[Control.IsVisible(504) | Control.IsVisible(51)] + !Container.Content(episodes) + !Container.Content(musicvideos) + !Skin.HasSetting(discAnimationoff)</visible>
+					<description>光盘入盒</description>
+					<include>ButtonCommonValues</include>
+					<label>光盘滚向海报</label>
+					<selected>Skin.HasSetting(discintomovie)</selected>
+					<onclick>Skin.ToggleSetting(discintomovie)</onclick>
+					<visible>!Skin.HasSetting(Use3Dposter2)</visible>
+				</control>
+				<!--control type="radiobutton" id="98">
+					<visible>Container.CanFilterAdvanced</visible>
+					<description>Filter</description>
+					<include>ButtonCommonValues</include>
+					<label>587</label>
+					<selected>Container.Filtered</selected>
+					<onclick>right</onclick>
+					<onclick>Filter</onclick>
+				</control-->
+				<control type="radiobutton" id="99">
+					<description>Show Info Toggle</description>
+					<textwidth>255</textwidth>
+					<include>ButtonCommonValues</include>
+					<label>31005</label>
+					<onclick>Skin.ToggleSetting(View508HideInfo)</onclick>
+					<selected>Skin.HasSetting(View508HideInfo)</selected>
+					<visible>Control.IsVisible(508)</visible>
+				</control>
+				<control type="label" id="201">
+					<width>375</width>
+					<height>53</height>
+					<font>font12</font>
+					<label>31026</label>
+					<textcolor>blue</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<visible>!String.IsEqual(Skin.String(plhistory),1)</visible> 
+				</control>
+				<control type="radiobutton" id="14">
+					<description>Watched Toggle</description>
+					<textwidth>255</textwidth>
+					<include>ButtonCommonValues</include>
+					<label>20367</label>
+					<visible>!String.IsEqual(Skin.String(plhistory),1)</visible> 
+				</control>
+				<!--control type="button" id="8">
+					<description>Search</description>
+					<include>ButtonCommonValues</include>
+					<label>媒体库搜索</label>
+				</control-->
+				<control type="radiobutton" id="16">
+					<description>PartyMode</description>
+					<label>589</label>
+					<include>ButtonCommonValues</include>
+					<visible>Container.Content(MusicVideos)</visible>
+				</control>
+				<control type="radiobutton" id="11">
+					<description>Unlock Shares</description>
+					<textwidth>255</textwidth>
+					<include>ButtonCommonValues</include>
+					<label>20336</label>
+					<onclick>mastermode</onclick>
+					<selected>system.ismaster</selected>
+					<visible>system.haslocks</visible>
+				</control>
+				<control type="label" id="203">
+					<width>375</width>
+					<height>53</height>
+					<font>font12</font>
+					<label>31039</label>
+					<textcolor>blue</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+				</control>
+				<control type="button" id="204">
+					<description>Get more</description>
+					<textwidth>353</textwidth>
+					<include>ButtonCommonValues</include>
+					<label>21452</label>
+					<onclick>ActivateWindow(addonbrowser,addons://more/video/,return)</onclick>
+					<visible>Container.Content(addons)</visible>
+				</control>
+				<include>CommonNowPlaying_Controls</include>
+			</control>
+		<control type="image">
+				<description>Section header image</description>
+				<left>310</left>
+				<top>145</top>
+				<width>53</width>
+				<height>53</height>
+				<aspectratio>keep</aspectratio>
+				<texture>icon_search_home.png</texture>
+			</control>
+		</control>
+		<include>posterfilter</include>
+		<control type="group">
+			<visible>!String.IsEqual(ListItem.Label,..) + String.IsEqual(Skin.String(allowdemo),1)</visible>
+			<animation effect="fade" start="0" end="100" time="800" condition="String.IsEqual(Skin.String(allowdemo),1)">Conditional</animation>
+			<include>demotrailer</include>
+		</control>
+	</controls>
+</window>

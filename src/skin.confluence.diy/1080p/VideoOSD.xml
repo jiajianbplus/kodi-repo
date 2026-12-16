@@ -1,0 +1,722 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">100</defaultcontrol>
+	<onload condition="!VideoPlayer.Content(LiveTV)">SetFocus(105)</onload>
+	<include>dialogeffect</include>
+	<depth>DepthOSD</depth>
+	<coordinates>
+		<left>0</left>
+		<top>0</top>
+	</coordinates>
+	<controls>
+	
+	 <!-- Large logos OSD -->
+				<control type="group" description="logos">
+								<top>5</top>
+								<left>1624</left>
+								<width>330</width>
+								<height>240</height>
+								<visible>!Skin.HasSetting(ShowBigLogosOSD)</visible>
+                                <visible>!Window.IsVisible(DialogPlayerProcessInfo.xml) + !Control.HasFocus(2001)</visible>
+                                <visible>!Player.Caching | !Player.Seeking | !Player.DisplayAfterSeek</visible>
+								<aspectratio aligny="bottom">keep</aspectratio>
+								<animation effect="fade" start="0" end="100" delay="100" time="200">Visible</animation>
+								<control type="image">
+									<texture>codecs/cdbg.png</texture>
+								</control>
+			                    <include content="videoosd">
+				                    <param name="top">80</param>
+				                    <param name="left">90</param>
+				                    <param name="width">150</param>
+				                    <param name="height">56</param>
+			                    </include>
+			                    <include content="audioosd">
+				                    <param name="top">170</param>
+				                    <param name="left">90</param>
+				                    <param name="width">150</param>
+				                    <param name="height">56</param>
+			                    </include>
+								</control>
+	
+		<!--control type="button">
+			<description>Close Window button</description>
+			<left>126r</left>
+			<top>0</top>
+			<width>96</width>
+			<height>48</height>
+			<label />
+			<font />
+			<onclick>Dialog.Close(VideoOSD,true)</onclick>
+			<onclick>FullScreen</onclick>
+			<texturefocus>DialogCloseButton-focus.png</texturefocus>
+			<texturenofocus>DialogCloseButton.png</texturenofocus>
+			<animation effect="slide" start="0,0" end="-45,0" time="0" condition="Player.Muted">conditional</animation>
+			<animation effect="fade" time="150">VisibleChange</animation>
+			<visible>system.getbool(input.enablemouse) + ![Window.IsVisible(SliderDialog) | Window.IsVisible(OSDSubtitleSettings) | Window.IsVisible(OSDVideoSettings) | Window.IsVisible(OSDAudioSettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(1140)]</visible>
+		</control-->
+		<control type="group">	
+		    <animation effect="slide" end="-202,0" time="0" condition="!Skin.HasSetting(osdfuse3)">conditional</animation>		
+			<control type="label">
+				<animation effect="slide" end="0,-20" time="150" condition="VideoPlayer.Content(LiveTV)">conditional</animation>
+				<left>1025</left>
+				<bottom>15</bottom>
+				<align>center</align>
+				<aligny>center</aligny>
+				<width>300</width>
+				<height>50</height>
+				<font>font10</font>
+				<textcolor>grey2</textcolor>
+				<label>$VAR[OSDHelpTextVar]</label>
+				<shadowcolor>black</shadowcolor>
+				<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(PlayerProcessinfo) | Window.IsVisible(OSDSubtitleSettings) | Window.IsVisible(OSDVideoSettings) | Window.IsVisible(OSDAudioSettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(1140) | Window.IsVisible(1141) | Window.IsVisible(1142) | VideoPlayer.Content(LiveTV)]</visible>
+			</control>
+			<control type="label">
+				
+				<left>1025</left>
+				<bottom>-10</bottom>
+				<align>center</align>
+				<aligny>center</aligny>
+				<width>300</width>
+				<height>50</height>
+				<font>font6</font>
+				<textcolor>grey2</textcolor>
+				<label>(按"下"键查看剧集和章节(书签))</label>
+				<shadowcolor>black</shadowcolor>
+				<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(PlayerProcessinfo) | Window.IsVisible(OSDSubtitleSettings) | Window.IsVisible(OSDVideoSettings) | Window.IsVisible(OSDAudioSettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(1140) | Window.IsVisible(1141) | Window.IsVisible(1142) | VideoPlayer.Content(LiveTV)]</visible>
+				<visible>Control.HasFocus(101) | Control.HasFocus(102) | Control.HasFocus(103) | Control.HasFocus(104) | Control.HasFocus(105) | Control.HasFocus(106) | Control.HasFocus(107) | Control.HasFocus(108) | Control.HasFocus(109) | Control.HasFocus(110) | Control.HasFocus(111)</visible>
+			</control>
+			<control type="label">
+				<left>1025</left>
+				<bottom>-10</bottom>
+				<align>center</align>
+				<aligny>center</aligny>
+				<width>300</width>
+				<height>50</height>
+				<font>font6</font>
+				<textcolor>grey2</textcolor>
+				<label>(按"下"键查看信息和演员列表)</label>
+				<shadowcolor>black</shadowcolor>
+				<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(PlayerProcessinfo) | Window.IsVisible(OSDSubtitleSettings) | Window.IsVisible(OSDVideoSettings) | Window.IsVisible(OSDAudioSettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(1140) | Window.IsVisible(1141) | Window.IsVisible(1142) | VideoPlayer.Content(LiveTV)]</visible>
+				<visible>Control.HasFocus(201) | Control.HasFocus(202) | Control.HasFocus(203) | Control.HasFocus(204) | Control.HasFocus(205) | Control.HasFocus(206) | Control.HasFocus(207) | Control.HasFocus(2001) | Control.HasFocus(2002)</visible>
+			</control>
+			</control>
+				<control type="button" id="87">
+					<include>HiddenObject</include>
+					<onup>105</onup>
+					<ondown>105</ondown>
+					<texturefocus />
+                    <texturenofocus />
+					<onleft>StepBack</onleft>
+					<onright condition="!Player.Paused">StepForward</onright>
+					<onright condition="Player.Paused">PlayerControl(FrameAdvance(1))</onright>
+				</control>
+		<control type="slider">
+			<depth>DepthOSD+</depth>
+			<description>Seek Slider</description>
+			<left>645</left>
+			<top>123r</top>
+			<width>1080</width>
+			<height>24</height>
+			<onup>105</onup>
+			<ondown>105</ondown>						
+			<action>seek</action>
+			<texturesliderbar>seekslider2.png</texturesliderbar>
+			<textureslidernib>osd_slider_nibnf.png</textureslidernib>
+			<textureslidernibfocus>osd_slider_nib.png</textureslidernibfocus>
+			<animation effect="fade" time="150">VisibleChange</animation>
+			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(OSDSubtitleSettings) | Window.IsVisible(OSDVideoSettings) | Window.IsVisible(OSDAudioSettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(1140) | VideoPlayer.Content(LiveTV)]</visible>
+			<visible>!Control.HasFocus(87) + Skin.HasSetting(osdfuse3)</visible>
+		</control>
+		<control type="slider">
+			<depth>DepthOSD+</depth>
+			<description>Seek Slider</description>
+			<left>645</left>
+			<top>123r</top>
+			<width>1080</width>
+			<height>24</height>
+			<onup>105</onup>
+			<ondown>105</ondown>						
+			<action>seek</action>
+			<texturesliderbar>seekslider2.png</texturesliderbar>
+			<textureslidernib>osd_slider_nib.png</textureslidernib>
+			<textureslidernibfocus>osd_slider_nib.png</textureslidernibfocus>
+			<animation effect="fade" time="150">VisibleChange</animation>
+			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(OSDSubtitleSettings) | Window.IsVisible(OSDVideoSettings) | Window.IsVisible(OSDAudioSettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(1140) | VideoPlayer.Content(LiveTV)]</visible>
+			<visible>Control.HasFocus(87) + Skin.HasSetting(osdfuse3)</visible>
+		</control>
+		<control type="slider">
+			<depth>DepthOSD+</depth>
+			<description>Seek Slider</description>
+			<left>195</left>
+			<top>153r</top>
+			<width>1540</width>
+			<height>13</height>
+			<onup>105</onup>
+			<ondown>105</ondown>						
+			<action>seek</action>
+			<texturesliderbar>seekslider2.png</texturesliderbar>
+			<textureslidernib>progress/slider_nib.png</textureslidernib>
+			<textureslidernibfocus>progress/slider_nib.png</textureslidernibfocus>
+			<animation effect="fade" time="150">VisibleChange</animation>
+			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(OSDSubtitleSettings) | Window.IsVisible(OSDVideoSettings) | Window.IsVisible(OSDAudioSettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(1140) | VideoPlayer.Content(LiveTV)]</visible>
+			<visible>Control.HasFocus(87) + !Player.Seeking + !Skin.HasSetting(osdfuse3)</visible>
+		</control>
+		<include>OSDbutton</include>
+		<control type="group">
+		        <include>Animation_SlideIn_Dialog</include>
+                <depth>DepthMax</depth>
+                <right>0</right>
+                <width>640</width>
+                <bottom>140</bottom>
+                <height>520</height>
+                <control type="group">
+                    <animation effect="slide" start="0" end="0,60" condition="Integer.IsEqual(Container(2021).NumItems,6)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,120" condition="Integer.IsEqual(Container(2021).NumItems,5)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,180" condition="Integer.IsEqual(Container(2021).NumItems,4)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,240" condition="Integer.IsEqual(Container(2021).NumItems,3)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,300" condition="Integer.IsEqual(Container(2021).NumItems,2)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,360" condition="Integer.IsLess(Container(2021).NumItems,2)">Conditional</animation>
+                    <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>520</height>
+						  <visible>Integer.IsGreater(Container(2021).NumItems,6)</visible>
+                    </control>
+					 <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>460</height>
+                          <visible>Integer.IsEqual(Container(2021).NumItems,6)</visible>
+                    </control>	
+                     <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>400</height>
+                          <visible>Integer.IsEqual(Container(2021).NumItems,5)</visible>
+                    </control>	   
+                    <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>340</height>
+                          <visible>Integer.IsEqual(Container(2021).NumItems,4)</visible>
+                    </control>
+                    <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						 <height>280</height>
+                        <visible>Integer.IsEqual(Container(2021).NumItems,3)</visible>
+                    </control>
+                   <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>220</height>
+                        <visible>Integer.IsEqual(Container(2021).NumItems,2)</visible>
+                    </control>
+                    <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>160</height>
+                        <visible>Integer.IsLess(Container(2021).NumItems,2)</visible>
+                    </control> 
+					<control type="group" id="20211">
+                     <nested />
+                     <height>120</height>
+                     <control type="label">
+                     <label>$LOCALIZE[287]</label>
+					 <top>-20</top>
+					 <left>-10</left>
+                     <textoffsetx>30</textoffsetx>
+                     <font>font13</font>
+                     <aligny>center</aligny>
+                    <textcolor>green</textcolor>
+                </control>               
+				  
+                    <control type="image">
+					 <top>10</top>
+					 <left>490</left>
+					 <height>50</height>
+                    <width>128</width>
+                        <bordersize>0</bordersize>
+				<aspectratio>keep</aspectratio>
+                        <texture>$VAR[skinlogoimage]</texture>
+                    </control>
+					 <control type="image">
+                    <top>70</top>
+                    <height>1</height>
+                    <left>20</left>
+                    <right>20</right>
+                    <texture colordiffuse="$INFO[Skin.String(customcolor)]">common/white.png</texture>
+                </control>
+				   </control>
+				<control type="panel" id="2021">
+                        <top>80</top>
+                        <left>0</left>
+                        <ondown>202</ondown>
+                        <onleft>202</onleft>
+                        <onright>202</onright>
+                        <onup>2021</onup>
+               <itemlayout height="60">
+                            <control type="group">
+							<top>20</top>
+                            <left>20</left>
+                          <right>20</right>
+                           <control type="label">
+						   <right>140</right>
+					       <top>3</top>
+						   <font>font11</font>
+                          <textcolor>grey2</textcolor>
+                          <label>$INFO[ListItem.CurrentItem]$INFO[Container(2021).NumItems,/, ]$VAR[Label_StreamLanguage,[UPPERCASE],[/UPPERCASE]]$VAR[sim‌Trad, [COLOR green]|[/COLOR] ,]</label>
+                        </control>
+               <control type="label">
+                    <left>340</left>
+					<top>3</top>
+                    <align>right</align>
+					<width>108</width>
+                    <label>$VAR[Label_PlayerStream_IsForced,  ,]$VAR[Label_PlayerStream_IsDefault,  ,]$VAR[Label_PlayerStream_IsOriginal,  ,]$INFO[ListItem.Property(codec),  ,]$INFO[ListItem.Property(channels),  , $LOCALIZE[10127]]$INFO[ListItem.Property(bitrate),  , kbps]</label>
+                    <font>font10</font>
+                    <textcolor>grey2</textcolor>
+                </control>
+                <control type="image">
+                     <left>530</left>
+					<top>5</top>
+                    <width>20</width>
+					<height>20</height>
+                    <aspectratio align="right">keep</aspectratio>
+                    <texture colordiffuse="white">$VAR[Image_IsCurrentStream]</texture>
+                    <visible>VideoPlayer.SubtitlesEnabled</visible>
+                </control>
+                <control type="image">
+                     <left>530</left>
+					<top>5</top>
+                    <width>20</width>
+					<height>20</height>
+                    <aspectratio align="right">keep</aspectratio>
+                    <texture colordiffuse="white">common/check-off.png</texture>
+                    <visible>!VideoPlayer.SubtitlesEnabled</visible>
+                </control>
+
+                <control type="image">
+                    <left>545</left>
+					<top>-21</top>
+                    <width>70</width>
+					<height>70</height>
+                    <bordersize>15</bordersize>
+                    <aspectratio align="right">strech</aspectratio>
+                    <texture>$INFO[ListItem.Property(language),flagging/color/language/,.png]</texture>
+					
+                </control>
+            </control>
+            </itemlayout>
+              <focusedlayout height="60">
+                  <control type="group">
+				          <top>20</top>
+                            <left>20</left>
+                          <right>20</right>
+                       <control type="image">
+						<left>-10</left>
+						<top>-15</top>
+						<width>630</width>
+						<height>60</height>
+						<texture border="0,2,0,2" colordiffuse="$INFO[Skin.String(customcolor)]">$VAR[selectboxlist]</texture>
+						<visible>Control.HasFocus(2021)</visible>
+						<include>VisibleFadeEffect</include>
+					</control>
+						   <control type="label">
+						   <right>150</right>
+					       <top>3</top>
+						   <font>font11</font>
+						   <textcolor>$VAR[iconblack]</textcolor>
+                          <label>$INFO[ListItem.CurrentItem]$INFO[Container(2021).NumItems,/, ]$VAR[Label_StreamLanguage,[UPPERCASE],[/UPPERCASE]]$VAR[sim‌Trad, [COLOR green]|[/COLOR] ,]</label>
+                        </control>
+                <control type="label">
+                    <left>340</left>
+					<top>3</top>
+                    <align>right</align>
+					<width>108</width>
+                    <label>$VAR[Label_PlayerStream_IsForced,  ,]$VAR[Label_PlayerStream_IsDefault,  ,]$VAR[Label_PlayerStream_IsOriginal,  ,]$INFO[ListItem.Property(codec),  ,]$INFO[ListItem.Property(channels),  , $LOCALIZE[10127]]$INFO[ListItem.Property(bitrate),  , kbps]</label>
+                    <font>font10</font>
+                    <textcolor>FFFF8C00</textcolor>
+                </control>
+                <control type="image">
+                     <left>530</left>
+					<top>5</top>
+                    <width>20</width>
+					<height>20</height>
+                    <aspectratio align="right">keep</aspectratio>
+                    <texture colordiffuse="FFFF8C00">$VAR[Image_IsCurrentStream]</texture>
+                    <visible>VideoPlayer.SubtitlesEnabled</visible>
+                </control>
+                <control type="image">
+                     <left>530</left>
+					<top>5</top>
+                    <width>20</width>
+					<height>20</height>
+                    <aspectratio align="right">keep</aspectratio>
+                    <texture colordiffuse="FFFF8C00">common/check-off.png</texture>
+                    <visible>!VideoPlayer.SubtitlesEnabled</visible>
+                </control>
+
+                <control type="image">
+                    <left>545</left>
+					<top>-21</top>
+                    <width>70</width>
+					<height>70</height>
+                    <bordersize>15</bordersize>
+                    <aspectratio align="right">strech</aspectratio>
+                    <texture>$INFO[ListItem.Property(language),flagging/color/language/,.png]</texture>
+					
+                </control>
+				
+            </control>
+             </focusedlayout>
+                        <content>plugin://script.skinvariables?info=get_player_streams&amp;stream_type=subtitle&amp;reload=$INFO[System.Time(ss)]</content>
+                        <onclick condition="true + !String.IsEmpty(ListItem.Property(iscurrent))">Action(ShowSubtitles)</onclick>
+                        <onclick condition="![true + !String.IsEmpty(ListItem.Property(iscurrent))]">Runscript(script.skinvariables,set_player_subtitle=$INFO[ListItem.Property(index)],reload_property=UID)</onclick>
+                        <onclick condition="!Skin.HasSetting(autosubback)">seek(-2)</onclick>
+                    </control>
+				</control>
+                <control type="image">
+                     <top>518</top>
+                    <left>235</left>
+                    <height>65</height>
+                    <width>25</width>
+                    <texture colordiffuse="90282a2e" flipy="true">common/arrow-menu-up.png</texture>
+                </control>
+             <visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(OSDSubtitleSettings) | Window.IsVisible(OSDVideoSettings) | Window.IsVisible(OSDAudioSettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(1140) | Window.IsVisible(1142) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(PVRChannelGuide)]</visible>
+			 <visible>!Window.IsVisible(DialogSettings.xml)</visible>
+             <visible>Control.HasFocus(202) | Control.HasFocus(2021)</visible>
+             <visible>!Integer.IsEqual(Container(2021).NumItems,0) | Container(2021).IsUpdating</visible>
+             <animation effect="fade" start="100" end="0" condition="Integer.IsEqual(Container(2021).NumItems,0)">Conditional</animation>
+			 </control>	
+			 <control type="group">
+		        <include>Animation_SlideIn_Dialog</include>
+                <depth>DepthMax</depth>
+                <right>0</right>
+                <width>1040</width>
+                 <bottom>140</bottom>
+                <height>520</height>
+                <control type="group">
+                    <animation effect="slide" start="0" end="0,60" condition="Integer.IsEqual(Container(2041).NumItems,6)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,120" condition="Integer.IsEqual(Container(2041).NumItems,5)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,180" condition="Integer.IsEqual(Container(2041).NumItems,4)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,240" condition="Integer.IsEqual(Container(2041).NumItems,3)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,300" condition="Integer.IsEqual(Container(2041).NumItems,2)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,360" condition="Integer.IsLess(Container(2041).NumItems,2)">Conditional</animation>
+                    <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>520</height>
+						  <visible>Integer.IsGreater(Container(2041).NumItems,6)</visible>
+                    </control>
+					 <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>460</height>
+                          <visible>Integer.IsEqual(Container(2041).NumItems,6)</visible>
+                    </control>	
+                     <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>400</height>
+                          <visible>Integer.IsEqual(Container(2041).NumItems,5)</visible>
+                    </control>	   
+                    <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>340</height>
+                          <visible>Integer.IsEqual(Container(2041).NumItems,4)</visible>
+                    </control>
+                    <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						 <height>280</height>
+                        <visible>Integer.IsEqual(Container(2041).NumItems,3)</visible>
+                    </control>
+                   <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>220</height>
+                        <visible>Integer.IsEqual(Container(2041).NumItems,2)</visible>
+                    </control>
+                    <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>160</height>
+                        <visible>Integer.IsLess(Container(2041).NumItems,2)</visible>
+                    </control> 
+					<control type="group" id="20211">
+                     <nested />
+                     <height>120</height>
+                     <control type="label">
+                     <label>音轨</label>
+					 <top>-30</top>
+					 <left>-10</left>
+                     <textoffsetx>30</textoffsetx>
+                     <font>font13</font>
+                     <aligny>center</aligny>
+                    <textcolor>ffb635e5</textcolor>
+                </control>               
+				  
+                    <control type="image">
+					 <top>10</top>
+					 <left>890</left>
+					 <height>50</height>
+                    <width>128</width>
+                        <bordersize>0</bordersize>
+				<aspectratio>keep</aspectratio>
+                        <texture>$VAR[skinlogoimage]</texture>
+                    </control>
+					 <control type="image">
+                    <top>70</top>
+                    <height>1</height>
+                    <left>20</left>
+                    <right>20</right>
+                    <texture colordiffuse="$INFO[Skin.String(customcolor)]">common/white.png</texture>
+                </control>
+                   
+				   </control>
+				<control type="panel" id="2041">
+                        <top>80</top>
+                        <left>0</left>
+                        <ondown>204</ondown>
+                        <onleft>204</onleft>
+                        <onright>204</onright>
+                        <onup>2041</onup>
+               <itemlayout height="60">
+                           <control type="group">
+				          <top>20</top>
+                            <left>20</left>
+                          <right>20</right>
+                           <control type="label">
+						   <font>font11</font>
+					       <top>3</top>
+                           <textcolor>grey2</textcolor>
+                          <label>$INFO[ListItem.CurrentItem]$INFO[Container(2041).NumItems,/, ]$VAR[Label_StreamLanguage,[UPPERCASE],[/UPPERCASE]]$INFO[ListItem.Label2, [COLOR green]|[/COLOR] ,]</label>
+                        </control>
+                <control type="label">
+                    <left>340</left>
+					<top>3</top>
+                    <align>right</align>
+					<width>500</width>
+                    <label>$VAR[Label_PlayerStream_IsForced,  ,]$VAR[Label_PlayerStream_IsDefault,  ,]$VAR[Label_PlayerStream_IsOriginal,  ,]$INFO[ListItem.Property(codec),  ,]$INFO[ListItem.Property(channels),  , $LOCALIZE[10127]]$INFO[ListItem.Property(bitrate),  , kbps]</label>
+                    <font>font10</font>
+                    <textcolor>grey2</textcolor>
+                </control>
+                <control type="image">
+                     <left>930</left>
+					<top>5</top>
+                    <width>20</width>
+					<height>20</height>
+                    <aspectratio align="right">keep</aspectratio>
+                    <texture colordiffuse="white">$VAR[Image_IsCurrentStream]</texture>
+                    <visible>true</visible>
+                </control>
+                <control type="image">
+                    <left>945</left>
+					<top>-21</top>
+                    <width>70</width>
+					<height>70</height>
+                    <bordersize>15</bordersize>
+                    <aspectratio align="right">strech</aspectratio>
+                    <texture>$INFO[ListItem.Property(language),flagging/color/language/,.png]</texture>
+                </control>
+            </control>
+            </itemlayout>
+              <focusedlayout height="60">
+                  <control type="group">
+				          <top>20</top>
+                            <left>20</left>
+                          <right>20</right>
+						  <control type="image">
+						<left>-10</left>
+						<top>-15</top>
+						<width>1030</width>
+						<height>60</height>
+						<texture border="0,2,0,2" colordiffuse="$INFO[Skin.String(customcolor)]">$VAR[selectboxlist]</texture>
+						<visible>Control.HasFocus(2041)</visible>
+						<include>VisibleFadeEffect</include>
+					</control>
+                           <control type="label">
+					       <top>3</top>
+						   <font>font11</font>
+						   <textcolor>$VAR[iconblack]</textcolor>
+                          <label>$INFO[ListItem.CurrentItem]$INFO[Container(2041).NumItems,/, ]$VAR[Label_StreamLanguage,[UPPERCASE],[/UPPERCASE]]$INFO[ListItem.Label2, [COLOR green]|[/COLOR] ,]</label>
+                        </control>
+                <control type="label">
+                    <left>340</left>
+					<top>3</top>
+                    <align>right</align>
+					<width>500</width>
+                    <label>$VAR[Label_PlayerStream_IsForced,  ,]$VAR[Label_PlayerStream_IsDefault,  ,]$VAR[Label_PlayerStream_IsOriginal,  ,]$INFO[ListItem.Property(codec),  ,]$INFO[ListItem.Property(channels),  , $LOCALIZE[10127]]$INFO[ListItem.Property(bitrate),  , kbps]</label>
+                    <font>font10</font>
+					<textcolor>$VAR[iconblack]</textcolor>
+                </control>
+                <control type="image">
+                     <left>930</left>
+					<top>5</top>
+                    <width>20</width>
+					<height>20</height>
+                    <aspectratio align="right">keep</aspectratio>
+                    <texture colordiffuse="FFFF8C00">$VAR[Image_IsCurrentStream]</texture>
+                    <visible>true</visible>
+                </control>
+                <control type="image">
+                    <left>945</left>
+					<top>-21</top>
+                    <width>70</width>
+					<height>70</height>
+                    <bordersize>15</bordersize>
+                    <aspectratio align="right">strech</aspectratio>
+                    <texture>$INFO[ListItem.Property(language),flagging/color/language/,.png]</texture>
+                </control>
+				
+            </control>
+             </focusedlayout>
+                        <content>plugin://script.skinvariables?info=get_player_streams&amp;stream_type=audio&amp;reload=$INFO[System.Time(ss)]</content>
+                        <onclick condition="![false + !String.IsEmpty(ListItem.Property(iscurrent))]">Runscript(script.skinvariables,set_player_audiostream=$INFO[ListItem.Property(index)],reload_property=UID)</onclick>
+
+                    </control>
+				</control>
+                <control type="image">
+                    <top>518</top>
+                    <left>715</left>
+                    <height>65</height>
+                    <width>25</width>
+                    <texture colordiffuse="90282a2e" flipy="true">common/arrow-menu-up.png</texture>
+                </control>
+             <visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(OSDSubtitleSettings) | Window.IsVisible(OSDVideoSettings) | Window.IsVisible(OSDAudioSettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(1140) | Window.IsVisible(1142) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(PVRChannelGuide)]</visible>
+			 <visible>!Window.IsVisible(DialogSettings.xml)</visible>
+             <visible>Control.HasFocus(204) | Control.HasFocus(2041)</visible>
+             <visible>!Integer.IsEqual(Container(2041).NumItems,0) | Container(2041).IsUpdating</visible>
+             <animation effect="fade" start="100" end="0" condition="Integer.IsEqual(Container(2041).NumItems,0)">Conditional</animation>
+			 </control>
+	<control type="group">
+		        <include>Animation_SlideIn_Dialog</include>
+                <depth>DepthMax</depth>
+                <right>0</right>
+                <width>640</width>
+                <bottom>140</bottom>
+                <height>520</height>
+                <control type="group">
+                    <animation effect="slide" start="0" end="0,180" condition="Integer.IsEqual(Container(11100).NumItems,4)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,240" condition="Integer.IsEqual(Container(11100).NumItems,3)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,300" condition="Integer.IsEqual(Container(11100).NumItems,2)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,360" condition="Integer.IsLess(Container(11100).NumItems,2)">Conditional</animation>
+                    <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>340</height>
+                          <visible>Integer.IsEqual(Container(11100).NumItems,4)</visible>
+                    </control>
+                    <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						 <height>280</height>
+                        <visible>Integer.IsEqual(Container(11100).NumItems,3)</visible>
+                    </control>
+                   <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>220</height>
+                        <visible>Integer.IsEqual(Container(11100).NumItems,2)</visible>
+                    </control>
+                    <control type="image">
+                          <texture border="16" colordiffuse="90282a2e">common/dialog.png</texture>
+						  <height>160</height>
+                        <visible>Integer.IsLess(Container(11100).NumItems,2)</visible>
+                    </control> 
+					<control type="group" id="20211">
+                     <nested />
+                     <height>120</height>
+                     <control type="label">
+                     <label>VS10转换</label>
+					 <font>font14</font>
+					 <top>-40</top>
+					 <left>-10</left>
+                     <textoffsetx>30</textoffsetx>
+                     <aligny>center</aligny>
+                    <textcolor>ffFFA500</textcolor>
+                </control> 
+                    <control type="image">
+					 <top>10</top>
+					 <left>490</left>
+					 <height>50</height>
+                    <width>128</width>
+                        <bordersize>0</bordersize>
+				<aspectratio>keep</aspectratio>
+                        <texture>$VAR[skinlogoimage]</texture>
+                    </control>
+					 <control type="image">
+                    <top>70</top>
+                    <height>1</height>
+                    <left>20</left>
+                    <right>20</right>
+                    <texture colordiffuse="$INFO[Skin.String(customcolor)]">common/white.png</texture>
+                </control>
+				   </control>
+				<control type="grouplist" id="11100">
+				<animation effect="fade" time="150">VisibleChange</animation>
+				<left>20</left>
+				<top>80</top>
+				<width>640</width>
+				<itemgap>0</itemgap>
+				<onleft>207</onleft>
+                <onright>207</onright>
+				<onup>11100</onup>
+				<ondown>207</ondown>
+				<orientation>vertical</orientation>
+				<control type="button" id="1110200">
+					<height>60</height>
+					<width>1095</width>
+					<label>影片源格式</label>
+					 <font>font14</font>
+				<focusedcolor>$VAR[iconblack]</focusedcolor>
+					<onclick>Action(vs10.original)</onclick>
+					<visible>!String.IsEqual(Player.Process(video.source.hdr.type.raw), 2)</visible>
+					<!--onclick>Close</onclick-->
+                    <onclick>Dialog.Close(all)</onclick>
+				</control>
+				<control type="button" id="1110201">
+					<height>60</height>
+					<width>1095</width>
+					<label>$INFO[Player.Process(video.source.hdr.type)] -&gt; SDR</label>
+					 <font>font14</font>
+				<focusedcolor>$VAR[iconblack]</focusedcolor>
+					<onclick>Action(vs10.sdr)</onclick>
+					<visible>!String.IsEqual(Player.Process(video.source.hdr.type.raw), 2)</visible>
+					<visible>String.Contains(Player.Process(video.source.hdr.type),HDR10) | String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) | String.Contains(Player.Process(video.source.hdr.type),HLG) | !String.IsEmpty(VideoPlayer.HdrType)</visible>
+                    <onclick>Dialog.Close(all)</onclick>
+				</control>
+				<control type="button" id="1110202">
+					<height>60</height>
+					<width>1095</width>
+					<label>$INFO[Player.Process(video.source.hdr.type)] -&gt; HDR10</label>
+					 <font>font14</font>
+				<focusedcolor>$VAR[iconblack]</focusedcolor>
+					<onclick>Action(vs10.hdr10)</onclick>
+					<visible>!String.IsEqual(Player.Process(video.source.hdr.type.raw), 2)</visible>
+					<visible>String.Contains(Player.Process(video.source.hdr.type),SDR) | String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) | String.Contains(VideoPlayer.HdrType,vision) | String.IsEmpty(VideoPlayer.HdrType)</visible>
+                    <onclick>Dialog.Close(all)</onclick>
+				</control>
+				<control type="button" id="1110203">
+					<height>60</height>
+					<width>1095</width>
+					<label>$INFO[Player.Process(video.source.hdr.type)] -&gt; Dolby Vision</label>
+					 <font>font14</font>
+				<focusedcolor>$VAR[iconblack]</focusedcolor>
+					<onclick>Action(vs10.dv)</onclick>
+					<visible>!String.IsEqual(Player.Process(video.source.hdr.type.raw), 2)</visible>
+					<visible>String.Contains(Player.Process(video.source.hdr.type),SDR) | String.Contains(Player.Process(video.source.hdr.type),HDR10) | String.Contains(Player.Process(video.source.hdr.type),HLG) | String.Contains(VideoPlayer.HdrType,h) | String.IsEmpty(VideoPlayer.HdrType)</visible>
+                    <onclick>Dialog.Close(all)</onclick>
+				</control>
+			</control>
+				</control>
+				 <control type="image">
+                     <top>518</top>
+                    <left>398</left>
+                    <height>65</height>
+                    <width>25</width>
+                    <texture colordiffuse="90282a2e" flipy="true">common/arrow-menu-up.png</texture>
+                </control>
+             <visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(OSDSubtitleSettings) | Window.IsVisible(OSDVideoSettings) | Window.IsVisible(OSDAudioSettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(1140) | Window.IsVisible(1142) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(PVRChannelGuide)]</visible>
+			 <visible>!Window.IsVisible(DialogSettings.xml)</visible>
+             <visible>Control.HasFocus(207) | ControlGroup(11100).HasFocus</visible>
+             <visible>!Integer.IsEqual(Container(11100).NumItems,0) | Container(11100).IsUpdating</visible>
+	          <visible>!String.Contains(System.KernelVersion,libre) + !String.Contains(Skin.String(BuildDate),libre)</visible>
+             <animation effect="fade" start="100" end="0" condition="Integer.IsEqual(Container(11100).NumItems,0)">Conditional</animation>
+			 </control>	
+		<control type="group">
+		     <include>Animation_SlideIn_Dialog</include>
+		     <visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(OSDSubtitleSettings) | Window.IsVisible(OSDVideoSettings) | Window.IsVisible(OSDAudioSettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(1140) | Window.IsVisible(1142) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(PVRChannelGuide)]</visible>
+			 <visible>!Window.IsVisible(DialogSettings.xml)</visible>
+             <visible>Control.HasFocus(2001)</visible>
+	         <control type="group">
+	            <include>playerprocessInfo</include>
+	            <visible>!String.Contains(System.KernelVersion,libre) + !String.Contains(Skin.String(BuildDate),libre)</visible>
+	         </control>
+	    </control>
+	</controls>
+</window>

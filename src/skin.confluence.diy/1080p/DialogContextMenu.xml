@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol>1000</defaultcontrol>
+	<onload condition="!Skin.HasSetting(offresume) + ListItem.IsResumable + !Window.IsVisible(MovieInformation) + !String.IsEqual(Skin.String(plhistory),1)">setfocus(3000)</onload>
+	<onload condition="Window.IsVisible(videos) + String.IsEmpty(ListItem.DBTYPE) + !Skin.HasSetting(simpletmdb) + !ListItem.IsResumable + String.IsEmpty(ListItem.AddonName) + !String.IsEqual(Skin.String(plhistory),1)">setfocus(6000)</onload>
+	<onunload>Skin.SetString(strmhide,"")</onunload>
+	<include>dialogeffect</include>
+	<coordinates>
+		<left>0</left>
+		<top>0</top>
+	</coordinates>
+	<controls>
+		<control type="image">
+			<top>-100</top>
+			<left>-100</left>
+			<width>2120</width>
+			<height>1280</height>
+			<texture border="16">blackback.png</texture>
+		</control>
+	<control type="group">
+		<left>410</left>
+		<top>162</top>
+		<animation effect="slide" start="0,0" end="235,0" time="0" condition="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)">conditional</animation>
+		<control type="image">
+			<description>background image</description>
+			<top>0</top>
+			<width>1100</width>
+			<height>755</height>
+			<texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
+            <visible>!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(season.poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster)) | !String.IsEmpty(ListItem.Icon)</visible>					 
+		</control>
+		<control type="image">
+			<description>background image</description>
+			<top>0</top>
+			<width>630</width>
+			<height>755</height>
+			<texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
+            <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)</visible>					 
+		</control>
+		<control type="label">
+				<left>20</left>
+				<top>12</top>
+				<width>910</width>
+				<height>50</height>
+				<font>font16</font>
+				<shadowcolor>black</shadowcolor>
+				<textcolor>white</textcolor>
+				<shadowcolor>black</shadowcolor>
+				<scroll>true</scroll>
+				<align>left</align>
+				<aligny>center</aligny>
+				<label>$VAR[infoLabel]</label>
+		</control>
+		<control type="image">
+			<left>50</left>
+			<top>102</top>
+			<width>420</width>
+			<height>630</height>
+			<aspectratio align="center">keep</aspectratio>
+			<texture diffuse="diffuse/poster_w217_h310.png">$VAR[PosterThumb]</texture>	 
+		</control>
+        <control type="image">
+			<top>10</top>
+			<left>950</left>
+			<height>50</height>
+            <width>128</width>
+            <bordersize>0</bordersize>
+			<aspectratio>keep</aspectratio>
+            <texture>$VAR[skinlogoimage]</texture>
+		    <animation effect="slide" start="0,0" end="-470,0" time="0" condition="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)">conditional</animation>
+        </control>
+		<control type="image">
+            <top>70</top>
+            <height>1</height>
+            <left>20</left>
+			<width>1060</width>
+            <texture colordiffuse="$INFO[Skin.String(customcolor)]">common/white.png</texture>
+            <visible>!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(season.poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster)) | !String.IsEmpty(ListItem.Icon)</visible>			
+        </control>
+		<control type="image">
+            <top>70</top>
+            <height>1</height>
+            <left>20</left>
+			<width>590</width>
+            <texture colordiffuse="$INFO[Skin.String(customcolor)]">common/white.png</texture>
+            <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)</visible>						
+        </control>
+		<control type="grouplist" id="996">
+			<description>grouplist for context buttons</description>
+			<left>540</left>
+			<top>105</top>
+			<onleft>60</onleft>
+			<onright>60</onright>
+			<width>450</width>
+			<height>618</height>
+			<itemgap>5</itemgap>
+			<pagecontrol>60</pagecontrol>
+		    <animation effect="slide" start="0,0" end="-470,0" time="0" condition="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)">conditional</animation>
+		<control type="button" id="6000">
+			<description>button template</description>
+			<left />
+			<top />
+			<width>450</width>
+			<height>62</height>
+			<label>扫描/管理海报数据</label>
+			<font>fontContextMenu</font>
+			<align>center</align>
+			<textcolor>white</textcolor>
+			<focusedcolor>$VAR[iconblack]</focusedcolor>
+		    <texturenofocus />
+			<include condition="!String.IsEmpty(Skin.String(customcolor))">homebuttonct</include>
+			<include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
+			<onclick>RunScript(special://skin/scripts/checkforbxy.py)</onclick>
+			<visible>Window.IsVisible(videos) + String.IsEmpty(ListItem.DBTYPE) + !Skin.HasSetting(simpletmdb) + String.IsEmpty(ListItem.AddonName) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+		</control>
+		<control type="button" id="3000">
+			<description>button template</description>
+			<left />
+			<top />
+			<width>450</width>
+			<height>62</height>
+			<label>修复版续播(可切换字幕/音轨)</label>
+			<font>fontContextMenu</font>
+			<align>center</align>
+			<textcolor>white</textcolor>
+			<focusedcolor>$VAR[iconblack]</focusedcolor>
+		    <texturenofocus />
+				     <include condition="!String.IsEmpty(Skin.String(customcolor))">homebuttonct</include>
+				     <include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
+			<onclick>RunScript(special://skin/scripts/resumeplay.py,folderplay)</onclick>
+			<visible>!Skin.HasSetting(offresume) + ListItem.IsResumable + !Window.IsVisible(MovieInformation) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+		</control>
+		<control type="button" id="1000">
+			<description>button template</description>
+			<left />
+			<top />
+			<width>450</width>
+			<height>62</height>
+			<font>fontContextMenu</font>
+			<align>center</align>
+			<textcolor>white</textcolor>
+			<focusedcolor>$VAR[iconblack]</focusedcolor>
+		    <texturenofocus />
+				     <include condition="!String.IsEmpty(Skin.String(customcolor))">homebuttonct</include>
+				     <include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
+		</control>
+		<control type="button" id="6002">
+			<description>button template</description>
+			<left />
+			<top />
+			<width>450</width>
+			<height>62</height>
+			<label>删除海报数据</label>
+			<font>fontContextMenu</font>
+			<align>center</align>
+			<textcolor>white</textcolor>
+			<focusedcolor>$VAR[iconblack]</focusedcolor>
+		    <texturenofocus />
+				     <include condition="!String.IsEmpty(Skin.String(customcolor))">homebuttonct</include>
+				     <include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
+			<onclick>RunScript(special://skin/scripts/deletlib.py,file)</onclick>
+			<visible>Window.IsVisible(videos) + !String.IsEmpty(ListItem.DBTYPE) + String.IsEmpty(ListItem.AddonName) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+		</control>
+		<control type="button" id="6001">
+			<description>button template</description>
+			<left />
+			<top />
+			<width>450</width>
+			<height>62</height>
+			<label>扫描/管理海报数据</label>
+			<font>fontContextMenu</font>
+			<align>center</align>
+			<textcolor>white</textcolor>
+			<focusedcolor>$VAR[iconblack]</focusedcolor>
+		    <texturenofocus />
+				     <include condition="!String.IsEmpty(Skin.String(customcolor))">homebuttonct</include>
+				     <include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
+			<onclick>RunScript(special://skin/scripts/checkforbxy.py)</onclick>
+			<visible>Window.IsVisible(videos) + String.IsEmpty(ListItem.DBTYPE) + Skin.HasSetting(simpletmdb) + String.IsEmpty(ListItem.AddonName) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+		</control>
+		<control type="button" id="2000">
+			<description>button template</description>
+			<left />
+			<top />
+			<width>450</width>
+			<height>62</height>
+			<label>生成STRM文件</label>
+			<font>fontContextMenu</font>
+			<align>center</align>
+			<textcolor>white</textcolor>
+			<focusedcolor>$VAR[iconblack]</focusedcolor>
+		    <texturenofocus />
+				     <include condition="!String.IsEmpty(Skin.String(customcolor))">homebuttonct</include>
+				     <include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
+			<onclick>RunScript(special://skin/scripts/cd2strm.py,addstrm)</onclick>
+			<visible>[String.Contains(ListItem.FileNameAndPath,nfs) | String.Contains(ListItem.FileNameAndPath,smb) | String.Contains(ListItem.FileNameAndPath,115)] + !Window.IsVisible(MovieInformation) + Skin.HasSetting(cd2strm) + !String.Contains(ListItem.FileNameAndPath,videos\strm) + !String.Contains(ListItem.FileNameAndPath,videos/strm)</visible>
+			<visible>!String.IsEqual(Skin.String(strmhide),1) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+		</control>
+		<control type="button" id="2001">
+			<description>button template</description>
+			<left />
+			<top />
+			<width>450</width>
+			<height>62</height>
+			<label>删除STRM文件夹/文件</label>
+			<font>fontContextMenu</font>
+			<align>center</align>
+			<textcolor>white</textcolor>
+			<focusedcolor>$VAR[iconblack]</focusedcolor>
+		    <texturenofocus />
+				     <include condition="!String.IsEmpty(Skin.String(customcolor))">homebuttonct</include>
+				     <include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
+			<onclick>RunScript(special://skin/scripts/strmsource.py,deletstrm)</onclick>
+			<visible>[String.Contains(ListItem.FileNameAndPath,videos\strm) | String.Contains(ListItem.FileNameAndPath,videos/strm)] + !Window.IsVisible(MovieInformation) + Skin.HasSetting(cd2strm)</visible>
+			<visible>!String.IsEqual(Skin.String(strmhide),1) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+		</control>
+		<control type="button" id="5000">
+			<description>button template</description>
+			<left />
+			<top />
+			<width>450</width>
+			<height>62</height>
+			<label>筛选电影</label>
+			<font>fontContextMenu</font>
+			<align>center</align>
+			<textcolor>white</textcolor>
+			<focusedcolor>$VAR[iconblack]</focusedcolor>
+		    <texturenofocus />
+				     <include condition="!String.IsEmpty(Skin.String(customcolor))">homebuttonct</include>
+				     <include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
+			<onclick>RunScript(special://skin/scripts/filterlink.py,menu)</onclick>
+			<visible>[Container.Content(Movies) | Container.Content(Tvshows) | Container.Content(Sets)] + Skin.HasSetting(filtenable) + !Window.IsVisible(MovieInformation) + [String.Contains(ListItem.Filename,iso) | [!String.Contains(ListItem.Filename,iso) + !ListItem.IsResumable]]</visible>
+			<visible>!String.IsEqual(Skin.String(strmhide),1) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+		</control>
+		<control type="button" id="5001">
+			<width>450</width>
+			<height>62</height>
+			<label>自动生成封面</label>
+			<font>fontContextMenu</font>
+			<align>center</align>
+			<textcolor>white</textcolor>
+			<focusedcolor>$VAR[iconblack]</focusedcolor>
+		    <texturenofocus />
+				     <include condition="!String.IsEmpty(Skin.String(customcolor))">homebuttonct</include>
+				     <include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
+			<onclick>RunScript(special://skin/scripts/covermanager.py,simple)</onclick>
+			<visible>Container.Content(favourites) | String.Contains(ListItem.FileNameAndPath,favourites:)</visible>
+		</control>
+		</control>
+	    <control type="scrollbar" id="60">
+			<left>1040</left>
+			<top>100</top>
+			<width>20</width>
+			<height>618</height>
+			<texturesliderbackground border="0,28,0,28">ScrollBarV.png</texturesliderbackground>
+			<texturesliderbar border="0,28,0,28" diffuse="ScrollBarV.png">common/white.png</texturesliderbar>
+			<texturesliderbarfocus border="0,28,0,28">ScrollBarV_bar_focus.png</texturesliderbarfocus>
+			<textureslidernib>ScrollBarNib.png</textureslidernib>
+			<textureslidernibfocus>ScrollBarNib.png</textureslidernibfocus>
+			<onleft>996</onleft>
+			<onright>996</onright>
+			<orientation>vertical</orientation>
+		    <animation effect="slide" start="0,0" end="-470,0" time="0" condition="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)">conditional</animation>
+		</control>
+	</control>
+	</controls>
+</window>

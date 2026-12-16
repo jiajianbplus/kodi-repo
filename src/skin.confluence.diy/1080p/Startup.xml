@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<onload>ReplaceWindow($INFO[System.StartupWindow])</onload>	
+	<onload>RunScript(special://skin/scripts/noauth.py)</onload>
+	<onload>RunScript(special://skin/scripts/autostart.py)</onload>		
+	<onload>RunScript(special://skin/scripts/leinfo.py,start)</onload>	
+	<onload condition="[String.Contains(Skin.String(BuildDate),No) | String.Contains(System.KernelVersion,22)] + !System.HasAddon(script.module.sidedata)">InstallAddon(script.module.sidedata)</onload>
+	<onload>AlarmClock(btreload,RunScript(special://skin/scripts/selectbt.py,start),00:10,silent)</onload>		
+	<onload condition="!String.Contains(Skin.String(BuildDate),avdv) + !String.Contains(Skin.String(BuildDate),No) + !String.Contains(System.KernelVersion,hades) + !String.Contains(Skin.String(BuildDate),F9) + !String.Contains(Skin.String(BuildDate),F10)">RunScript(special://skin/scripts/ledvselect.py)</onload>		
+	<controls />
+</window>
