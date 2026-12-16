@@ -827,6 +827,36 @@ class App:
         selected = xbmcgui.Dialog().select('本集已观看到 ' + clock_text(progress['position']), ['继续播放', '从头播放'])
         return None if selected < 0 else (max(0, progress['position'] - 2) if selected == 0 else 0)
 
+    FULLSCREEN_WAIT = 15.0
+
+    def _raise_fullscreen(self, player, seconds=None):
+        """Bring the full-screen video window up once a queued playlist starts.
+
+        ``RunPlugin`` + ``Player().play()`` is not a GUI-initiated click, so
+        Kodi does not reliably switch to full-screen when the stream opens --
+        the video can end up playing behind the grid window (or a dialog that
+        just closed), which the user sees as «后台全屏播放，画面停在插件界面».
+        Waiting for a real video stream and then firing ``PlayerControl(
+        ShowVideo)`` mirrors what Kodi itself does on a GUI-initiated play:
+        it is a no-op when full-screen was already engaged, and it never fires
+        when playback failed (the error dialog stays visible instead).
+        """
+        deadline = time.monotonic() + (seconds if seconds is not None else self.FULLSCREEN_WAIT)
+        while True:
+            try:
+                if player.isPlayingVideo():
+                    try:
+                        if not xbmc.getCondVisibility('Window.IsActive(videofullscreen)'):
+                            xbmc.executebuiltin('PlayerControl(ShowVideo)')
+                    except Exception:  # noqa: BLE001 - cosmetic, never fatal
+                        pass
+                    return True
+            except Exception:  # noqa: BLE001 - player core vanished mid-poll
+                return False
+            if time.monotonic() >= deadline:
+                return False
+            xbmc.sleep(250)
+
     def queue(self):
         detail = self.details(self.params['series_id'])
         index = int(self.params.get('index', 0))
@@ -845,8 +875,10 @@ class App:
         # defensive directory completion for skins invoking them as directories.
         if self.handle >= 0:
             self.finish(False)
-        xbmc.Player().play(playlist)
+        player = xbmc.Player()
+        player.play(playlist)
         xbmc.executebuiltin('PlayerControl(RepeatOff)')
+        self._raise_fullscreen(player)
 
     def play(self):
         detail = self.details(self.params['series_id'])
@@ -1385,8 +1417,10 @@ class App:
         playlist.unshuffle()
         if self.handle >= 0:
             self.finish(False)
-        xbmc.Player().play(playlist)
+        player = xbmc.Player()
+        player.play(playlist)
         xbmc.executebuiltin('PlayerControl(RepeatOff)')
+        self._raise_fullscreen(player)
 
     def zheng_play(self):
         composite = self.params['series_id']

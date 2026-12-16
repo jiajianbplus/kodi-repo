@@ -600,7 +600,16 @@ class GridController(object):
         ``onAction`` handler (Back / Stop) closes the window, which only fires
         when the grid is actually visible again — never while the player owns the
         screen — so it cannot interrupt playback.
+
+        The settle wait before handing off matters: the menu dialog may still be
+        tearing down when ``RunPlugin`` fires, and a queue whose player starts
+        during that teardown can lose the window-switch race and end up playing
+        BEHIND this window («在后台全屏播放»).  Giving the window manager a beat
+        to restore focus removes that race; the queue route additionally raises
+        the full-screen window once the stream really opens, so both sides of
+        the hand-off are covered.
         """
+        xbmc.sleep(500)
         xbmc.executebuiltin('RunPlugin({})'.format(url))
 
     def close(self):
