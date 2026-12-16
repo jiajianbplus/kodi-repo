@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.demo" name="Demo Add-on" version="1.0.0" provider-name="zjj3555">
+<addon id="plugin.video.demo" name="Demo Add-on" version="1.0.0" provider-name="jiajianbplus">
     <requires>
         <!-- Kodi 19+ 用 3.0.0；Kodi 18 需要 2.1.0 且代码必须是 Python 2 -->
         <import addon="xbmc.python" version="3.0.0"/>

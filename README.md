@@ -15,7 +15,7 @@
 ```
 kodi-repo-template/
 ├─ src/                              # 手写，唯一需要你维护的地方
-│  ├─ repository.zjj3555/           # 仓库插件本身
+│  ├─ repository.jiajianbplus/           # 仓库插件本身
 │  │  ├─ addon.xml
 │  │  └─ resources/{icon.png,fanart.jpg}
 │  └─ plugin.video.demo/             # 你的业务插件（示例）
@@ -30,7 +30,7 @@ kodi-repo-template/
    ├─ addons.xml
    ├─ addons.xml.md5
    └─ zips/
-      ├─ repository.zjj3555/repository.zjj3555-1.0.0.zip
+      ├─ repository.jiajianbplus/repository.jiajianbplus-1.0.0.zip
       └─ plugin.video.demo/plugin.video.demo-1.0.0.zip
 ```
 
@@ -42,9 +42,9 @@ kodi-repo-template/
 
 | 位置 | 改成 |
 |---|---|
-| 目录名 `src/repository.zjj3555` | 你的仓库 id，如 `repository.myrepo`（**目录名必须等于 addon id**） |
-| `src/repository.zjj3555/addon.xml` 里的 `id` / `name` | 上面那个 id + 显示名 |
-| 同上文件里三个 `https://zjj3555.github.io/kodi-repo/...` | 你的真实静态地址 |
+| 目录名 `src/repository.jiajianbplus` | 你的仓库 id，如 `repository.myrepo`（**目录名必须等于 addon id**） |
+| `src/repository.jiajianbplus/addon.xml` 里的 `id` / `name` | 上面那个 id + 显示名 |
+| 同上文件里三个 `https://jiajianbplus.github.io/kodi-repo/...` | 你的真实静态地址 |
 | `src/plugin.video.demo/*` | 换成你的插件（或直接删掉这个示例） |
 
 改完全局替换一下 `myaddons` 即可，`make_repo.py` 不需要动。
@@ -56,19 +56,19 @@ cd C:\Users\Administrator\Doubao\chats\2026-12-16\new-chat\kodi-repo-template
 git init -b main
 git add .
 git commit -m "init kodi repo"
-git remote add origin https://github.com/zjj3555/kodi-repo.git
+git remote add origin https://github.com/jiajianbplus/kodi-repo.git
 git push -u origin main
 ```
 
 然后仓库 **Settings → Pages → Source 选「GitHub Actions」**。推送后 Actions 自动构建，站点地址是
-`https://zjj3555.github.io/kodi-repo/`，此时 `https://zjj3555.github.io/kodi-repo/addons.xml` 应能直接打开。
+`https://jiajianbplus.github.io/kodi-repo/`，此时 `https://jiajianbplus.github.io/kodi-repo/addons.xml` 应能直接打开。
 
 > 仓库名如果不是 `kodi-repo`，记得同步改 `addon.xml` 里的三个 URL。
 
 ### 3. Kodi 端安装
 
 1. 设置 → 系统 → 插件 → **允许未知来源**（Kodi 19+ 需要，否则装不上第三方仓库）；
-2. 下载 `https://zjj3555.github.io/kodi-repo/zips/repository.zjj3555/repository.zjj3555-1.0.0.zip` 到本地（手机/盒子可用浏览器或 adb push）；
+2. 下载 `https://jiajianbplus.github.io/kodi-repo/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.0.zip` 到本地（手机/盒子可用浏览器或 adb push）；
 3. Kodi → 插件 → 左上角盒子图标 → **从 zip 文件安装** → 选中这个 zip；
 4. 回到 插件 → **从仓库安装** → 就能看到 `plugin.video.demo`，装上即可。
 
