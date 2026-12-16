@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.arctic.installer" name="Arctic Fuse 3 一键安装/卸载器" version="3.7.5" provider-name="Custom">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0" />
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <platform>all</platform>
+        <summary lang="en">One-click lightweight offline installer and extension manager for Arctic Fuse 3</summary>
+        <summary lang="zh_CN">LE用的导火线3一键安装皮肤</summary>
+        <description lang="en">Supports one-click offline installation of the streamlined Arctic Fuse 3 skin, optional Weather/TMDbHelper/LiveTV extensions, and dependency-aware uninstallation.</description>
+        <description lang="zh_CN">支持一键离线安装开箱即用精简版 Arctic Fuse 3 皮肤，并可按需启用/卸载天气图标、TMDb 动态模糊增强及直播 TV 入口，同时支持智能安全卸载。
+        致谢：本插件由繁华大佬开发维护，感谢分享。</description>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>

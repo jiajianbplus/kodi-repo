@@ -1,0 +1,111 @@
+{
+  "skin_id": "skin.arctic.fuse.3",
+  "skin_version": "3.7.5",
+  "min_gui_version": "5.17.0",
+  "packages": [
+    {
+      "id": "script.module.certifi",
+      "version": "2023.5.7",
+      "zip": "script.module.certifi-2023.5.7.zip",
+      "source": "kodi_piers"
+    },
+    {
+      "id": "script.module.chardet",
+      "version": "5.1.0",
+      "zip": "script.module.chardet-5.1.0.zip",
+      "source": "kodi_piers"
+    },
+    {
+      "id": "script.module.idna",
+      "version": "3.10.0",
+      "zip": "script.module.idna-3.10.0.zip",
+      "source": "kodi_piers"
+    },
+    {
+      "id": "script.module.urllib3",
+      "version": "2.2.3",
+      "zip": "script.module.urllib3-2.2.3.zip",
+      "source": "kodi_piers"
+    },
+    {
+      "id": "script.module.requests",
+      "version": "2.31.0",
+      "zip": "script.module.requests-2.31.0.zip",
+      "source": "kodi_piers"
+    },
+    {
+      "id": "script.module.infotagger",
+      "version": "0.1.0",
+      "zip": "script.module.infotagger-0.1.0.zip",
+      "source": "jm_omega"
+    },
+    {
+      "id": "script.module.jurialmunkey",
+      "version": "0.2.39",
+      "zip": "script.module.jurialmunkey-0.2.39.zip",
+      "source": "jm_omega"
+    },
+    {
+      "id": "script.skinvariables",
+      "version": "2.3.19",
+      "zip": "script.skinvariables-2.3.19.zip",
+      "source": "jm_omega"
+    },
+    {
+      "id": "resource.font.inter.unicode",
+      "version": "0.0.2",
+      "zip": "resource.font.inter.unicode-0.0.2.zip",
+      "source": "jm_repo"
+    },
+    {
+      "id": "skin.arctic.fuse.3",
+      "version": "3.7.5",
+      "zip": "skin.arctic.fuse.3-3.7.5.zip",
+      "source": "local_git"
+    }
+  ],
+  "optional_packs": {
+    "weather": {
+      "name": "天气显示图标包",
+      "description": "在顶部状态栏及天气页显示实时天气图标（仅 72 KB）",
+      "packages": [
+        {
+          "id": "resource.images.weathericons.white",
+          "version": "0.0.6",
+          "zip": "resource.images.weathericons.white-0.0.6.zip",
+          "source": "kodi_piers"
+        }
+      ]
+    },
+    "tmdbhelper": {
+      "name": "TMDb 视觉增强包（动态模糊与在线评分）",
+      "description": "支持背景实时高斯模糊、Clearlogo 裁切、多平台评分及在线演职员信息（约 10 MB）",
+      "packages": [
+        {
+          "id": "script.module.addon.signals",
+          "version": "0.0.6+matrix.1",
+          "zip": "script.module.addon.signals-0.0.6+matrix.1.zip",
+          "source": "kodi_piers"
+        },
+        {
+          "id": "script.module.six",
+          "version": "1.16.0+matrix.1",
+          "zip": "script.module.six-1.16.0+matrix.1.zip",
+          "source": "kodi_piers"
+        },
+        {
+          "id": "script.module.qrcode",
+          "version": "6.1.0+matrix.3",
+          "zip": "script.module.qrcode-6.1.0+matrix.3.zip",
+          "source": "kodi_piers"
+        },
+        {
+          "id": "plugin.video.themoviedb.helper",
+          "version": "6.22.8",
+          "zip": "plugin.video.themoviedb.helper-6.22.8.zip",
+          "source": "jm_omega"
+        }
+      ]
+    }
+  }
+}

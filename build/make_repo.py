@@ -75,8 +75,12 @@ def collect_files(addon_dir: Path, excluded: tuple[str, ...] = ()) -> list[Path]
         rel_parts = p.relative_to(addon_dir).parts
         if any(part in SKIP_DIRS for part in rel_parts[:-1]):
             continue
-        if p.name in SKIP_FILES or p.suffix.lower() in SKIP_SUFFIX:
+        if p.name in SKIP_FILES:
             continue
+        if p.suffix.lower() in SKIP_SUFFIX:
+            # resources/packages/ 下的内嵌 zip 是插件离线安装包（安装器要读它），必须保留
+            if p.suffix.lower() != ".zip" or "packages" not in rel_parts[:-1]:
+                continue
         rel = p.relative_to(addon_dir)
         if excluded and any(rel.as_posix().startswith(prefix) for prefix in excluded):
             continue
