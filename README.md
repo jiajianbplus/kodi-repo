@@ -29,12 +29,14 @@ kodi-repo/
 │  ├─ repository.jiajianbplus/          # 仓库插件本身
 │  │  ├─ addon.xml
 │  │  └─ resources/{icon.png,fanart.jpg}
-│  └─ plugin.video.demo/                # 业务插件（示例，可替换）
+│  └─ service.ysp.live/                 # 业务插件（每个插件一个目录）
 │     ├─ addon.xml
-│     ├─ addon.py
-│     └─ resources/{icon.png,fanart.jpg}
+│     ├─ service.py
+│     └─ resources/...
 ├─ build/make_repo.py                   # 打包 + 生成 addons.xml / md5
-├─ .github/workflows/build.yml          # push 即构建并发布到 Pages
+├─ build/new_addon.py                   # 新插件骨架生成
+├─ build/import_zip.py                  # 现成 zip 导入
+├─ .github/workflows/build.yml          # push 即构建并发布到 Pages + dist
 ├─ nginx/kodi-repo.conf                 # 将来换自建服务器时备用
 └─ docs/                                # 构建产物（git 忽略，由 CI 生成）
 ```
@@ -45,18 +47,17 @@ kodi-repo/
 
 | addon id | 版本 | 说明 |
 |---|---|---|
-| `service.ysp.live` | 1.3.24 | ysp-live 央视频直播网关（依赖 `pvr.iptvsimple` ≥ 20.0.0） |
 | `repository.jiajianbplus` | 1.0.1 | 仓库插件本身，主备双源 |
-| `plugin.video.demo` | 1.0.0 | 示例插件，确认链路后可删 |
+| `service.ysp.live` | 1.3.24 | ysp-live 央视频直播网关（依赖 `pvr.iptvsimple` ≥ 20.0.0） |
 
 ---
 
 ## Kodi 端安装
 
 1. 设置 → 系统 → 插件 → **允许未知来源**（Kodi 19+ 必须开，否则装不上第三方仓库）；
-2. 把上面那个 `repository.jiajianbplus-1.0.0.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；
+2. 把 `repository.jiajianbplus-1.0.1.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；
 3. Kodi → 插件 → 左上角盒子图标 → **从 zip 文件安装** → 选中该 zip；
-4. 回到 插件 → **从仓库安装** → 即可看到 `plugin.video.demo`。
+4. 回到 插件 → **从仓库安装** → 即可看到 `ysp-live 央视频直播网关`。
 
 之后每次发版，Kodi 启动时和每天检查一次 `addons.xml`，发现更高 version 提示更新；也可手动 插件 → 左侧「检查更新」。
 
@@ -114,15 +115,23 @@ python build/import_zip.py "C:\Users\Administrator\Documents\deepseek-harness\de
 
 已经装过仓库插件的盒子**不用重装**。等它下次自动检查（启动时 / 每 24 小时）或手动「检查更新」，新插件就会出现在「从仓库安装」里。
 
-
+### 发新版（更新已入库的插件）
 
 ```powershell
 # 1) 改插件代码
 # 2) 抬 version（必须比线上高，Kodi 只认版本号，不认内容）
-#    src/plugin.video.demo/addon.xml -> version="1.0.1"
+#    src/service.ysp.live/addon.xml -> version="1.3.25"
 python build/make_repo.py --check      # 本地校验
 python build/make_repo.py              # 本地出包到 docs/，可先本地起服务验证
-git add -A; git commit -m "demo: 1.0.1"; git push
+git add -A; git commit -m "service.ysp.live: 1.3.25"; git push
+```
+
+手上的活是打好的 zip 的话，更省事：
+
+```powershell
+python build/import_zip.py "xxx-1.3.25.zip" --force
+python build/make_repo.py --check
+git add -A; git commit -m "service.ysp.live: 1.3.25"; git push
 ```
 
 CI 跑完 Kodi 端就能收到更新。

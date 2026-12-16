@@ -34,6 +34,9 @@ jobs:
       - name: 构建仓库
         run: python build/make_repo.py --src src --out docs
 
+      - name: 清理构建缓存文件（不对外发布）
+        run: rm -f docs/.build-cache.json
+
       - name: 构建产物预览
         run: |
           echo "--- tree ---"
