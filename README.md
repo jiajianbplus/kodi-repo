@@ -7,8 +7,8 @@
 | 仓库清单 | https://jiajianbplus.github.io/kodi-repo/addons.xml |
 | 清单校验 | https://jiajianbplus.github.io/kodi-repo/addons.xml.md5 |
 | 插件包目录 | https://jiajianbplus.github.io/kodi-repo/zips/ |
-| **仓库插件 zip（Kodi 里装这个）** | `https://jiajianbplus.github.io/kodi-repo/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.1.zip` |
-| 同上的加速版（国内更快） | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.1.zip` |
+| **仓库插件 zip（Kodi 里装这个）** | `https://jiajianbplus.github.io/kodi-repo/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.3.zip` |
+| 同上的加速版（国内更快） | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.3.zip` |
 | 源码仓库 | https://github.com/jiajianbplus/kodi-repo |
 
 原理只有三个部件：
@@ -47,28 +47,38 @@ kodi-repo/
 
 | addon id | 版本 | 说明 |
 |---|---|---|
-| `repository.jiajianbplus` | 1.2.1 | 仓库插件本身，单源（gh-proxy） |
+| `repository.jiajianbplus` | 1.2.3 | 仓库插件本身，单源（gh-proxy） |
 | `service.ysp.live` | 1.3.24 | ysp-live 央视频直播网关（依赖 `pvr.iptvsimple` ≥ 20.0.0） |
 | `plugin.video.hongguo` | 1.1.1 | 红果短剧（短剧/漫剧/AI 剧、真果鉴多站源） |
 | `plugin.video.simplelive-arm64` | 0.3.0 | Simple Live 直播 · ARM64（Amlogic/CoreELEC 盒子） |
 | `plugin.video.simplelive-arm32` | 0.3.0 | Simple Live 直播 · ARM32（armv7 老设备） |
 | `plugin.video.simplelive-win64` | 0.3.0 | Simple Live 直播 · Win64（Windows 调试机） |
 | `plugin.video.fnmedia` | 0.7.19 | 飞牛影视（fnOS NAS 媒体库，致谢猫猫头大佬 Edward） |
+| `plugin.video.juku-linux-x64` | 0.81.12 | 巨库 · Linux x86_64（自带 `daemon-linux-amd64`） |
+| `plugin.video.juku-windows-x64` | 0.81.4 | 巨库 · Windows x86_64（自带 `daemon-windows-amd64.exe`） |
+| `plugin.video.juku-android` | 0.79.1 | 巨库 · Android arm64/armv7（`.so`，非 Android 设备不要装） |
 | `skin.confluence.diy` | 2026.10.2.2 | Confluence 影院版皮肤（28 MB，带 Textures.xbt） |
 | `script.skinvariables` | 2.2.8 | Skin Variables 皮肤变量工具（依赖 `script.module.jurialmunkey`、`script.module.infotagger`） |
+| `script.bilitv` | 0.3.4 | 哔哩哔哩 B 站 TV 版（扫码登录 / 分集 / 弹幕，依赖 `script.module.qrcode`，致谢 `.大佬`） |
+| `plugin.program.systemtools` | 1.0.9 | System Tools 系统工具箱（致谢繁华大佬） |
+| `service.clouddrive2` | 1.2.3 | CloudDrive2 网盘挂载服务（`bin/clouddrive` 为 armv7 32 位，仅 ARM 盒子，致谢明斯克） |
 | `repository.juku` | 1.0.1 | 剧库插件源（第三方源，致谢云佬） |
 | `repository.forbxy.ghproxy` | 1.3.0 | forbxy 插件源 GHProxy 版（第三方源，致谢晓佬） |
 
-共计 11 条。后两个是**别人的仓库源**，上架只是方便统一安装入口，装了它们的用户后续更新走原作者服务器。
+共计 17 条。最后两个是**别人的仓库源**，上架只是方便统一安装入口，装了它们的用户后续更新走原作者服务器。
+
+> **巨库为什么要分三个包**：它每个平台的构建都把自己的 daemon 打进了根级 `bin/`（linux 是 `daemon-linux-amd64`、windows 是 `daemon-windows-amd64.exe`、android 是两个 `.so`），三份版本号也不一致（0.81.12 / 0.81.4 / 0.79.1），合并不了。Kodi 会按 `<platform>` 过滤，所以在 x86_64 机器上只看得到 windows/linux-x64，在 aarch64 盒子上只看得到 android 那条。
+
+> **注意**：`plugin.video.juku-android` 的 `<platform>` 是原作者写的 `all`，在 CoreELEC 上会显示且能装，但 `.so` 是 Android NDK/bionic 编译的，CoreELEC 是 glibc，**装了跑不起来**。CoreELEC 盒子需要 `linux-aarch64` 版（`daemon.py` 候选表里已有 `daemon-linux-arm64`，但上游未放出该包，暂缺）。
 
 ---
 
 ## Kodi 端安装
 
 1. 设置 → 系统 → 插件 → **允许未知来源**（Kodi 19+ 必须开，否则装不上第三方仓库）；
-2. 把 `repository.jiajianbplus-1.2.1.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；
+2. 把 `repository.jiajianbplus-1.2.3.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；
 3. Kodi → 插件 → 左上角盒子图标 → **从 zip 文件安装** → 选中该 zip；
-4. 回到 插件 → **从仓库安装** → 即可看到上面那 10 个插件（仓库插件本身除外）。
+4. 回到 插件 → **从仓库安装** → 即可看到上面那 16 个插件（仓库插件本身除外）。
 
 之后每次发版，Kodi 启动时和每天检查一次 `addons.xml`，发现更高 version 提示更新；也可手动 插件 → 左侧「检查更新」。
 
