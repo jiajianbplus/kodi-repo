@@ -34,11 +34,15 @@ import re
 import urllib.parse
 
 import xbmc
+import xbmcaddon
 import xbmcgui
 import xbmcplugin
 
 # Used to launch the danmaku worker in its own invocation.
-_ADDON_ID = 'plugin.video.simplelive'
+# Read from addon.xml instead of hardcoding: the per-platform variants
+# (plugin.video.simplelive-arm64 / -arm32 / -win64) must resolve to their own id,
+# otherwise the danmaku RunPlugin would call a plugin that is not installed.
+_ADDON_ID = xbmcaddon.Addon().getAddonInfo('id')
 
 
 def _quote(value):

@@ -7,8 +7,8 @@
 | 仓库清单 | https://jiajianbplus.github.io/kodi-repo/addons.xml |
 | 清单校验 | https://jiajianbplus.github.io/kodi-repo/addons.xml.md5 |
 | 插件包目录 | https://jiajianbplus.github.io/kodi-repo/zips/ |
-| **仓库插件 zip（Kodi 里装这个）** | `https://jiajianbplus.github.io/kodi-repo/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.8.zip` |
-| 同上的加速版（国内更快） | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.8.zip` |
+| **仓库插件 zip（Kodi 里装这个）** | `https://jiajianbplus.github.io/kodi-repo/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.9.zip` |
+| 同上的加速版（国内更快） | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.9.zip` |
 | 源码仓库 | https://github.com/jiajianbplus/kodi-repo |
 
 原理只有三个部件：
@@ -47,10 +47,12 @@ kodi-repo/
 
 | addon id | 版本 | 说明 |
 |---|---|---|
-| `repository.jiajianbplus` | 1.0.8 | 仓库插件本身，单源（gh-proxy） |
+| `repository.jiajianbplus` | 1.0.9 | 仓库插件本身，单源（gh-proxy） |
 | `service.ysp.live` | 1.3.24 | ysp-live 央视频直播网关（依赖 `pvr.iptvsimple` ≥ 20.0.0） |
 | `plugin.video.hongguo` | 1.1.1 | 红果短剧（短剧/漫剧/AI 剧、真果鉴多站源） |
-| `plugin.video.simplelive` | 0.3.0 | Simple Live 直播（内置 Dart sidecar，aarch64 / armv7 / windows 三平台） |
+| `plugin.video.simplelive-arm64` | 0.3.0 | Simple Live 直播 · ARM64（Amlogic/CoreELEC 盒子） |
+| `plugin.video.simplelive-arm32` | 0.3.0 | Simple Live 直播 · ARM32（armv7 老设备） |
+| `plugin.video.simplelive-win64` | 0.3.0 | Simple Live 直播 · Win64（Windows 调试机） |
 | `script.skinvariables` | 2.2.8 | Skin Variables 皮肤变量工具（依赖 `script.module.jurialmunkey`、`script.module.infotagger`） |
 
 ---
@@ -58,7 +60,7 @@ kodi-repo/
 ## Kodi 端安装
 
 1. 设置 → 系统 → 插件 → **允许未知来源**（Kodi 19+ 必须开，否则装不上第三方仓库）；
-2. 把 `repository.jiajianbplus-1.0.8.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；
+2. 把 `repository.jiajianbplus-1.0.9.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；
 3. Kodi → 插件 → 左上角盒子图标 → **从 zip 文件安装** → 选中该 zip；
 4. 回到 插件 → **从仓库安装** → 即可看到 `ysp-live 央视频直播网关`、`红果短剧`。
 
@@ -125,6 +127,29 @@ python build/import_zip.py "C:\Users\Administrator\Documents\deepseek-harness\de
 ### 加完后 Kodi 端要做什么
 
 已经装过仓库插件的盒子**不用重装**。等它下次自动检查（启动时 / 每 24 小时）或手动「检查更新」，新插件就会出现在「从仓库安装」里。
+
+### 同一插件多平台：平台变体（VARIANTS）
+
+Kodi 的 `addons.xml` 对同一个 addon id 只保留版本最高的一条，`<datadir>` 的取包路径也固定为 `zips/<addonid>/<addonid>-<version>.zip`，没有「按平台挑文件」的机制。所以想把一个插件按平台拆包，只能拆成不同的 id。
+
+`build/make_repo.py` 里用 `VARIANTS` 声明这种派生关系，源码仍然只维护一份：
+
+```python
+VARIANTS = {
+    "plugin.video.simplelive": [
+        {"suffix": "-arm64", "name": "Simple Live 直播 (ARM64)", "keep_bin": ["linux-aarch64"]},
+        {"suffix": "-arm32", "name": "Simple Live 直播 (ARM32)", "keep_bin": ["linux-armv7"]},
+        {"suffix": "-win64", "name": "Simple Live 直播 (Win64)", "keep_bin": ["windows-x86_64"]},
+    ],
+}
+```
+
+命中 `VARIANTS` 的目录**本身不再单独出包**，只出下面列的每个变体：id 变成 `原id + suffix`，显示名替换成 `name`，`resources/bin/` 下不在 `keep_bin` 里的平台目录不打包。变体的 `addon.xml` 是改写之后才塞进 zip 的——否则 Kodi 会按包内的原 id 落地安装，和清单里的变体 id 对不上。
+
+两条硬性要求：
+
+- 插件代码里**不能写死自己的 `plugin://` 地址**。要拆变体就一律从 `xbmcaddon.Addon().getAddonInfo('id')` 取，否则 `RunPlugin` 会去调一个没装的 id。
+- 变体 id 允许连字符（`plugin.video.simplelive-arm64` 这种，Kodi 接受，盒子上 `service.aml-vnc`、`service.liblzma-fix` 都是），但带连字符的 id 不能当 Python 包名用，别去 `import` 它。
 
 ### 发新版（更新已入库的插件）
 

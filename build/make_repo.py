@@ -35,6 +35,25 @@ SKIP_SUFFIX = {".pyc", ".pyo", ".zip", ".log", ".orig", ".rej"}
 
 CACHE_NAME = ".build-cache.json"
 
+# ── 平台变体 ────────────────────────────────────────────────────────────────
+# 一个源码目录可以派生多个 addon id 的包，用来做「同一插件、多个平台」发布。
+# 为什么必须换 id：addons.xml 里同一个 id 出现多次时 Kodi 只保留版本最高的一条，
+# 而且 <datadir> 的取包路径固定是 zips/<addonid>/<addonid>-<version>.zip，
+# 没有「按平台挑文件」的机制 —— 三个平台包用同一个 id 只会互相顶掉。
+#
+# 键是源码目录名（必须等于 addon.xml 的 id）；命中后该目录本身不再单独出包，
+# 只按下面列表逐个出变体：
+#   suffix   变体 id = 原 id + suffix
+#   name     写进 addon.xml 的显示名（Kodi 插件列表里靠它区分平台）
+#   keep_bin 只保留 resources/bin/ 下这几个平台目录，其余不打包
+VARIANTS: dict[str, list[dict]] = {
+    "plugin.video.simplelive": [
+        {"suffix": "-arm64", "name": "Simple Live 直播 (ARM64)", "keep_bin": ["linux-aarch64"]},
+        {"suffix": "-arm32", "name": "Simple Live 直播 (ARM32)", "keep_bin": ["linux-armv7"]},
+        {"suffix": "-win64", "name": "Simple Live 直播 (Win64)", "keep_bin": ["windows-x86_64"]},
+    ],
+}
+
 
 def sha1_file(path: Path) -> str:
     h = hashlib.sha1()
@@ -44,8 +63,11 @@ def sha1_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def collect_files(addon_dir: Path) -> list[Path]:
-    """返回需要打进 zip 的文件（相对 addon_dir 的路径），已排序。"""
+def collect_files(addon_dir: Path, excluded: tuple[str, ...] = ()) -> list[Path]:
+    """返回需要打进 zip 的文件（相对 addon_dir 的路径），已排序。
+
+    excluded 是相对路径前缀元组，命中的文件不打包（平台变体用来剔掉别的平台的二进制）。
+    """
     out: list[Path] = []
     for p in sorted(addon_dir.rglob("*")):
         if p.is_dir():
@@ -55,7 +77,10 @@ def collect_files(addon_dir: Path) -> list[Path]:
             continue
         if p.name in SKIP_FILES or p.suffix.lower() in SKIP_SUFFIX:
             continue
-        out.append(p.relative_to(addon_dir))
+        rel = p.relative_to(addon_dir)
+        if excluded and any(rel.as_posix().startswith(prefix) for prefix in excluded):
+            continue
+        out.append(rel)
     return out
 
 
@@ -79,6 +104,33 @@ def read_manifest(addon_dir: Path) -> ET.Element:
 
 def declare(level: int, msg: str) -> None:
     print(f"{'  ' * level}{msg}")
+
+
+def expand_variants(addon_dir: Path, root: ET.Element) -> list[dict]:
+    """把源码目录展开成若干个出包条目（无变体配置时就是一个原样条目）。"""
+    base_id = root.get("id")
+    specs = VARIANTS.get(addon_dir.name) or VARIANTS.get(base_id)
+    if not specs:
+        return [{"addon_id": base_id, "root": root, "excluded": (), "patched": False}]
+
+    bin_root = addon_dir / "resources" / "bin"
+    platforms = sorted(p.name for p in bin_root.iterdir() if p.is_dir()) if bin_root.is_dir() else []
+
+    entries: list[dict] = []
+    for spec in specs:
+        variant_id = f"{base_id}{spec['suffix']}"
+        # 深拷贝一份 manifest，只改变体的 id / name，不动源码文件
+        vroot = ET.fromstring(ET.tostring(root))
+        vroot.set("id", variant_id)
+        if spec.get("name"):
+            vroot.set("name", spec["name"])
+        keep = spec.get("keep_bin")
+        excluded: tuple[str, ...] = ()
+        if keep:
+            drop = [name for name in platforms if name not in keep]
+            excluded = tuple(f"resources/bin/{name}/" for name in drop)
+        entries.append({"addon_id": variant_id, "root": vroot, "excluded": excluded, "patched": True})
+    return entries
 
 
 def build(src: Path, out: Path, clean: bool, check: bool) -> int:
@@ -110,42 +162,33 @@ def build(src: Path, out: Path, clean: bool, check: bool) -> int:
         out.mkdir(parents=True, exist_ok=True)
         (out / "zips").mkdir(exist_ok=True)
 
-    for addon_dir in addon_dirs:
-        try:
-            root = read_manifest(addon_dir)
-        except Exception as exc:
-            errors.append(f"{addon_dir.name}: addon.xml 解析失败 -> {exc}")
-            continue
+    def emit(addon_dir: Path, entry: dict) -> None:
+        """打包一个出包条目（原插件或某个平台变体）。"""
+        addon_id = entry["addon_id"]
+        node = entry["root"]
+        version = node.get("version")
 
-        addon_id = root.get("id")
-        version = root.get("version")
-        if not addon_id or not version:
-            errors.append(f"{addon_dir.name}: addon.xml 缺少 id 或 version 属性")
-            continue
-        if addon_dir.name != addon_id:
-            errors.append(f"{addon_dir.name}: 目录名与 addon id「{addon_id}」不一致（会导致 Kodi 找不到 zip）")
-            continue
         if addon_id in seen_ids:
             errors.append(f"{addon_id}: 重复的 addon id")
-            continue
+            return
         seen_ids[addon_id] = version
 
-        if root.find("extension[@point='xbmc.addon.metadata']") is None:
+        if node.find("extension[@point='xbmc.addon.metadata']") is None:
             warnings.append(f"{addon_id}: 缺少 xbmc.addon.metadata 扩展，Kodi 列表里会缺少简介/图标")
 
-        files = collect_files(addon_dir)
+        files = collect_files(addon_dir, entry["excluded"])
         if Path("addon.xml") not in files:
             errors.append(f"{addon_id}: addon.xml 未包含在打包列表中")
-            continue
+            return
 
         # 校验 assets 声明的文件是否存在
-        for node in root.iter():
-            if node.tag in ("icon", "fanart", "banner", "clearlogo", "screenshot") and (node.text or "").strip():
-                rel = node.text.strip()
+        for a in node.iter():
+            if a.tag in ("icon", "fanart", "banner", "clearlogo", "screenshot") and (a.text or "").strip():
+                rel = a.text.strip()
                 if not (addon_dir / rel).is_file():
                     warnings.append(f"{addon_id}: assets 声明的 {rel} 不存在")
 
-        manifests.append(root)
+        manifests.append(node)
 
         fp = fingerprint(addon_dir, files)
         prev_version = next(iter(cache.get(addon_id, {})), None)
@@ -160,9 +203,9 @@ def build(src: Path, out: Path, clean: bool, check: bool) -> int:
                 f"Kodi 只按 version 判断更新，必须把 version 调高才会推送出去。"
             )
 
-        declare(0, f"{addon_id}  {version}  ({len(files)} 个文件)")
+        declare(1 if len(entry.get("excluded", ()) or ()) else 0, f"{addon_id}  {version}  ({len(files)} 个文件)")
         if check:
-            continue
+            return
 
         zip_dir.mkdir(parents=True, exist_ok=True)
         tmp = zip_path.with_suffix(".zip.tmp")
@@ -174,9 +217,24 @@ def build(src: Path, out: Path, clean: bool, check: bool) -> int:
         # 注意：不要额外写 <addonid>/ 这个目录条目，主流打包工具（以及能在 Kodi 上
         # 正常安装的第三方仓库包）都不写，顶层目录由文件路径推断出来。
         top = f"{addon_id}/"
+        # 平台变体的 addon.xml 必须「改写过」再打进包里。Kodi 的流程是先读仓库清单
+        # （addons.xml）列出可安装项，用户点安装后才下载 zip，最后按 zip 内 addon.xml
+        # 的 id 落地成目录。如果包里还是原 id，装出来的是另一个插件，和清单里的变体 id
+        # 对不上 —— 清单显示 arm64、装完却成了无后缀的那个。
+        patched_xml = None
+        if entry.get("patched"):
+            deep = ET.fromstring(ET.tostring(node))
+            if hasattr(ET, "indent"):
+                ET.indent(deep, space="    ")
+            patched_xml = (XML_DECL + ET.tostring(deep, encoding="unicode") + "\n").encode("utf-8")
+
         with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
             for rel in files:
-                zf.write(addon_dir / rel, arcname=top + rel.as_posix())
+                arc = top + rel.as_posix()
+                if patched_xml is not None and rel.as_posix() == "addon.xml":
+                    zf.writestr(arc, patched_xml)
+                else:
+                    zf.write(addon_dir / rel, arcname=arc)
 
         # 自检：顶层只能有一个条目，且它就是 <addonid>/
         with zipfile.ZipFile(tmp) as chk:
@@ -188,18 +246,41 @@ def build(src: Path, out: Path, clean: bool, check: bool) -> int:
         tmp.replace(zip_path)
 
         # Kodi 在未安装插件时，会从 zips/<id>/ 里找 icon.png / fanart.jpg 来显示
-        for asset, dst_name in (("icon.png", "icon.png"), ("fanart.jpg", "fanart.jpg")):
-            hit = next((p for p in (addon_dir / "resources").glob(asset) if p.is_file()), None) if (addon_dir / "resources").is_dir() else None
+        for asset in ("icon.png", "fanart.jpg"):
+            hit = None
+            if (addon_dir / "resources").is_dir():
+                hit = next((p for p in (addon_dir / "resources").glob(asset) if p.is_file()), None)
             if hit is None and (addon_dir / asset).is_file():
                 hit = addon_dir / asset
             if hit is not None:
-                shutil.copy2(hit, zip_dir / dst_name)
+                shutil.copy2(hit, zip_dir / asset)
 
         cache.setdefault(addon_id, {})[version] = fp
 
         old_versions = [v for v in cache[addon_id] if v != version]
         if old_versions and prev_version and prev_version != version:
-            declare(1, f"历史版本: {', '.join(sorted(old_versions))}（旧 zip 保留，可手动删除）")
+            declare(2, f"历史版本: {', '.join(sorted(old_versions))}（旧 zip 保留，可手动删除）")
+
+    for addon_dir in addon_dirs:
+        try:
+            root = read_manifest(addon_dir)
+        except Exception as exc:
+            errors.append(f"{addon_dir.name}: addon.xml 解析失败 -> {exc}")
+            continue
+
+        base_id = root.get("id")
+        if not base_id or not root.get("version"):
+            errors.append(f"{addon_dir.name}: addon.xml 缺少 id 或 version 属性")
+            continue
+        if addon_dir.name != base_id:
+            errors.append(f"{addon_dir.name}: 目录名与 addon id「{base_id}」不一致（会导致 Kodi 找不到 zip）")
+            continue
+
+        entries = expand_variants(addon_dir, root)
+        if len(entries) > 1:
+            declare(0, f"{base_id} {root.get('version')}  ->  {len(entries)} 个平台变体（本目录本身不出包）")
+        for entry in entries:
+            emit(addon_dir, entry)
 
     if errors:
         print("\n构建失败：")

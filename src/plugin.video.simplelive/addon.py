@@ -171,7 +171,7 @@ def view_root(base):
         xbmcplugin.endOfDirectory(_HANDLE, succeeded=False)
         # Then open the wall in its own invocation.
         xbmc.executebuiltin(
-            'RunPlugin(plugin://plugin.video.simplelive/?action=opengrid)')
+            'RunPlugin({}?action=opengrid)'.format(_PLUGIN_BASE))
         return
 
     view_root_list(base)

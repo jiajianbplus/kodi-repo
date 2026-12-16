@@ -30,6 +30,10 @@ import xbmcgui
 
 from resources.lib import sidecar
 
+# Read from addon.xml instead of hardcoding: the per-platform variants
+# (plugin.video.simplelive-arm64 / -arm32 / -win64) keep their own id.
+_ADDON_ID = sidecar.ADDON.getAddonInfo('id')
+
 # Kodi action ids (see input/actions/ActionIDs.h).
 ACTION_PREVIOUS_MENU = 10
 ACTION_STOP = 13
@@ -607,7 +611,7 @@ class GridController(object):
                   'title': room.get('title') or ''}
         if quality_index is not None:
             params['quality'] = quality_index
-        url = 'plugin://plugin.video.simplelive/?' + '&'.join(
+        url = 'plugin://{}/?'.format(_ADDON_ID) + '&'.join(
             '{}={}'.format(k, _quote(v)) for k, v in params.items())
         xbmc.executebuiltin('RunPlugin({})'.format(url))
 
@@ -711,8 +715,8 @@ class GridController(object):
         site_id = self.tab
         self.close()
         xbmc.executebuiltin(
-            'RunPlugin(plugin://plugin.video.simplelive/?action=opencategories'
-            '&site={})'.format(_quote(site_id)))
+            'RunPlugin(plugin://{}/?action=opencategories'
+            '&site={})'.format(_ADDON_ID, _quote(site_id)))
 
     def menu(self):
         """Context menu on the wall.
