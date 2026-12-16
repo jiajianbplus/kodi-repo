@@ -7,8 +7,8 @@
 | 仓库清单 | https://jiajianbplus.github.io/kodi-repo/addons.xml |
 | 清单校验 | https://jiajianbplus.github.io/kodi-repo/addons.xml.md5 |
 | 插件包目录 | https://jiajianbplus.github.io/kodi-repo/zips/ |
-| **仓库插件 zip（Kodi 里装这个）** | `https://jiajianbplus.github.io/kodi-repo/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.9.zip` |
-| 同上的加速版（国内更快） | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.9.zip` |
+| **仓库插件 zip（Kodi 里装这个）** | `https://jiajianbplus.github.io/kodi-repo/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.1.zip` |
+| 同上的加速版（国内更快） | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.1.zip` |
 | 源码仓库 | https://github.com/jiajianbplus/kodi-repo |
 
 原理只有三个部件：
@@ -47,22 +47,28 @@ kodi-repo/
 
 | addon id | 版本 | 说明 |
 |---|---|---|
-| `repository.jiajianbplus` | 1.0.9 | 仓库插件本身，单源（gh-proxy） |
+| `repository.jiajianbplus` | 1.2.1 | 仓库插件本身，单源（gh-proxy） |
 | `service.ysp.live` | 1.3.24 | ysp-live 央视频直播网关（依赖 `pvr.iptvsimple` ≥ 20.0.0） |
 | `plugin.video.hongguo` | 1.1.1 | 红果短剧（短剧/漫剧/AI 剧、真果鉴多站源） |
 | `plugin.video.simplelive-arm64` | 0.3.0 | Simple Live 直播 · ARM64（Amlogic/CoreELEC 盒子） |
 | `plugin.video.simplelive-arm32` | 0.3.0 | Simple Live 直播 · ARM32（armv7 老设备） |
 | `plugin.video.simplelive-win64` | 0.3.0 | Simple Live 直播 · Win64（Windows 调试机） |
+| `plugin.video.fnmedia` | 0.7.19 | 飞牛影视（fnOS NAS 媒体库，致谢猫猫头大佬 Edward） |
+| `skin.confluence.diy` | 2026.10.2.2 | Confluence 影院版皮肤（28 MB，带 Textures.xbt） |
 | `script.skinvariables` | 2.2.8 | Skin Variables 皮肤变量工具（依赖 `script.module.jurialmunkey`、`script.module.infotagger`） |
+| `repository.juku` | 1.0.1 | 剧库插件源（第三方源，致谢云佬） |
+| `repository.forbxy.ghproxy` | 1.3.0 | forbxy 插件源 GHProxy 版（第三方源，致谢晓佬） |
+
+共计 11 条。后两个是**别人的仓库源**，上架只是方便统一安装入口，装了它们的用户后续更新走原作者服务器。
 
 ---
 
 ## Kodi 端安装
 
 1. 设置 → 系统 → 插件 → **允许未知来源**（Kodi 19+ 必须开，否则装不上第三方仓库）；
-2. 把 `repository.jiajianbplus-1.0.9.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；
+2. 把 `repository.jiajianbplus-1.2.1.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；
 3. Kodi → 插件 → 左上角盒子图标 → **从 zip 文件安装** → 选中该 zip；
-4. 回到 插件 → **从仓库安装** → 即可看到 `ysp-live 央视频直播网关`、`红果短剧`。
+4. 回到 插件 → **从仓库安装** → 即可看到上面那 10 个插件（仓库插件本身除外）。
 
 之后每次发版，Kodi 启动时和每天检查一次 `addons.xml`，发现更高 version 提示更新；也可手动 插件 → 左侧「检查更新」。
 
@@ -197,6 +203,9 @@ git config --unset http.proxy                  # 换端口/关代理时清掉
 | 现象 | 原因 |
 |---|---|
 | 装仓库后看不到插件 | `addons.xml` 里版本与 zip 内 `addon.xml` 版本不一致；或 zip 内多套了一层目录（zip 根必须直接是 `addon.xml`） |
+| 刷了仓库但新插件不出现在列表里 | **当时正停在仓库列表页**（`addons://repository...`）。Kodi 的仓库更新任务在界面占用时只写 checksum、不重建插件清单，日志里一条错都没有。退回主菜单再刷，或直接重启 Kodi |
+| 手工解压装上的插件收不到更新 | 手工装（含解压到 `addons/`）不会建立 `addonlinkrepo` 关联，Kodi 不认它来自本仓库。必须让 Kodi 走「从仓库安装」，或手工补 `addonlinkrepo(idRepo, idAddon)` 并置 `installed.origin=1` |
+| 手工解压装上的插件显示为禁用 | 手工装会让 `installed.enabled=0`。用 JSON-RPC `Addons.SetAddonEnabled` 置 `true` 即可，别去改数据库 |
 | Kodi 提示「无法连接仓库」 | `addons.xml` / `.md5` 被缓存；或用了 `raw.githubusercontent.com`（会 302，Kodi 部分版本跟不动）。静态站点直链最稳 |
 | 改了代码但 Kodi 没更新 | version 没抬；或 md5 文件内容不是 32 位十六进制 |
 | 插件装上但图标空白 | `zips/<id>/` 下缺 `icon.png`（Kodi 未安装时从这儿取图），脚本会自动复制 |
@@ -217,14 +226,18 @@ GitHub Pages 默认给 `addons.xml` 约 10 分钟缓存，所以发版后 Kodi �
 2. 路径拼接格式 `https://github.akams.cn/<完整链接>` 直接 **404**；
 3. 更根本的原因：这类加速站只反向代理 `github.com` / `raw.githubusercontent.com`，**没有任何一家代理 `*.github.io`**。所以只要主站还是 GitHub Pages，加速站就无从下手。
 
-### 已改成主备双源
+### 只用单源 gh-proxy（多源会互相拖死）
 
-仓库插件 `addon.xml` 里现在有两组 `<dir>`。Kodi 会把所有 dir 的 checksum 都取一遍比对（源码 `Repository.cpp` 中 `for (const auto& [_, addonExtensions] : Type(AddonType::REPOSITORY)->GetElements("dir"))` 全量收集，`dirChecksums` 逐个比较），任一变化即判为有更新，下载时按顺序尝试直到成功：
+`repository.jiajianbplus/addon.xml` 里**只有一个 `<dir>`**，全部指向 `gh-proxy.com` + `dist` 分支的 raw。这是踩坑后的定论：
+
+Kodi 的 `CRepository::FetchIfChanged()` 对多个 `<dir>` 是「全有或全无」——它会把每个 dir 的 checksum 都取一遍，**任何一个读失败就整体返回 `STATUS_ERROR`**，整个仓库更新作废，并且进入 1 小时退避。所以「主备双源」在 Kodi 里不是冗余，是串联，备源抖动会把主源一起拖死。实测加第二个源后，盒子侧刷新直接卡死不再更新。
 
 | 源 | 地址 | 实测耗时 | 清单缓存 |
 |---|---|---|---|
-| **主** | `gh-proxy.com` + `raw(dist 分支)` | 1.7s | 60s |
-| **备** | GitHub Pages | 3.5–8.4s（波动大） | ~10min |
+| **唯一源** | `gh-proxy.com` + `raw(dist 分支)` | 1.7s（盒子侧 20s 内可见新 md5） | 60s |
+| 备选（仅人工备份，不写进 `<dir>`） | GitHub Pages | 3.5–8.4s（波动大） | ~10min |
+
+反面案例：`repository.forbxy.ghproxy` 里写了三组 `<dir>`，但它用 `minversion`/`maxversion` 把每组的适用 Kodi 版本错开了（21.0–21.90 / 21.90.1–22.90），同一台机器只有一组生效——那是多源的**正确**用法。没有版本范围限定就写多个 dir，就会互相拖死。
 
 ### 为什么多出一个 dist 分支
 
