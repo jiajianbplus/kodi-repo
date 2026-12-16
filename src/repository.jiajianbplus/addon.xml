@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.jiajianbplus" name="kodi jiajia Add-on repository" version="1.2.1" provider-name="jiajianbplus">
+<addon id="repository.jiajianbplus" name="kodi jiajia Add-on repository" version="1.2.2" provider-name="jiajianbplus">
     <extension point="xbmc.addon.repository" name="kodi jiajia Add-on repository">
         <!-- 只保留一个源。不要加备源：Kodi 的 CRepository::FetchIfChanged() 对多个 <dir> 是
              「全有或全无」—— 任何一个 dir 的 checksum 读失败就 return STATUS_ERROR，
