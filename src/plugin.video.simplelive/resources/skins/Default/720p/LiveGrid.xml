@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Poster wall for the live-room home screen.
+
+  Loaded by resources/lib/grid.py through xbmcgui.WindowXML. A plug-in cannot
+  make Kodi's active skin draw a poster wall, because plugin listings are
+  rendered by whatever skin the user runs, so the add-on ships its own window.
+  Kodi upscales this 720p layout to any GUI resolution, which is why only the
+  720p folder is shipped.
+
+  Control ids are part of the Python contract with grid.py:
+      10..14   platform tabs (斗鱼 / 哔哩哔哩 / 虎牙 / 抖音 / 快手)
+      15       search button
+      100      the room panel, filled with addItems()
+      101      "nothing here" / loading message
+
+  Layout: a fixed left navigation rail plus a 4 x 3 card wall on the right. One
+  itemlayout serves both rooms and categories; grid.py fills
+  ListItem.Label / streamer / viewers in both modes, so the card must read well
+  whether the subtitle says an anchor name or a child-category count.
+-->
+<window>
+	<defaultcontrol>100</defaultcontrol>
+	<controls>
+		<!-- ==== background ==== -->
+		<control type="image">
+			<left>0</left><top>0</top><width>1280</width><height>720</height>
+			<texture colordiffuse="FF0E0E18">white.png</texture>
+		</control>
+
+		<!-- ==== left navigation rail ==== -->
+		<control type="image">
+			<left>0</left><top>0</top><width>200</width><height>720</height>
+			<texture colordiffuse="FF15152A">white.png</texture>
+		</control>
+		<control type="image">
+			<left>198</left><top>0</top><width>2</width><height>720</height>
+			<texture colordiffuse="33FFFFFF">white.png</texture>
+		</control>
+
+		<!-- brand -->
+		<control type="label">
+			<left>24</left><top>26</top><width>152</width><height>40</height>
+			<label>Simple Live</label><font>font13</font><textcolor>FFE0407A</textcolor>
+			<aligny>center</aligny>
+		</control>
+		<control type="label">
+			<left>24</left><top>64</top><width>152</width><height>28</height>
+			<label>直播聚合</label><font>font10</font><textcolor>FF7A7A96</textcolor>
+			<aligny>center</aligny>
+		</control>
+
+		<!--
+		  Active-tab plate: one image per tab, driven by
+		  Window.Property(grid_tab_<index>) which grid.py sets in mark_tab().
+		-->
+		<control type="image">
+			<left>12</left><top>112</top><width>176</width><height>52</height>
+			<texture colordiffuse="FF262646">white.png</texture>
+			<visible>!String.IsEmpty(Window.Property(grid_tab_0))</visible>
+		</control>
+		<control type="image">
+			<left>12</left><top>170</top><width>176</width><height>52</height>
+			<texture colordiffuse="FF262646">white.png</texture>
+			<visible>!String.IsEmpty(Window.Property(grid_tab_1))</visible>
+		</control>
+		<control type="image">
+			<left>12</left><top>228</top><width>176</width><height>52</height>
+			<texture colordiffuse="FF262646">white.png</texture>
+			<visible>!String.IsEmpty(Window.Property(grid_tab_2))</visible>
+		</control>
+		<control type="image">
+			<left>12</left><top>286</top><width>176</width><height>52</height>
+			<texture colordiffuse="FF262646">white.png</texture>
+			<visible>!String.IsEmpty(Window.Property(grid_tab_3))</visible>
+		</control>
+		<control type="image">
+			<left>12</left><top>344</top><width>176</width><height>52</height>
+			<texture colordiffuse="FF262646">white.png</texture>
+			<visible>!String.IsEmpty(Window.Property(grid_tab_4))</visible>
+		</control>
+
+		<!-- accent bar marking the active tab -->
+		<control type="image">
+			<left>12</left><top>112</top><width>4</width><height>52</height>
+			<texture colordiffuse="FFE0407A">white.png</texture>
+			<visible>!String.IsEmpty(Window.Property(grid_tab_0))</visible>
+		</control>
+		<control type="image">
+			<left>12</left><top>170</top><width>4</width><height>52</height>
+			<texture colordiffuse="FFE0407A">white.png</texture>
+			<visible>!String.IsEmpty(Window.Property(grid_tab_1))</visible>
+		</control>
+		<control type="image">
+			<left>12</left><top>228</top><width>4</width><height>52</height>
+			<texture colordiffuse="FFE0407A">white.png</texture>
+			<visible>!String.IsEmpty(Window.Property(grid_tab_2))</visible>
+		</control>
+		<control type="image">
+			<left>12</left><top>286</top><width>4</width><height>52</height>
+			<texture colordiffuse="FFE0407A">white.png</texture>
+			<visible>!String.IsEmpty(Window.Property(grid_tab_3))</visible>
+		</control>
+		<control type="image">
+			<left>12</left><top>344</top><width>4</width><height>52</height>
+			<texture colordiffuse="FFE0407A">white.png</texture>
+			<visible>!String.IsEmpty(Window.Property(grid_tab_4))</visible>
+		</control>
+
+		<!--
+		  Tab buttons: ids 10..14, fixed by grid.py.
+
+		  The focus textures are blank so the plate above is the only highlight:
+		  letting Kodi also draw its own focus frame produced a doubled, offset
+		  glow on the active tab.
+		-->
+		<control type="radiobutton" id="10">
+			<left>12</left><top>112</top><width>176</width><height>52</height>
+			<label>斗鱼</label><font>font12</font>
+			<textcolor>FFB9B9CC</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+			<align>center</align><aligny>center</aligny>
+			<texturefocus>blank.png</texturefocus><texturenofocus>blank.png</texturenofocus>
+			<textureradioonfocus>blank.png</textureradioonfocus>
+			<textureradioonnofocus>blank.png</textureradioonnofocus>
+			<textureradioofffocus>blank.png</textureradioofffocus>
+			<textureradiooffnofocus>blank.png</textureradiooffnofocus>
+			<onup>15</onup><ondown>11</ondown><onright>100</onright>
+		</control>
+		<control type="radiobutton" id="11">
+			<left>12</left><top>170</top><width>176</width><height>52</height>
+			<label>哔哩哔哩</label><font>font12</font>
+			<textcolor>FFB9B9CC</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+			<align>center</align><aligny>center</aligny>
+			<texturefocus>blank.png</texturefocus><texturenofocus>blank.png</texturenofocus>
+			<textureradioonfocus>blank.png</textureradioonfocus>
+			<textureradioonnofocus>blank.png</textureradioonnofocus>
+			<textureradioofffocus>blank.png</textureradioofffocus>
+			<textureradiooffnofocus>blank.png</textureradiooffnofocus>
+			<onup>10</onup><ondown>12</ondown><onright>100</onright>
+		</control>
+		<control type="radiobutton" id="12">
+			<left>12</left><top>228</top><width>176</width><height>52</height>
+			<label>虎牙</label><font>font12</font>
+			<textcolor>FFB9B9CC</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+			<align>center</align><aligny>center</aligny>
+			<texturefocus>blank.png</texturefocus><texturenofocus>blank.png</texturenofocus>
+			<textureradioonfocus>blank.png</textureradioonfocus>
+			<textureradioonnofocus>blank.png</textureradioonnofocus>
+			<textureradioofffocus>blank.png</textureradioofffocus>
+			<textureradiooffnofocus>blank.png</textureradiooffnofocus>
+			<onup>11</onup><ondown>13</ondown><onright>100</onright>
+		</control>
+		<control type="radiobutton" id="13">
+			<left>12</left><top>286</top><width>176</width><height>52</height>
+			<label>抖音</label><font>font12</font>
+			<textcolor>FFB9B9CC</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+			<align>center</align><aligny>center</aligny>
+			<texturefocus>blank.png</texturefocus><texturenofocus>blank.png</texturenofocus>
+			<textureradioonfocus>blank.png</textureradioonfocus>
+			<textureradioonnofocus>blank.png</textureradioonnofocus>
+			<textureradioofffocus>blank.png</textureradioofffocus>
+			<textureradiooffnofocus>blank.png</textureradiooffnofocus>
+			<onup>12</onup><ondown>14</ondown><onright>100</onright>
+		</control>
+		<control type="radiobutton" id="14">
+			<left>12</left><top>344</top><width>176</width><height>52</height>
+			<label>快手</label><font>font12</font>
+			<textcolor>FFB9B9CC</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+			<align>center</align><aligny>center</aligny>
+			<texturefocus>blank.png</texturefocus><texturenofocus>blank.png</texturenofocus>
+			<textureradioonfocus>blank.png</textureradioonfocus>
+			<textureradioonnofocus>blank.png</textureradioonnofocus>
+			<textureradioofffocus>blank.png</textureradioofffocus>
+			<textureradiooffnofocus>blank.png</textureradiooffnofocus>
+			<onup>13</onup><ondown>15</ondown><onright>100</onright>
+		</control>
+
+		<!-- search: id 15 -->
+		<control type="button" id="15">
+			<left>12</left><top>404</top><width>176</width><height>52</height>
+			<label>搜索</label><font>font12</font>
+			<textcolor>FFB9B9CC</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+			<align>center</align><aligny>center</aligny>
+			<texturefocus>focus.png</texturefocus><texturenofocus>blank.png</texturenofocus>
+			<onup>14</onup><ondown>10</ondown><onright>100</onright>
+		</control>
+
+		<!-- sidebar hint -->
+		<control type="label">
+			<left>12</left><top>632</top><width>176</width><height>56</height>
+			<label>菜单键：清晰度 / 分类 / 刷新</label>
+			<font>font10</font><textcolor>FF565670</textcolor>
+			<align>center</align><aligny>center</aligny>
+		</control>
+
+		<!-- ==== header ==== -->
+		<control type="label">
+			<left>228</left><top>24</top><width>620</width><height>40</height>
+			<label>热门直播</label><font>font13</font><textcolor>FFFFFFFF</textcolor>
+			<aligny>center</aligny>
+		</control>
+		<control type="label">
+			<left>852</left><top>24</top><width>408</width><height>40</height>
+			<label>$INFO[System.Time]</label><font>font12</font><textcolor>FF9A9AB4</textcolor>
+			<align>right</align><aligny>center</aligny>
+		</control>
+		<control type="image">
+			<left>228</left><top>68</top><width>1032</width><height>2</height>
+			<texture colordiffuse="26FFFFFF">white.png</texture>
+		</control>
+
+		<!--
+		  ==== room / category panel ====
+		  4 columns x 3 rows. A card occupies 258 x 196, leaving a 2px gutter, so
+		  4 x 258 = 1032 and 3 x 196 = 588 fit the 1032 x 588 panel exactly.
+		-->
+		<control type="panel" id="100">
+			<left>228</left><top>80</top><width>1032</width><height>588</height>
+			<orientation>vertical</orientation><preloaditems>6</preloaditems>
+			<onleft>10</onleft>
+			<itemlayout width="258" height="196">
+				<!-- card plate -->
+				<control type="image">
+					<left>2</left><top>2</top><width>254</width><height>192</height>
+					<texture colordiffuse="FF1A1A2E">white.png</texture>
+				</control>
+				<!-- cover: 16:9 box; keep aspect so square category icons are not stretched -->
+				<control type="image">
+					<left>6</left><top>6</top><width>246</width><height>138</height>
+					<texture fallback="white.png">$INFO[ListItem.Art(thumb)]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<!-- dark wash so the viewer badge stays readable over bright covers -->
+				<control type="image">
+					<left>6</left><top>106</top><width>246</width><height>38</height>
+					<texture colordiffuse="99000000">white.png</texture>
+				</control>
+				<control type="label">
+					<left>12</left><top>110</top><width>234</width><height>28</height>
+					<label>$INFO[ListItem.Property(viewers)]</label>
+					<font>font10</font><textcolor>FFE0407A</textcolor>
+					<aligny>center</aligny>
+				</control>
+				<!-- title -->
+				<control type="label">
+					<left>8</left><top>148</top><width>242</width><height>24</height>
+					<label>$INFO[ListItem.Label]</label>
+					<font>font12</font><textcolor>FFFFFFFF</textcolor>
+					<aligny>center</aligny>
+				</control>
+				<!-- streamer / child-category count -->
+				<control type="label">
+					<left>8</left><top>172</top><width>242</width><height>20</height>
+					<label>$INFO[ListItem.Property(streamer)]</label>
+					<font>font10</font><textcolor>FF9A9AB4</textcolor>
+					<aligny>center</aligny>
+				</control>
+			</itemlayout>
+			<focusedlayout width="258" height="196">
+				<control type="image">
+					<left>2</left><top>2</top><width>254</width><height>192</height>
+					<texture colordiffuse="FF26264A">white.png</texture>
+				</control>
+				<!-- focus ring -->
+				<control type="image">
+					<left>0</left><top>0</top><width>258</width><height>196</height>
+					<texture border="3">focus.png</texture><colordiffuse>FFE0407A</colordiffuse>
+				</control>
+				<control type="image">
+					<left>6</left><top>6</top><width>246</width><height>138</height>
+					<texture fallback="white.png">$INFO[ListItem.Art(thumb)]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="image">
+					<left>6</left><top>106</top><width>246</width><height>38</height>
+					<texture colordiffuse="99000000">white.png</texture>
+				</control>
+				<control type="label">
+					<left>12</left><top>110</top><width>234</width><height>28</height>
+					<label>$INFO[ListItem.Property(viewers)]</label>
+					<font>font10</font><textcolor>FFFF7AA8</textcolor>
+					<aligny>center</aligny>
+				</control>
+				<control type="label">
+					<left>8</left><top>148</top><width>242</width><height>24</height>
+					<label>$INFO[ListItem.Label]</label>
+					<font>font12</font><textcolor>FFFFFFFF</textcolor>
+					<aligny>center</aligny>
+				</control>
+				<control type="label">
+					<left>8</left><top>172</top><width>242</width><height>20</height>
+					<label>$INFO[ListItem.Property(streamer)]</label>
+					<font>font10</font><textcolor>FFD8D8E8</textcolor>
+					<aligny>center</aligny>
+				</control>
+			</focusedlayout>
+		</control>
+
+		<!-- loading / empty message -->
+		<control type="label" id="101">
+			<left>228</left><top>80</top><width>1032</width><height>588</height>
+			<label>正在加载…</label>
+			<font>font13</font><textcolor>FF8888A0</textcolor>
+			<align>center</align><aligny>center</aligny>
+			<visible>!String.IsEmpty(Window.Property(grid_empty))</visible>
+		</control>
+
+		<!-- ==== footer help ==== -->
+		<control type="image">
+			<left>200</left><top>676</top><width>1080</width><height>44</height>
+			<texture colordiffuse="FF15152A">white.png</texture>
+		</control>
+		<control type="label">
+			<left>228</left><top>676</top><width>1032</width><height>44</height>
+			<label>确定 播放  |  菜单 清晰度/分类/刷新  |  ← 返回平台栏  |  返回 退出</label>
+			<font>font10</font><textcolor>FF7A7A96</textcolor><align>center</align><aligny>center</aligny>
+		</control>
+	</controls>
+</window>

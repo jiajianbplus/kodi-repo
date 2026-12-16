@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.simplelive" name="Simple Live 直播" version="0.3.0" provider-name="jiajia">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="inputstream.adaptive" version="20.0.0" optional="true"/>
+        <import addon="inputstream.ffmpegdirect" version="20.0.0" optional="true"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="addon.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <platform>all</platform>
+        <language>zh</language>
+        <license>GPL-3.0-only</license>
+        <summary lang="zh_CN">聚合直播：斗鱼 / 哔哩哔哩 / 虎牙 / 抖音 / 快手</summary>
+        <summary lang="en_GB">Aggregated live streaming: Douyu / bilibili / Huya / Douyin / Kuaishou</summary>
+        <description lang="zh_CN">自带海报墙界面的直播聚合插件：浏览热门直播间、逐级分类、搜索，并直接播放，支持清晰度与线路切换、弹幕显示。播放解析由随插件分发的 simple_live_core 命令行程序（Dart 编译）完成。部分平台（如斗鱼）的直播源不支持 HTTP Range 请求，插件内置本地中继以保证这些平台能正常播放。本插件基于 GPL-3.0 的 dart_simple_live 项目。</description>
+        <description lang="en_GB">Live-streaming aggregator with its own poster-wall interface: browse popular rooms, drill through categories, search, and play directly, with quality/line switching and danmaku. Stream resolution is performed by a bundled command-line helper built from the GPL-3.0 dart_simple_live project. Some platforms (Douyu) serve streams that do not support HTTP Range requests, so a local relay is built in to keep them playable.</description>
+        <disclaimer lang="zh_CN">本插件仅用于学习交流，不提供任何账号、付费或写入操作。所有内容版权归各直播平台及主播所有。</disclaimer>
+        <source>https://github.com/zjj3555/dart_simple_live</source>
+        <news>v0.3.0 - 加载速度优化：热门/分类/选画质结果分级缓存（切平台、重开、二次选画质均秒开），首屏改为后台加载；新增关于页显示版本号</news>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>

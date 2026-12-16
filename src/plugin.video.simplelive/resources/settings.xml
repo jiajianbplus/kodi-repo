@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings>
+    <category label="界面">
+        <setting id="use_grid_home" type="bool" label="使用海报墙首页" default="true"/>
+        <setting id="grid_hint" type="lsep" label="海报墙是本插件自带的自定义窗口，不受当前皮肤影响。若关闭，首页会退回到普通的列表样式。"/>
+    </category>
+    <category label="播放">
+        <setting id="cookie_hint" type="lsep" label="多数平台无需登录即可浏览与播放。抖音搜索、快手部分内容以及弹幕需要 Cookie，可按需填写。"/>
+    </category>
+    <category label="弹幕">
+        <setting id="danmaku_enabled" type="bool" label="显示弹幕" default="true"/>
+        <setting id="danmaku_refresh" type="number" label="弹幕刷新间隔（秒）" default="1.5" range="0.5,1,5.0"/>
+        <setting id="danmaku_hint" type="lsep" label="弹幕通过 ASS 字幕显示。若看不到弹幕，请在 Kodi 设置中把「字幕样式覆盖」设为「关闭」或「仅位置」，否则 libass 会重排弹幕位置。"/>
+    </category>
+    <category label="账号（可选）">
+        <setting id="cookie_bilibili" type="text" label="哔哩哔哩 Cookie" default=""/>
+        <setting id="cookie_douyu" type="text" label="斗鱼 Cookie" default=""/>
+        <setting id="cookie_douyin" type="text" label="抖音 Cookie" default=""/>
+        <setting id="cookie_kuaishou" type="text" label="快手 Cookie" default=""/>
+    </category>
+</settings>
