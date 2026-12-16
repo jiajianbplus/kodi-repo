@@ -51,7 +51,44 @@ kodi-repo/
 
 ---
 
-## 日常发版
+## 添加新插件
+
+### 全新插件：一条命令生成骨架
+
+```powershell
+python build/new_addon.py --id plugin.video.myplugin --name "我的插件"
+```
+
+支持类型：`--type video|audio|program|script|service`（默认 video）。会自动生成 `addon.xml`、入口 py、以及按 id 取色的 `icon.png`(512×512) / `fanart.png`(1280×720)，四类插件的 extension point 和入口文件名都已对齐：
+
+| type | extension point | 入口文件 |
+|---|---|---|
+| video / audio / program | `xbmc.python.pluginsource` | `addon.py` |
+| script | `xbmc.python.script` | `default.py` |
+| service | `xbmc.service`（`start=startup`） | `service.py` |
+
+生成后补 summary/description、换掉占位图，然后：
+
+```powershell
+python build/make_repo.py --check
+git add -A; git commit -m "add plugin.video.myplugin: 1.0.0"; git push
+```
+
+### 已有插件搬进来
+
+1. **整个目录拷到 `src/<addonid>/`**，目录名必须与 `addon.xml` 里的 `id` 完全一致，否则 Kodi 找不到包（`--check` 会直接报错拦下）；
+2. **`addon.xml` 三项自检**：
+   - 必须有 `<extension point="xbmc.addon.metadata">`，否则 Kodi 列表里没有简介和图标；
+   - `assets` 里写的 `icon` / `fanart` 文件要真实存在；
+   - `<import addon="xbmc.python" version="3.0.0"/>` —— 原来是 `2.x` 的**必须改**，并确认代码是 Python 3（`print` 语句、`urllib2`、`iteritems`、`unicode()` 这些都要改写）；
+3. **别把垃圾打进去**：`.git`、`__pycache__`、`*.pyc`、本地测试脚本，脚本会自动跳过常见项，其余手工清；
+4. `python build/make_repo.py --check` 自检 → `git push`。
+
+### 加完后 Kodi 端要做什么
+
+已经装过仓库插件的盒子**不用重装**。等它下次自动检查（启动时 / 每 24 小时）或手动「检查更新」，新插件就会出现在「从仓库安装」里。
+
+
 
 ```powershell
 # 1) 改插件代码

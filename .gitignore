@@ -10,3 +10,9 @@ __pycache__/
 Thumbs.db
 .idea/
 .vscode/
+
+# 严禁入库：任何凭据文件
+.git-credentials
+*git-credentials
+*.credentials
+*_credentials
