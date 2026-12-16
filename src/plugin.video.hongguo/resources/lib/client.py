@@ -941,13 +941,23 @@ class Client:
             return quality_number(obj.get('quality_type') or obj.get('quality_desc')
                                   or obj.get('height') or obj.get('vheight') or obj.get('quality'))
 
+        def _gear_codec(obj):
+            # Current responses carry the codec in the "2:<codec>" token of
+            # `gear_des_key`; the legacy POST used a `codec_type` field instead.
+            raw = _str(obj.get('gear_des_key'))
+            for token in raw.split('|'):
+                if token.startswith('2:'):
+                    return token[2:].strip().lower()
+            return _str(obj.get('codec_type')).strip().lower()
+
         items = video_list if isinstance(video_list, (list, tuple)) else list(video_list.values())
         for obj in items:
             if not isinstance(obj, dict) or not obj.get('main_url'):
                 continue
-            # bytevc2 / bvc2 are proprietary and unplayable on Kodi.
-            codec = _str(obj.get('codec_type'))
-            if codec.lower() in ('bytevc2', 'bvc2'):
+            # bytevc2 / bvc2 are proprietary and unplayable on Kodi; picking one
+            # makes playback fail and auto-skip to the next episode, so they are
+            # dropped even when nothing else fits within the quality cap.
+            if _gear_codec(obj) in ('bytevc2', 'bvc2'):
                 continue
             number = _gear_quality(obj)
             candidates.append((number, obj))

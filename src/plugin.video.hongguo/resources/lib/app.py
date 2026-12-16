@@ -349,6 +349,11 @@ class App:
         if not re.fullmatch(r'[0-9]{1,30}', str(series_id)):
             raise ValueError('请输入有效的数字剧集 ID')
         detail = None if refresh else self.store.detail(series_id)
+        if detail is not None and not isinstance(detail.get('vertical'), dict):
+            # 旧版本或网页兜底写入的缓存没有竖屏标记：竖屏剧会退回用户的
+            # 全局显示模式（拉伸/放大铺满），这正是「竖屏被拉伸横屏」的
+            # 成因之一，所以这种缓存直接作废重取。
+            detail = None
         if detail is None:
             detail = self.client.detail(series_id)
             self.store.cache_detail(detail)

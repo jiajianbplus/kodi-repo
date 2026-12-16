@@ -49,7 +49,7 @@ kodi-repo/
 |---|---|---|
 | `repository.jiajianbplus` | 1.2.3 | 仓库插件本身，单源（gh-proxy） |
 | `service.ysp.live` | 1.3.24 | ysp-live 央视频直播网关（依赖 `pvr.iptvsimple` ≥ 20.0.0） |
-| `plugin.video.hongguo` | 1.1.1 | 红果短剧（短剧/漫剧/AI 剧、真果鉴多站源） |
+| `plugin.video.hongguo` | 1.1.2 | 红果短剧（短剧/漫剧/AI 剧、真果鉴多站源） |
 | `plugin.video.simplelive-arm64` | 0.3.0 | Simple Live 直播 · ARM64（Amlogic/CoreELEC 盒子） |
 | `plugin.video.simplelive-arm32` | 0.3.0 | Simple Live 直播 · ARM32（armv7 老设备） |
 | `plugin.video.simplelive-win64` | 0.3.0 | Simple Live 直播 · Win64（Windows 调试机） |

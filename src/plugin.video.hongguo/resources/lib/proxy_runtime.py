@@ -21,7 +21,7 @@ from . import memory_guard
 from .net import urlopen as _net_urlopen
 from .vendor_constants import VIDEO_UA
 
-VERSION = '1.1.1'
+VERSION = '1.1.2'
 STATE_FILE = 'service.json'
 ID_PATTERN = re.compile(r'^[0-9]{1,30}$')
 HLS_SID_PATTERN = re.compile(r'^[0-9a-f]{32}$')

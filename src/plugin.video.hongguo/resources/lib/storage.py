@@ -117,6 +117,24 @@ class Store:
         with self.connect() as db:
             return {row['episode_id']: dict(row) for row in db.execute('SELECT * FROM progress WHERE series_id=?', (series_id,))}
 
+    def latest_progress_many(self, series_ids):
+        """Latest progress row per series id; unknown ids are simply absent.
+
+        The poster wall needs each card's resume point (theatre/ranking cards
+        used to render as unwatched even mid-series).  One query per id on a
+        single connection: the table is small and the ids are at most a screen
+        full, so a clever JOIN would buy nothing.
+        """
+        found = {}
+        with self.connect() as db:
+            for series_id in set(str(value) for value in series_ids if value):
+                row = db.execute(
+                    'SELECT * FROM progress WHERE series_id=? ORDER BY updated DESC LIMIT 1',
+                    (series_id,)).fetchone()
+                if row:
+                    found[series_id] = dict(row)
+        return found
+
     def recent(self):
         with self.connect() as db:
             rows = db.execute('''SELECT p.* FROM progress p WHERE p.rowid = (

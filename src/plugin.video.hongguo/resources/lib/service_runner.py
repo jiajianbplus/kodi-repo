@@ -60,7 +60,25 @@ class WatchTracker(xbmc.Player):
             return self._FIT_MODES['normal']
         return self._FIT_MODES.get(mode, self._FIT_MODES['normal'])
 
+    def _portrait_now(self):
+        """Runtime portrait check on the video Kodi is actually rendering.
+
+        The per-episode vertical flag travels with the detail payload, but a
+        detail without the map (web fallback, or anything cached by an older
+        release) used to make portrait dramas fall back to the user's stretch/
+        zoom mode.  The aspect ratio of the playing video is authoritative, so
+        it is re-read at every (re)application of the view mode; empty before
+        the first frame, which the retry timers then cover.
+        """
+        try:
+            value = float(xbmc.getInfoLabel('VideoPlayer.VideoAspect'))
+        except (TypeError, ValueError):
+            return False
+        return 0.0 < value < 0.95
+
     def _apply_video_fit_now(self, vertical=False):
+        if not vertical and self._portrait_now():
+            vertical = True
         cfg = self._read_fit_mode(vertical)
         payload = {
             'jsonrpc': '2.0',

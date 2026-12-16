@@ -393,15 +393,39 @@ class GridController(object):
         if tab == 'mine':
             return self._mine()
         if tab == 'zheng':
-            return self._zheng()
-        if tab == 'search':
-            return [{'card': card, 'number': None, 'position': 0.0,
+            rows = self._zheng()
+        elif tab == 'search':
+            rows = [{'card': card, 'number': None, 'position': 0.0,
                      'completed': False}
                     for card in self._search_results[:MAX_ITEMS]]
-        result = self._theater() if tab == 'theater' else self._recommend()
-        items = (result or {}).get('items') or []
-        return [{'card': card, 'number': None, 'position': 0.0, 'completed': False}
-                for card in items[:MAX_ITEMS]]
+        else:
+            result = self._theater() if tab == 'theater' else self._recommend()
+            items = (result or {}).get('items') or []
+            rows = [{'card': card, 'number': None, 'position': 0.0,
+                     'completed': False} for card in items[:MAX_ITEMS]]
+        return self._with_progress(rows)
+
+    def _with_progress(self, rows):
+        """Attach each card's own resume point to the freshly loaded rows.
+
+        剧场/推荐/真果鉴 cards used to render as unwatched («点击播放») and
+        clicking one always restarted at episode 1 even mid-series, because
+        only the 我的 tab knew about the progress table.  The resume point is
+        cosmetic data -- a lookup failure must never kill the tab.
+        """
+        ids = [str((row.get('card') or {}).get('id') or '') for row in rows]
+        try:
+            progress = self.app.store.latest_progress_many(
+                [value for value in ids if value]) if ids else {}
+        except Exception:  # noqa: BLE001 - progress is cosmetic, never fatal
+            progress = {}
+        for row in rows:
+            entry = progress.get(str((row.get('card') or {}).get('id') or ''))
+            if entry:
+                row['number'] = max(1, int(entry.get('number') or 1))
+                row['position'] = float(entry.get('position') or 0)
+                row['completed'] = bool(entry.get('completed'))
+        return rows
 
     def warm_tabs(self):
         """Fill the listing cache for the network tabs before they are opened."""
@@ -517,11 +541,48 @@ class GridController(object):
         """Resume at the episode the user was watching, else start at the top."""
         if row['number'] is None:
             return 0
+        if not row.get('completed'):
+            return max(0, row['number'] - 1)
+        # 一集完整看完：从下一集继续；没有下一集（已追平/集数变化）则重看最后一集。
+        detail = self.episodes_of(row['card'])
+        episodes = (detail or {}).get('episodes') or []
+        if episodes:
+            return min(row['number'], len(episodes) - 1)
         return max(0, row['number'] - 1)
 
     def play(self, row):
         """Continue playing a card by driving the existing queue action."""
         self._launch(self._queue_url(row['card'], self.start_index(row)))
+
+    def open_card(self, row):
+        """OK on a card opens the drama's own menu — the grid's 选集 page.
+
+        Clicking used to start playback immediately, which left a fresh card
+        with no way to reach the episode list and made resume invisible (the
+        user read this as «没有记录和继续播放»).  The menu offers the recorded
+        episode first, then 选集 / 从头播放 / 收藏 / 记录管理.
+        """
+        card = row['card']
+        favorite = self.app.store.is_favorite(card['id'])
+        actions = []
+        if row['number'] is not None:
+            if row['completed']:
+                label = '看完第 {} 集 · 从下一集继续'.format(row['number'])
+            else:
+                label = '继续观看 · 第 {} 集 · {}'.format(
+                    row['number'], clock_text(row['position']))
+            actions.append((label, lambda: self.play(row)))
+        actions.append(('选集播放', lambda: self.choose_episode(row)))
+        actions.append(('从第一集连续播放',
+                        lambda: self._launch(self._queue_url(card, 0))))
+        actions.append(('取消收藏' if favorite else '收藏本剧',
+                        lambda: self.toggle_favorite(row)))
+        if row['number'] is not None:
+            actions.append(('移除本剧观看记录', lambda: self.remove_history(row)))
+        choice = xbmcgui.Dialog().select(clip(card.get('title'), 30),
+                                         [label for label, _ in actions])
+        if 0 <= choice < len(actions):
+            actions[choice][1]()
 
     def _launch(self, url):
         """Hand playback to the plug-in, keeping the grid window alive behind it.
@@ -796,7 +857,7 @@ class GridController(object):
         if self.tab == 'zheng':
             self.notify('正在刷新…')
             self.app.listing.clear_cache()
-            self.cards = self._zheng()
+            self.cards = self._with_progress(self._zheng())
             panel = self._panel()
             if panel is not None:
                 panel.reset()
@@ -826,8 +887,9 @@ class GridController(object):
                 self.app.listing.save('home', key, result)
             except Exception:  # noqa: BLE001
                 pass
-            self.cards = [{'card': card, 'number': None, 'position': 0.0, 'completed': False}
-                          for card in items[:MAX_ITEMS]]
+            self.cards = self._with_progress(
+                [{'card': card, 'number': None, 'position': 0.0, 'completed': False}
+                 for card in items[:MAX_ITEMS]])
             panel = self._panel()
             if panel is not None:
                 panel.reset()
@@ -986,7 +1048,7 @@ def build_window_class():
             elif control_id == CONTROL_PANEL:
                 row = self.controller.selected()
                 if row is not None:
-                    self.controller.play(row)
+                    self.controller.open_card(row)
             elif control_id == 15:
                 self.controller.manage_sources()
                 threading.Timer(FOCUS_RETRY_SECONDS, self._focus_when_ready,
