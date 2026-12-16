@@ -8,9 +8,10 @@
   python build/import_zip.py xxx.zip --force        # 覆盖已存在的同名插件
   python build/import_zip.py xxx.zip --dry-run      # 只看会做什么，不写文件
 
-它解决的典型问题：
-  手工打的 zip 常常是 service.ysp.live/addon.xml 这种多套一层目录的结构，
-  Kodi 从 zip 安装会报「结构不正确」。导入时会剥掉这层，重新打包时 addon.xml 就在根了。
+它解决的问题：
+  仓库源码目录 src/<addonid>/ 里要求文件是「扁平」的（addon.xml 直接躺在该目录下），
+  而现成的分发包往往是 <addonid>/addon.xml 这样多套一层。导入时把这层剥掉；
+  重新打包时 make_repo.py 会再补回来 —— Kodi 要求 zip 顶层有且只有一个目录。
 """
 
 from __future__ import annotations

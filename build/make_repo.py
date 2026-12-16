@@ -166,9 +166,27 @@ def build(src: Path, out: Path, clean: bool, check: bool) -> int:
 
         zip_dir.mkdir(parents=True, exist_ok=True)
         tmp = zip_path.with_suffix(".zip.tmp")
+        # Kodi 从 zip 安装插件时，要求压缩包顶层「有且只有一个文件夹」：
+        #   xbmc/addons/AddonInstaller.cpp  InstallFromZip()
+        #   if (!CDirectory::GetDirectory(...) || items.Size() != 1 || !items[0]->m_bIsFolder)
+        # 也就是说 addon.xml 必须位于 <addonid>/ 这一层之下，裸露在根会报
+        # 「installing addon failed - itemsize: N, first item is folder: false」。
+        # 官方镜像 mirrors.kodi.tv 的包同样是这个结构。
+        top = f"{addon_id}/"
         with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+            zi = zipfile.ZipInfo(top)
+            zi.external_attr = (0o755 << 16) | 0x10  # 标记为目录
+            zf.writestr(zi, b"")
             for rel in files:
-                zf.write(addon_dir / rel, arcname=rel.as_posix())
+                zf.write(addon_dir / rel, arcname=top + rel.as_posix())
+
+        # 自检：顶层只能有一个条目，且它就是 <addonid>/
+        with zipfile.ZipFile(tmp) as chk:
+            tops = {n.split("/")[0] for n in chk.namelist()}
+            if tops != {addon_id}:
+                raise SystemExit(
+                    f"[x] {zip_path.name} 顶层结构异常（{'、'.join(sorted(tops))}），Kodi 会拒绝安装"
+                )
         tmp.replace(zip_path)
 
         # Kodi 在未安装插件时，会从 zips/<id>/ 里找 icon.png / fanart.jpg 来显示

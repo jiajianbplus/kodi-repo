@@ -99,7 +99,15 @@ python build/import_zip.py "C:\Users\Administrator\Documents\deepseek-harness\de
 | `--force` | 目录已存在时覆盖 |
 | `--dry-run` | 只看会做什么，不写文件 |
 
-> 手工打的 zip 十有八九是 `service.ysp.live/addon.xml` 这种多套一层的结构，Kodi 从 zip 安装会报「结构不正确」。**不要直接把这种 zip 传进仓库**，先过一遍这个脚本，重新打包出来的 `addon.xml` 才会在压缩包根目录。
+> **打包结构（踩过坑，务必记住）**：Kodi 从 zip 安装插件时，压缩包顶层必须**有且只有一个文件夹**，即 `<addonid>/addon.xml`。flat 结构（`addon.xml` 裸露在压缩包根）会被拒绝，日志里是：
+>
+> ```
+> CAddonInstaller: installing addon failed 'xxx.zip' - itemsize: 2, first item is folder: false
+> ```
+>
+> 依据是 `xbmc/addons/AddonInstaller.cpp` 的 `InstallFromZip()`：`items.Size() != 1 || !items[0]->m_bIsFolder` 就直接返回 false。官方镜像 mirrors.kodi.tv 的包也是这个结构。
+>
+> `make_repo.py` 打包时会自动补上这一层，并在构建后自检顶层条目数。而 `src/<addonid>/` 里保持扁平（`addon.xml` 直接在该目录下），不要手工在里面再套一层。
 
 ### 已有插件搬进来
 
