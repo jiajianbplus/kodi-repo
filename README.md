@@ -7,8 +7,8 @@
 | 仓库清单 | https://jiajianbplus.github.io/kodi-repo/addons.xml |
 | 清单校验 | https://jiajianbplus.github.io/kodi-repo/addons.xml.md5 |
 | 插件包目录 | https://jiajianbplus.github.io/kodi-repo/zips/ |
-| **仓库插件 zip（Kodi 里装这个）** | `https://jiajianbplus.github.io/kodi-repo/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.7.zip` |
-| 同上的加速版（国内更快） | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.7.zip` |
+| **仓库插件 zip（Kodi 里装这个）** | `https://jiajianbplus.github.io/kodi-repo/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.8.zip` |
+| 同上的加速版（国内更快） | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.0.8.zip` |
 | 源码仓库 | https://github.com/jiajianbplus/kodi-repo |
 
 原理只有三个部件：
@@ -47,17 +47,18 @@ kodi-repo/
 
 | addon id | 版本 | 说明 |
 |---|---|---|
-| `repository.jiajianbplus` | 1.0.7 | 仓库插件本身，单源（gh-proxy） |
+| `repository.jiajianbplus` | 1.0.8 | 仓库插件本身，单源（gh-proxy） |
 | `service.ysp.live` | 1.3.24 | ysp-live 央视频直播网关（依赖 `pvr.iptvsimple` ≥ 20.0.0） |
 | `plugin.video.hongguo` | 1.1.1 | 红果短剧（短剧/漫剧/AI 剧、真果鉴多站源） |
 | `plugin.video.simplelive` | 0.3.0 | Simple Live 直播（内置 Dart sidecar，aarch64 / armv7 / windows 三平台） |
+| `script.skinvariables` | 2.2.8 | Skin Variables 皮肤变量工具（依赖 `script.module.jurialmunkey`、`script.module.infotagger`） |
 
 ---
 
 ## Kodi 端安装
 
 1. 设置 → 系统 → 插件 → **允许未知来源**（Kodi 19+ 必须开，否则装不上第三方仓库）；
-2. 把 `repository.jiajianbplus-1.0.7.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；
+2. 把 `repository.jiajianbplus-1.0.8.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；
 3. Kodi → 插件 → 左上角盒子图标 → **从 zip 文件安装** → 选中该 zip；
 4. 回到 插件 → **从仓库安装** → 即可看到 `ysp-live 央视频直播网关`、`红果短剧`。
 
