@@ -41,6 +41,16 @@ kodi-repo/
 
 ---
 
+## 当前仓库里的插件
+
+| addon id | 版本 | 说明 |
+|---|---|---|
+| `service.ysp.live` | 1.3.24 | ysp-live 央视频直播网关（依赖 `pvr.iptvsimple` ≥ 20.0.0） |
+| `repository.jiajianbplus` | 1.0.1 | 仓库插件本身，主备双源 |
+| `plugin.video.demo` | 1.0.0 | 示例插件，确认链路后可删 |
+
+---
+
 ## Kodi 端安装
 
 1. 设置 → 系统 → 插件 → **允许未知来源**（Kodi 19+ 必须开，否则装不上第三方仓库）；
@@ -74,6 +84,21 @@ python build/new_addon.py --id plugin.video.myplugin --name "我的插件"
 python build/make_repo.py --check
 git add -A; git commit -m "add plugin.video.myplugin: 1.0.0"; git push
 ```
+
+### 手上有现成的 zip：一条命令导入
+
+```powershell
+python build/import_zip.py "C:\Users\Administrator\Documents\deepseek-harness\default-workspace\service.ysp.live-1.3.25.zip"
+```
+
+它会自动：识别并剥掉外面多余的那层目录、校验 `id`/`version`、比对本地版本（新旧版本会警告并拒绝）、把文件摊进 `src/<addonid>/`。
+
+| 参数 | 作用 |
+|---|---|
+| `--force` | 目录已存在时覆盖 |
+| `--dry-run` | 只看会做什么，不写文件 |
+
+> 手工打的 zip 十有八九是 `service.ysp.live/addon.xml` 这种多套一层的结构，Kodi 从 zip 安装会报「结构不正确」。**不要直接把这种 zip 传进仓库**，先过一遍这个脚本，重新打包出来的 `addon.xml` 才会在压缩包根目录。
 
 ### 已有插件搬进来
 
