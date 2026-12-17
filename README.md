@@ -1,17 +1,17 @@
-# Kodi 自建插件仓库（jiajianbplus）
+﻿# Kodi 自建插件仓库（jiajianbplus）
 
 **已上线并跑通。** 所有地址直接可 GET，无需任何服务器。
 
 | 用途 | 地址 |
 |---|---|
-| **仓库插件 zip（Kodi 里装这个，国内用）** | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.4.zip` |
-| 同上 · raw 直链（海外/挂代理） | `https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.4.zip` |
+| **仓库插件 zip（Kodi 里装这个，国内用）** | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.5.zip` |
+| 同上 · raw 直链（海外/挂代理） | `https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.5.zip` |
 | 仓库清单（Kodi 仓库源，加速版） | https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/addons.xml |
 | 仓库清单（raw 直链） | https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/addons.xml |
 | GitHub Pages 镜像（国内常被墙，仅海外备用） | https://jiajianbplus.github.io/kodi-repo/addons.xml |
 | 源码仓库 | https://github.com/jiajianbplus/kodi-repo |
 
-> ⚠️ zip 链接里的版本号（当前 1.2.4）必须和上表 / `src/repository.jiajianbplus/addon.xml` 的版本一致：
+> ⚠️ zip 链接里的版本号（当前 1.2.5）必须和上表 / `src/repository.jiajianbplus/addon.xml` 的版本一致：
 > 每次给仓库插件抬版本后，CI 会重建 dist，**旧版本号的 zip 会被清掉**，文档里写死的旧链接就会 404。
 > 更新版本时记得同步改这里，或者直接从「仓库清单」里看最新文件名。
 
@@ -51,12 +51,13 @@ kodi-repo/
 
 | addon id | 版本 | 说明 |
 |---|---|---|
-| `repository.jiajianbplus` | 1.2.4 | 仓库插件本身，单源（gh-proxy） |
+| `repository.jiajianbplus` | 1.2.5 | 仓库插件本身，单源（gh-proxy） |
 | `service.ysp.live` | 1.3.24 | ysp-live 央视频直播网关（依赖 `pvr.iptvsimple` ≥ 20.0.0） |
 | `plugin.video.hongguo` | 1.1.3 | 红果短剧（短剧/漫剧/AI 剧、真果鉴多站源） |
 | `plugin.video.simplelive-arm64` | 0.3.0 | Simple Live 直播 · ARM64（Amlogic/CoreELEC 盒子） |
 | `plugin.video.simplelive-arm32` | 0.3.0 | Simple Live 直播 · ARM32（armv7 老设备） |
 | `plugin.video.simplelive-win64` | 0.3.0 | Simple Live 直播 · Win64（Windows 调试机） |
+| `plugin.video.simplelive-linux64` | 0.3.0 | Simple Live 直播 · Linux x64（x86_64 Linux PC/NAS） |
 | `plugin.video.fnmedia` | 0.7.19 | 飞牛影视（fnOS NAS 媒体库，致谢猫猫头大佬 Edward） |
 | `plugin.video.juku-linux-x64` | 0.81.12 | 巨库 · Linux x86_64（自带 `daemon-linux-amd64`） |
 | `plugin.video.juku-windows-x64` | 0.81.4 | 巨库 · Windows x86_64（自带 `daemon-windows-amd64.exe`） |
@@ -81,9 +82,9 @@ kodi-repo/
 ## Kodi 端安装
 
 1. 设置 → 系统 → 插件 → **允许未知来源**（Kodi 19+ 必须开，否则装不上第三方仓库）；
-2. 把 `repository.jiajianbplus-<版本号>.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；版本号以第 7–8 行链接为准（当前 **1.2.4**，仓库插件每次发版都会变，旧版本 zip 会被 CI 清掉）；
+2. 把 `repository.jiajianbplus-<版本号>.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；版本号以第 7–8 行链接为准（当前 **1.2.5**，仓库插件每次发版都会变，旧版本 zip 会被 CI 清掉）；
 3. Kodi → 插件 → 左上角盒子图标 → **从 zip 文件安装** → 选中该 zip；
-4. 回到 插件 → **从仓库安装** → 即可看到上面那 16 个插件（仓库插件本身除外）。
+4. 回到 插件 → **从仓库安装** → 即可看到上面那 17 个插件（仓库插件本身除外）。
 
 之后每次发版，Kodi 启动时和每天检查一次 `addons.xml`，发现更高 version 提示更新；也可手动 插件 → 左侧「检查更新」。
 
@@ -161,6 +162,7 @@ VARIANTS = {
         {"suffix": "-arm64", "name": "Simple Live 直播 (ARM64)", "keep_bin": ["linux-aarch64"]},
         {"suffix": "-arm32", "name": "Simple Live 直播 (ARM32)", "keep_bin": ["linux-armv7"]},
         {"suffix": "-win64", "name": "Simple Live 直播 (Win64)", "keep_bin": ["windows-x86_64"]},
+        {"suffix": "-linux64", "name": "Simple Live 直播 (Linux x64)", "keep_bin": ["linux-x86_64"]},
     ],
 }
 ```

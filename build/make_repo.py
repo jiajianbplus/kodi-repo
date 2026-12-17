@@ -51,6 +51,7 @@ VARIANTS: dict[str, list[dict]] = {
         {"suffix": "-arm64", "name": "Simple Live 直播 (ARM64)", "keep_bin": ["linux-aarch64"]},
         {"suffix": "-arm32", "name": "Simple Live 直播 (ARM32)", "keep_bin": ["linux-armv7"]},
         {"suffix": "-win64", "name": "Simple Live 直播 (Win64)", "keep_bin": ["windows-x86_64"]},
+        {"suffix": "-linux64", "name": "Simple Live 直播 (Linux x64)", "keep_bin": ["linux-x86_64"]},
     ],
 }
 
