@@ -72,7 +72,7 @@ kodi-repo/
 | `repository.juku` | 1.0.1 | 剧库插件源（第三方源，致谢云佬） |
 | `repository.forbxy.ghproxy` | 1.3.0 | forbxy 插件源 GHProxy 版（第三方源，致谢晓佬） |
 
-共计 19 条。最后两个是**别人的仓库源**，上架只是方便统一安装入口，装了它们的用户后续更新走原作者服务器。
+共计 20 条。最后两个是**别人的仓库源**，上架只是方便统一安装入口，装了它们的用户后续更新走原作者服务器。
 
 > **巨库为什么要分三个包**：它每个平台的构建都把自己的 daemon 打进了根级 `bin/`（linux 是 `daemon-linux-amd64`、windows 是 `daemon-windows-amd64.exe`、android 是两个 `.so`），三份版本号也不一致（0.81.12 / 0.81.4 / 0.79.1），合并不了。Kodi 会按 `<platform>` 过滤，所以在 x86_64 机器上只看得到 windows/linux-x64，在 aarch64 盒子上只看得到 android 那条。
 
