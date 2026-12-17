@@ -4,12 +4,16 @@
 
 | 用途 | 地址 |
 |---|---|
-| 仓库清单 | https://jiajianbplus.github.io/kodi-repo/addons.xml |
-| 清单校验 | https://jiajianbplus.github.io/kodi-repo/addons.xml.md5 |
-| 插件包目录 | https://jiajianbplus.github.io/kodi-repo/zips/ |
-| **仓库插件 zip（Kodi 里装这个）** | `https://jiajianbplus.github.io/kodi-repo/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.3.zip` |
-| 同上的加速版（国内更快） | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.3.zip` |
+| **仓库插件 zip（Kodi 里装这个，国内用）** | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.4.zip` |
+| 同上 · raw 直链（海外/挂代理） | `https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/zips/repository.jiajianbplus/repository.jiajianbplus-1.2.4.zip` |
+| 仓库清单（Kodi 仓库源，加速版） | https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/addons.xml |
+| 仓库清单（raw 直链） | https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/addons.xml |
+| GitHub Pages 镜像（国内常被墙，仅海外备用） | https://jiajianbplus.github.io/kodi-repo/addons.xml |
 | 源码仓库 | https://github.com/jiajianbplus/kodi-repo |
+
+> ⚠️ zip 链接里的版本号（当前 1.2.4）必须和上表 / `src/repository.jiajianbplus/addon.xml` 的版本一致：
+> 每次给仓库插件抬版本后，CI 会重建 dist，**旧版本号的 zip 会被清掉**，文档里写死的旧链接就会 404。
+> 更新版本时记得同步改这里，或者直接从「仓库清单」里看最新文件名。
 
 原理只有三个部件：
 
@@ -77,7 +81,7 @@ kodi-repo/
 ## Kodi 端安装
 
 1. 设置 → 系统 → 插件 → **允许未知来源**（Kodi 19+ 必须开，否则装不上第三方仓库）；
-2. 把 `repository.jiajianbplus-1.2.3.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；
+2. 把 `repository.jiajianbplus-<版本号>.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；版本号以第 7–8 行链接为准（当前 **1.2.4**，仓库插件每次发版都会变，旧版本 zip 会被 CI 清掉）；
 3. Kodi → 插件 → 左上角盒子图标 → **从 zip 文件安装** → 选中该 zip；
 4. 回到 插件 → **从仓库安装** → 即可看到上面那 16 个插件（仓库插件本身除外）。
 
