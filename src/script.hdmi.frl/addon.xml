@@ -6,7 +6,7 @@
     <summary lang="en_GB">Check HDMI and DisplayPort links on LibreELEC</summary>
     <summary lang="zh_CN">只读检测 HDMI 和 DP 链路，对照驱动与总线读数</summary>
     <description lang="en_GB">Compare kernel and bus readings for HDMI TMDS, FRL1–6, and DisplayPort RBR through UHBR20. Data availability depends on the hardware and drivers.</description>
-    <description lang="zh_CN">在 LibreELEC 查看 HDMI 的 TMDS、FRL1 至 FRL6 和 DP 的速率、通道数，区分 DSC 实测与推断。可读项取决于驱动和内核。</description>
+    <description lang="zh_CN">在 LibreELEC 查看 HDMI 的 TMDS、FRL1 至 FRL6 和 DP 的速率、通道数，区分 DSC 实测与推断。可读项取决于驱动和内核。致谢耶罗大佬。</description>
     <license>MIT</license>
     <news>3.3.0 · 首页显示画面规格、连接速率和压缩判断。区分实读、推算和待复查，详情保留两路原始数据。修复信号切换和读数冲突时的误报。</news>
     <platform>linux</platform>

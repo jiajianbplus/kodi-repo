@@ -65,7 +65,7 @@ kodi-repo/
 | `skin.confluence.diy` | 2026.10.2.2 | Confluence 影院版皮肤（28 MB，带 Textures.xbt） |
 | `script.skinvariables` | 2.2.8 | Skin Variables 皮肤变量工具（依赖 `script.module.jurialmunkey`、`script.module.infotagger`） |
 | `script.arctic.installer` | 3.7.5 | LE 用的导火线 3 一键安装皮肤（内置离线包，致谢繁华大佬） |
-| `script.hdmi.frl` | 3.3.0 | HDMI + DP Link 链路检测（读 TMDS / FRL1-6 / DP 速率，仅 Linux） |
+| `script.hdmi.frl` | 3.3.0 | HDMI + DP Link 链路检测（读 TMDS / FRL1-6 / DP 速率，仅 Linux，致谢耶罗大佬） |
 | `script.bilitv` | 0.3.4 | 哔哩哔哩 B 站 TV 版（扫码登录 / 分集 / 弹幕，依赖 `script.module.qrcode`，致谢 `.大佬`） |
 | `plugin.program.systemtools` | 1.0.9 | System Tools 系统工具箱（致谢繁华大佬） |
 | `service.clouddrive2` | 1.2.3 | CloudDrive2 网盘挂载服务（`bin/clouddrive` 为 armv7 32 位，仅 ARM 盒子，致谢明斯克） |
