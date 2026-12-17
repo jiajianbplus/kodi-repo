@@ -11,7 +11,8 @@
     <extension point="xbmc.addon.metadata">
         <platform>all</platform>
         <summary lang="zh_CN">巨库 Kodi 视频插件</summary>
-        <description lang="zh_CN">基于 Kodi 19+ VFS 规范，全面升级影视库视图（支持海报墙、背景图与剧情简介，适配皮肤小部件，可在设置中自由切换），提供最近热门、片单浏览和视频搜索等功能,网页端IP:17654</description>
+        <description lang="zh_CN">基于 Kodi 19+ VFS 规范，全面升级影视库视图（支持海报墙、背景图与剧情简介，适配皮肤小部件，可在设置中自由切换），提供最近热门、片单浏览和视频搜索等功能,网页端IP:17654
+致谢：巨库插件由云佬维护，感谢分享。</description>
         <assets>
             <icon>resources/icon.png</icon>
             <fanart>resources/fanart.webp</fanart>
