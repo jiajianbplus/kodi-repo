@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+  <defaultcontrol always="true">201</defaultcontrol>
+  <coordinates><system>1</system><posx>0</posx><posy>0</posy></coordinates>
+  <controls>
+    <control type="image">
+      <left>0</left><top>0</top><width>1920</width><height>1080</height>
+      <texture colordiffuse="FF0B1625">frlsolid.png</texture>
+    </control>
+    <control type="image">
+      <left>106</left><top>84</top><width>10</width><height>50</height>
+      <texture colordiffuse="FF46DEC0">frlsolid.png</texture>
+    </control>
+    <control type="label" id="300">
+      <left>143</left><top>66</top><width>910</width><height>86</height>
+      <font>font30</font><textcolor>FFF2F7FB</textcolor><align>left</align><aligny>center</aligny><label>HDMI + DP LINK</label>
+    </control>
+    <control type="label" id="301">
+      <left>1060</left><top>73</top><width>748</width><height>76</height>
+      <font>font13</font><textcolor>FFB9CDE0</textcolor><align>right</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="image">
+      <left>106</left><top>175</top><width>770</width><height>326</height>
+      <texture colordiffuse="FF113954">frlsolid.png</texture>
+    </control>
+    <control type="image">
+      <left>900</left><top>175</top><width>910</width><height>326</height>
+      <texture colordiffuse="FF15293F">frlsolid.png</texture>
+    </control>
+    <control type="label" id="302">
+      <left>149</left><top>196</top><width>690</width><height>64</height>
+      <font>font16</font><textcolor>FFBDD3E9</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="303">
+      <left>144</left><top>264</top><width>705</width><height>118</height>
+      <font>font45</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="304">
+      <left>150</left><top>404</top><width>670</width><height>66</height>
+      <font>font30</font><textcolor>FF4FE5C1</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="321">
+      <left>940</left><top>194</top><width>265</width><height>69</height>
+      <font>font13</font><textcolor>FFA9C4DC</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="306">
+      <left>1200</left><top>194</top><width>570</width><height>69</height>
+      <font>font13</font><textcolor>FFF7FAFF</textcolor><align>right</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="322">
+      <left>940</left><top>267</top><width>265</width><height>69</height>
+      <font>font13</font><textcolor>FFA9C4DC</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="307">
+      <left>1200</left><top>267</top><width>570</width><height>69</height>
+      <font>font13</font><textcolor>FFF7FAFF</textcolor><align>right</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="323">
+      <left>940</left><top>340</top><width>265</width><height>69</height>
+      <font>font13</font><textcolor>FFA9C4DC</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="308">
+      <left>1200</left><top>340</top><width>570</width><height>69</height>
+      <font>font13</font><textcolor>FFF7FAFF</textcolor><align>right</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="324">
+      <left>940</left><top>413</top><width>265</width><height>69</height>
+      <font>font13</font><textcolor>FFA9C4DC</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="309">
+      <left>1200</left><top>413</top><width>570</width><height>69</height>
+      <font>font13</font><textcolor>FFF7FAFF</textcolor><align>right</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="image">
+      <left>106</left><top>525</top><width>1704</width><height>228</height>
+      <texture colordiffuse="FF142B42">frlsolid.png</texture>
+    </control>
+    <control type="label" id="327">
+      <left>144</left><top>531</top><width>290</width><height>72</height>
+      <font>font13</font><textcolor>FFB6CADF</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="305">
+      <left>482</left><top>531</top><width>1280</width><height>72</height>
+      <font>font16</font><textcolor>FF7BEACF</textcolor><align>right</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="image">
+      <left>145</left><top>607</top><width>1620</width><height>2</height>
+      <texture colordiffuse="FF284359">frlsolid.png</texture>
+    </control>
+    <control type="label" id="325">
+      <left>144</left><top>613</top><width>309</width><height>64</height>
+      <font>font13</font><textcolor>FFBDD3E9</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="310">
+      <left>464</left><top>613</top><width>750</width><height>64</height>
+      <font>font13</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="326">
+      <left>144</left><top>677</top><width>309</width><height>64</height>
+      <font>font13</font><textcolor>FFBDD3E9</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="311">
+      <left>464</left><top>677</top><width>750</width><height>64</height>
+      <font>font13</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="313">
+      <left>1200</left><top>677</top><width>562</width><height>64</height>
+      <font>font12</font><textcolor>FFAFC9DF</textcolor><align>right</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="312">
+      <left>110</left><top>760</top><width>1700</width><height>96</height>
+      <font>font13</font><textcolor>FFE5F1FF</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="label" id="314">
+      <left>110</left><top>887</top><width>300</width><height>90</height>
+      <font>font16</font><textcolor>FFAFC9DF</textcolor><align>left</align><aligny>center</aligny><label></label>
+    </control>
+    <control type="button" id="201">
+      <left>650</left><top>887</top><width>272</width><height>90</height>
+      <texturefocus colordiffuse="FF047A72">frlsolid.png</texturefocus><texturenofocus colordiffuse="FF213B56">frlsolid.png</texturenofocus>
+      <font>font13</font><label>-</label><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <onleft>204</onleft><onright>202</onright><onup>204</onup><ondown>202</ondown>
+    </control>
+    <control type="button" id="202">
+      <left>946</left><top>887</top><width>272</width><height>90</height>
+      <texturefocus colordiffuse="FF047A72">frlsolid.png</texturefocus><texturenofocus colordiffuse="FF213B56">frlsolid.png</texturenofocus>
+      <font>font13</font><label>-</label><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <onleft>201</onleft><onright>203</onright><onup>201</onup><ondown>203</ondown>
+    </control>
+    <control type="button" id="203">
+      <left>1242</left><top>887</top><width>272</width><height>90</height>
+      <texturefocus colordiffuse="FF047A72">frlsolid.png</texturefocus><texturenofocus colordiffuse="FF213B56">frlsolid.png</texturenofocus>
+      <font>font13</font><label>-</label><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <onleft>202</onleft><onright>204</onright><onup>202</onup><ondown>204</ondown>
+    </control>
+    <control type="button" id="204">
+      <left>1538</left><top>887</top><width>272</width><height>90</height>
+      <texturefocus colordiffuse="FF047A72">frlsolid.png</texturefocus><texturenofocus colordiffuse="FF213B56">frlsolid.png</texturenofocus>
+      <font>font13</font><label>-</label><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <onleft>203</onleft><onright>201</onright><onup>203</onup><ondown>201</ondown>
+    </control>
+  </controls>
+</window>

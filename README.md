@@ -65,13 +65,14 @@ kodi-repo/
 | `skin.confluence.diy` | 2026.10.2.2 | Confluence 影院版皮肤（28 MB，带 Textures.xbt） |
 | `script.skinvariables` | 2.2.8 | Skin Variables 皮肤变量工具（依赖 `script.module.jurialmunkey`、`script.module.infotagger`） |
 | `script.arctic.installer` | 3.7.5 | LE 用的导火线 3 一键安装皮肤（内置离线包，致谢繁华大佬） |
+| `script.hdmi.frl` | 3.3.0 | HDMI + DP Link 链路检测（读 TMDS / FRL1-6 / DP 速率，仅 Linux） |
 | `script.bilitv` | 0.3.4 | 哔哩哔哩 B 站 TV 版（扫码登录 / 分集 / 弹幕，依赖 `script.module.qrcode`，致谢 `.大佬`） |
 | `plugin.program.systemtools` | 1.0.9 | System Tools 系统工具箱（致谢繁华大佬） |
 | `service.clouddrive2` | 1.2.3 | CloudDrive2 网盘挂载服务（`bin/clouddrive` 为 armv7 32 位，仅 ARM 盒子，致谢明斯克） |
 | `repository.juku` | 1.0.1 | 剧库插件源（第三方源，致谢云佬） |
 | `repository.forbxy.ghproxy` | 1.3.0 | forbxy 插件源 GHProxy 版（第三方源，致谢晓佬） |
 
-共计 18 条。最后两个是**别人的仓库源**，上架只是方便统一安装入口，装了它们的用户后续更新走原作者服务器。
+共计 19 条。最后两个是**别人的仓库源**，上架只是方便统一安装入口，装了它们的用户后续更新走原作者服务器。
 
 > **巨库为什么要分三个包**：它每个平台的构建都把自己的 daemon 打进了根级 `bin/`（linux 是 `daemon-linux-amd64`、windows 是 `daemon-windows-amd64.exe`、android 是两个 `.so`），三份版本号也不一致（0.81.12 / 0.81.4 / 0.79.1），合并不了。Kodi 会按 `<platform>` 过滤，所以在 x86_64 机器上只看得到 windows/linux-x64，在 aarch64 盒子上只看得到 android 那条。
 
