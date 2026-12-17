@@ -19,6 +19,7 @@
 	<include file="Variables.xml" />
 	<include file="Includes_Paths.xml" />
 	<include file="Includes_2.xml" />
+	<include file="HadesIncludes.xml" />
 	<!-- CONSTANTS -->
 	<constant name="FanartCrossfadeTime">500</constant>
 	<constant name="IconCrossfadeTime">400</constant>
@@ -815,226 +816,226 @@
 		</control>
 	</include>
 	<include name="CommonNowPlaying_Controls">
-		<control type="label" id="202">
-			<width>375</width>
-			<height>53</height>
-			<font>font12</font>
-			<label>31023</label>
-			<textcolor>blue</textcolor>
-			<align>center</align>
-			<aligny>center</aligny>
-			<visible>Player.HasMedia</visible>
-			<include>VisibleFadeEffect</include>
-		</control>
-		<control type="button" id="610">
-			<description>Fake Button to fix Player Controls Navigation</description>
-			<visible>false</visible>
-		</control>
-		<control type="group" id="90060">
-			<height>68</height>
-			<visible>VideoPlayer.Content(LiveTV)</visible>
-			<include>VisibleFadeEffect</include>
-			<control type="grouplist" id="9006">
-				<width>375</width>
-				<height>68</height>
-				<itemgap>1</itemgap>
-				<orientation>horizontal</orientation>
-				<onright>50</onright>
-				<onback>50</onback>
-				<onup>610</onup>
-				<ondown>611</ondown>
-				<control type="button" id="600">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<texturefocus>OSDChannelUPFO.png</texturefocus>
-					<texturenofocus>OSDChannelUPNF.png</texturenofocus>
-					<onclick>ChannelDown</onclick>
-				</control>
-				<control type="button" id="601">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<texturefocus>OSDChannelDownFO.png</texturefocus>
-					<texturenofocus>OSDChannelDownNF.png</texturenofocus>
-					<onclick>ChannelUp</onclick>
-				</control>
-				<control type="button" id="603">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<texturefocus>OSDStopFO.png</texturefocus>
-					<texturenofocus>OSDStopNF.png</texturenofocus>
-					<onclick>down</onclick>
-					<onclick>PlayerControl(Stop)</onclick>
-				</control>
-				<control type="togglebutton" id="604">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<texturefocus>OSDPauseFO.png</texturefocus>
-					<texturenofocus>OSDPauseNF.png</texturenofocus>
-					<usealttexture>Player.Paused | Player.Forwarding | Player.Rewinding</usealttexture>
-					<alttexturefocus>OSDPlayFO.png</alttexturefocus>
-					<alttexturenofocus>OSDPlayNF.png</alttexturenofocus>
-					<onclick>PlayerControl(Play)</onclick>
-					<enable>Player.PauseEnabled</enable>
-					<animation effect="fade" start="100" end="30" time="75" condition="!Player.PauseEnabled">Conditional</animation>
-				</control>
-				<control type="button" id="605">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<texturefocus>OSDRecordOffFO.png</texturefocus>
-					<texturenofocus>OSDRecordOffNF.png</texturenofocus>
-					<onclick>PVR.ToggleRecordPlayingChannel</onclick>
-					<enable>PVR.CanRecordPlayingChannel</enable>
-					<animation effect="fade" start="100" end="30" time="75" condition="!PVR.CanRecordPlayingChannel">Conditional</animation>
-				</control>
-				<control type="button" id="606">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<visible>RDS.HasRadiotextPlus</visible>
-					<texturefocus>OSDRadioRDSFO.png</texturefocus>
-					<texturenofocus>OSDRadioRDSNF.png</texturenofocus>
-					<onclick>ActivateWindow(PVRRadioRDSInfo)</onclick>
-				</control>
-				<control type="button" id="622">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<visible>!RDS.HasRadiotextPlus</visible>
-					<texturefocus>OSDChannelListFO.png</texturefocus>
-					<texturenofocus>OSDChannelListNF.png</texturenofocus>
-					<onclick>ActivateWindow(PVRGuideInfo)</onclick>
-				</control>
-			</control>
-		</control>
-		<control type="group" id="90050">
-			<visible>Player.HasMedia</visible>
-			<visible>!VideoPlayer.Content(LiveTV)</visible>
-			<include>VisibleFadeEffect</include>
-			<height>68</height>
-			<control type="grouplist" id="9005">
-				<width>375</width>
-				<height>68</height>
-				<itemgap>1</itemgap>
-				<orientation>horizontal</orientation>
-				<onright>50</onright>
-				<onback>50</onback>
-				<onup>610</onup>
-				<ondown>611</ondown>
-				<defaultcontrol always="true">603</defaultcontrol>
-				<control type="button" id="700">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<texturefocus>OSDPrevTrackFO.png</texturefocus>
-					<texturenofocus>OSDPrevTrackNF.png</texturenofocus>
-					<onclick>PlayerControl(Previous)</onclick>
-				</control>
-				<control type="button" id="706">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<texturefocus>OSDRewindFO.png</texturefocus>
-					<texturenofocus>OSDRewindNF.png</texturenofocus>
-					<onclick>PlayerControl(Rewind)</onclick>
-					<visible>Window.IsVisible(MusicPlaylist) | Window.IsVisible(VideoPlaylist) | Player.HasVideo</visible>
-				</control>
-				<control type="togglebutton" id="703">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<texturefocus>OSDPauseFO.png</texturefocus>
-					<texturenofocus>OSDPauseNF.png</texturenofocus>
-					<usealttexture>Player.Paused | Player.Forwarding | Player.Rewinding</usealttexture>
-					<alttexturefocus>OSDPlayFO.png</alttexturefocus>
-					<alttexturenofocus>OSDPlayNF.png</alttexturenofocus>
-					<onclick>PlayerControl(Play)</onclick>
-				</control>
-				<control type="button" id="701">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<texturefocus>OSDStopFO.png</texturefocus>
-					<texturenofocus>OSDStopNF.png</texturenofocus>
-					<onclick>down</onclick>
-					<onclick>PlayerControl(Stop)</onclick>
-				</control>
-				<control type="button" id="707">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<texturefocus>OSDForwardFO.png</texturefocus>
-					<texturenofocus>OSDForwardNF.png</texturenofocus>
-					<onclick>PlayerControl(Forward)</onclick>
-					<visible>Window.IsVisible(MusicPlaylist) | Window.IsVisible(VideoPlaylist) | Player.HasVideo</visible>
-				</control>
-				<control type="button" id="702">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<texturefocus>OSDNextTrackFO.png</texturefocus>
-					<texturenofocus>OSDNextTrackNF.png</texturenofocus>
-					<onclick>PlayerControl(Next)</onclick>
-				</control>
-				<control type="group" id="799">
-					<width>59</width>
-					<height>59</height>
-					<control type="button" id="704">
-						<width>59</width>
-						<height>59</height>
-						<label />
-						<texturefocus />
-						<texturenofocus />
-						<onleft>702</onleft>
-						<onright>705</onright>
-						<onclick>PlayerControl(Repeat)</onclick>
-						<visible>!Window.IsVisible(MusicPlaylist) + !Window.IsVisible(VideoPlaylist) + !Player.HasVideo</visible>
-					</control>
-					<control type="image" id="713">
-						<width>59</width>
-						<height>59</height>
-						<texture>$VAR[PlayerControlsRepeatImageVar]</texture>
-						<visible>!Window.IsVisible(MusicPlaylist) + !Window.IsVisible(VideoPlaylist) + !Player.HasVideo</visible>
-					</control>
-				</control>
-				<control type="togglebutton" id="705">
-					<width>59</width>
-					<height>59</height>
-					<label />
-					<texturefocus>OSDRandomOffFO.png</texturefocus>
-					<texturenofocus>OSDRandomOffNF.png</texturenofocus>
-					<usealttexture>Playlist.IsRandom</usealttexture>
-					<alttexturefocus>OSDRandomOnFO.png</alttexturefocus>
-					<alttexturenofocus>OSDRandomOnNF.png</alttexturenofocus>
-					<onclick>PlayerControl(Random)</onclick>
-					<visible>!Window.IsVisible(MusicPlaylist) + !Window.IsVisible(VideoPlaylist) + !Player.HasVideo</visible>
-				</control>
-			</control>
-		</control>
-		<control type="radiobutton" id="611">
-			<description>Go to fullscreen Playback</description>
-			<include>ButtonCommonValues</include>
-			<label>31008</label>
-			<onclick>fullscreen</onclick>
-			<textureradioonfocus>GoFullscreen.png</textureradioonfocus>
-			<textureradioonnofocus>GoFullscreen.png</textureradioonnofocus>
-			<textureradioofffocus>GoFullscreen.png</textureradioofffocus>
-			<textureradiooffnofocus>GoFullscreen.png</textureradiooffnofocus>
-			<visible>Player.HasMedia</visible>
-		</control>
-		<control type="button" id="612">
-			<description>Go to playlist</description>
-			<include>ButtonCommonValues</include>
-			<label>13350</label>
-			<onclick>$VAR[PlayList]</onclick>
-			<visible>[Window.IsActive(Videos) + !String.IsEqual(Playlist.Length(video),0)] | [Window.IsActive(Music) + !String.IsEqual(Playlist.Length(music),0)]</visible>
-		</control>
-	</include>
-	<include name="ScrollOffsetLabel">
+    <control type="label" id="202">
+      <width>375</width>
+      <height>53</height>
+      <font>font12</font>
+      <label>31023</label>
+      <textcolor>$VAR[YoPlayerUi_state]</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <visible>Player.HasMedia</visible>
+      <include>VisibleFadeEffect</include>
+    </control>
+    <control type="button" id="610">
+      <description>Fake Button to fix Player Controls Navigation</description>
+      <visible>false</visible>
+    </control>
+    <control type="group" id="90060">
+      <height>68</height>
+      <visible>VideoPlayer.Content(LiveTV)</visible>
+      <include>VisibleFadeEffect</include>
+      <control type="grouplist" id="9006">
+        <width>375</width>
+        <height>68</height>
+        <itemgap>1</itemgap>
+        <orientation>horizontal</orientation>
+        <onright>50</onright>
+        <onback>50</onback>
+        <onup>610</onup>
+        <ondown>611</ondown>
+        <control type="button" id="600">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <texturefocus>OSDChannelUPFO.png</texturefocus>
+          <texturenofocus>OSDChannelUPNF.png</texturenofocus>
+          <onclick>ChannelDown</onclick>
+        </control>
+        <control type="button" id="601">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <texturefocus>OSDChannelDownFO.png</texturefocus>
+          <texturenofocus>OSDChannelDownNF.png</texturenofocus>
+          <onclick>ChannelUp</onclick>
+        </control>
+        <control type="button" id="603">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <texturefocus>OSDStopFO.png</texturefocus>
+          <texturenofocus>OSDStopNF.png</texturenofocus>
+          <onclick>down</onclick>
+          <onclick>PlayerControl(Stop)</onclick>
+        </control>
+        <control type="togglebutton" id="604">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <texturefocus>OSDPauseFO.png</texturefocus>
+          <texturenofocus>OSDPauseNF.png</texturenofocus>
+          <usealttexture>Player.Paused | Player.Forwarding | Player.Rewinding</usealttexture>
+          <alttexturefocus>OSDPlayFO.png</alttexturefocus>
+          <alttexturenofocus>OSDPlayNF.png</alttexturenofocus>
+          <onclick>PlayerControl(Play)</onclick>
+          <enable>Player.PauseEnabled</enable>
+          <animation effect="fade" start="100" end="30" time="75" condition="!Player.PauseEnabled">Conditional</animation>
+        </control>
+        <control type="button" id="605">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <texturefocus>OSDRecordOffFO.png</texturefocus>
+          <texturenofocus>OSDRecordOffNF.png</texturenofocus>
+          <onclick>PVR.ToggleRecordPlayingChannel</onclick>
+          <enable>PVR.CanRecordPlayingChannel</enable>
+          <animation effect="fade" start="100" end="30" time="75" condition="!PVR.CanRecordPlayingChannel">Conditional</animation>
+        </control>
+        <control type="button" id="606">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <visible>RDS.HasRadiotextPlus</visible>
+          <texturefocus>OSDRadioRDSFO.png</texturefocus>
+          <texturenofocus>OSDRadioRDSNF.png</texturenofocus>
+          <onclick>ActivateWindow(PVRRadioRDSInfo)</onclick>
+        </control>
+        <control type="button" id="622">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <visible>!RDS.HasRadiotextPlus</visible>
+          <texturefocus>OSDChannelListFO.png</texturefocus>
+          <texturenofocus>OSDChannelListNF.png</texturenofocus>
+          <onclick>ActivateWindow(PVRGuideInfo)</onclick>
+        </control>
+      </control>
+    </control>
+    <control type="group" id="90050">
+      <visible>Player.HasMedia</visible>
+      <visible>!VideoPlayer.Content(LiveTV)</visible>
+      <include>VisibleFadeEffect</include>
+      <height>68</height>
+      <control type="grouplist" id="9005">
+        <width>375</width>
+        <height>68</height>
+        <itemgap>1</itemgap>
+        <orientation>horizontal</orientation>
+        <onright>50</onright>
+        <onback>50</onback>
+        <onup>610</onup>
+        <ondown>611</ondown>
+        <defaultcontrol always="true">603</defaultcontrol>
+        <control type="button" id="700">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <texturefocus>OSDPrevTrackFO.png</texturefocus>
+          <texturenofocus>OSDPrevTrackNF.png</texturenofocus>
+          <onclick>PlayerControl(Previous)</onclick>
+        </control>
+        <control type="button" id="706">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <texturefocus>OSDRewindFO.png</texturefocus>
+          <texturenofocus>OSDRewindNF.png</texturenofocus>
+          <onclick>PlayerControl(Rewind)</onclick>
+          <visible>Window.IsVisible(MusicPlaylist) | Window.IsVisible(VideoPlaylist) | Player.HasVideo</visible>
+        </control>
+        <control type="togglebutton" id="703">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <texturefocus>OSDPauseFO.png</texturefocus>
+          <texturenofocus>OSDPauseNF.png</texturenofocus>
+          <usealttexture>Player.Paused | Player.Forwarding | Player.Rewinding</usealttexture>
+          <alttexturefocus>OSDPlayFO.png</alttexturefocus>
+          <alttexturenofocus>OSDPlayNF.png</alttexturenofocus>
+          <onclick>PlayerControl(Play)</onclick>
+        </control>
+        <control type="button" id="701">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <texturefocus>OSDStopFO.png</texturefocus>
+          <texturenofocus>OSDStopNF.png</texturenofocus>
+          <onclick>down</onclick>
+          <onclick>PlayerControl(Stop)</onclick>
+        </control>
+        <control type="button" id="707">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <texturefocus>OSDForwardFO.png</texturefocus>
+          <texturenofocus>OSDForwardNF.png</texturenofocus>
+          <onclick>PlayerControl(Forward)</onclick>
+          <visible>Window.IsVisible(MusicPlaylist) | Window.IsVisible(VideoPlaylist) | Player.HasVideo</visible>
+        </control>
+        <control type="button" id="702">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <texturefocus>OSDNextTrackFO.png</texturefocus>
+          <texturenofocus>OSDNextTrackNF.png</texturenofocus>
+          <onclick>PlayerControl(Next)</onclick>
+        </control>
+        <control type="group" id="799">
+          <width>59</width>
+          <height>59</height>
+          <control type="button" id="704">
+            <width>59</width>
+            <height>59</height>
+            <label />
+            <texturefocus />
+            <texturenofocus />
+            <onleft>702</onleft>
+            <onright>705</onright>
+            <onclick>PlayerControl(Repeat)</onclick>
+            <visible>!Window.IsVisible(MusicPlaylist) + !Window.IsVisible(VideoPlaylist) + !Player.HasVideo</visible>
+          </control>
+          <control type="image" id="713">
+            <width>59</width>
+            <height>59</height>
+            <texture>$VAR[PlayerControlsRepeatImageVar]</texture>
+            <visible>!Window.IsVisible(MusicPlaylist) + !Window.IsVisible(VideoPlaylist) + !Player.HasVideo</visible>
+          </control>
+        </control>
+        <control type="togglebutton" id="705">
+          <width>59</width>
+          <height>59</height>
+          <label />
+          <texturefocus>OSDRandomOffFO.png</texturefocus>
+          <texturenofocus>OSDRandomOffNF.png</texturenofocus>
+          <usealttexture>Playlist.IsRandom</usealttexture>
+          <alttexturefocus>OSDRandomOnFO.png</alttexturefocus>
+          <alttexturenofocus>OSDRandomOnNF.png</alttexturenofocus>
+          <onclick>PlayerControl(Random)</onclick>
+          <visible>!Window.IsVisible(MusicPlaylist) + !Window.IsVisible(VideoPlaylist) + !Player.HasVideo</visible>
+        </control>
+      </control>
+    </control>
+    <control type="radiobutton" id="611">
+      <description>Go to fullscreen Playback</description>
+      <include>ButtonCommonValues</include>
+      <label>31008</label>
+      <onclick>fullscreen</onclick>
+      <textureradioonfocus>GoFullscreen.png</textureradioonfocus>
+      <textureradioonnofocus>GoFullscreen.png</textureradioonnofocus>
+      <textureradioofffocus>GoFullscreen.png</textureradioofffocus>
+      <textureradiooffnofocus>GoFullscreen.png</textureradiooffnofocus>
+      <visible>Player.HasMedia</visible>
+    </control>
+    <control type="button" id="612">
+      <description>Go to playlist</description>
+      <include>ButtonCommonValues</include>
+      <label>13350</label>
+      <onclick>$VAR[PlayList]</onclick>
+      <visible>[Window.IsActive(Videos) + !String.IsEqual(Playlist.Length(video),0)] | [Window.IsActive(Music) + !String.IsEqual(Playlist.Length(music),0)]</visible>
+    </control>
+  </include>
+  <include name="ScrollOffsetLabel">
 		<control type="group">
 			<depth>DepthSideBlade</depth>
 			<visible>[Container.Scrolling + [String.IsEqual(Container.SortMethod,$LOCALIZE[551]) | String.IsEqual(Container.SortMethod,$LOCALIZE[561]) | String.IsEqual(Container.SortMethod,$LOCALIZE[558]) | String.IsEqual(Container.SortMethod,$LOCALIZE[557]) | String.IsEqual(Container.SortMethod,$LOCALIZE[556])]] | [Control.HasFocus(60) + [String.IsEqual(Container.SortMethod,$LOCALIZE[551]) | String.IsEqual(Container.SortMethod,$LOCALIZE[561]) | String.IsEqual(Container.SortMethod,$LOCALIZE[558]) | String.IsEqual(Container.SortMethod,$LOCALIZE[557]) | String.IsEqual(Container.SortMethod,$LOCALIZE[556])]]</visible>
@@ -1760,6 +1761,7 @@
 				<itemgap>8</itemgap>
 				<orientation>horizontal</orientation>				
 				<usecontrolcoords>true</usecontrolcoords>
+				<visible>!Window.IsVisible(movieinformation)</visible>
 				<control type="image">					  
 					<width>12</width>
 					<height>53</height>										
@@ -2541,7 +2543,8 @@
 					<width>160</width>
 					<height>110</height>								
 			        <aspectratio align="left">keep</aspectratio>
-			        <texture>$VAR[Image_CombinedStudio]</texture>					
+			        <texture>$VAR[Image_CombinedStudio]</texture>
+				    <visible>System.AddonIsEnabled(resource.images.studios.coloured) + System.HasAddon(resource.images.studios.coloured)</visible>					
 			</control>	
 	</include>
 	<include name="OpenCaseAnimation">
@@ -4841,7 +4844,8 @@
 						<bordersize>8</bordersize>
 						<texture background="true">$VAR[GlobalCaseVar,cdart/default/,]</texture>
 					</control>
-					</control>
+					</control>	
+	                <include>menuposter</include>	
 		</control>
 					</focusedlayout>
 					<content target="video" sortorder="$PARAM[sortorder]" sortby="$PARAM[sort]" limit="25">$PARAM[content]</content>
@@ -5280,7 +5284,8 @@
 						<bordersize>8</bordersize>
 						<texture background="true">$VAR[GlobalCaseVar,cdart/default/,]</texture>
 					</control>
-					</control>
+					</control>	
+	                <include>menuposter</include>	
 		</control>
 					</focusedlayout>
 					<content target="video" sortorder="$PARAM[sortorder]" sortby="$PARAM[sort]" limit="25">$PARAM[content]</content>
@@ -5655,7 +5660,7 @@
 									</control>
 								</control>
 								<control type="group">
-									<visible>[String.IsEqual(Player.Process(video.source.hdr.type.raw), 1) + String.Contains(Player.Process(amlogic.vs10.mode),Bypass) + !String.Contains(Player.Process(video.source.hdr.type),Vivid)] | [String.Contains(System.KernelVersion,22.0) + String.Contains(Player.Process(amlogic.eoft_gamut),hdr10)] | [String.Contains(System.KernelVersion,libre) + String.Contains(VideoPlayer.HdrType,hdr10)]</visible>
+									<visible>[[String.IsEqual(Player.Process(video.source.hdr.type.raw), 1) + String.Contains(Player.Process(amlogic.vs10.mode),Bypass)] | [String.Contains(System.KernelVersion,22.0) + String.Contains(Player.Process(amlogic.eoft_gamut),hdr10)] | [String.Contains(System.KernelVersion,libre) + String.Contains(VideoPlayer.HdrType,hdr10)]] + !String.Contains(Player.Process(video.source.hdr.type),Vivid)</visible>
 									<top>$PARAM[top]</top>
 									<left>$PARAM[left]</left>
 									<control type="image">
@@ -5665,7 +5670,7 @@
 									</control>
 								</control>
 								<control type="group">
-									<visible>[String.IsEqual(Player.Process(video.source.hdr.type.raw), 2) + String.Contains(Player.Process(amlogic.vs10.mode),Bypass) + !String.Contains(Player.Process(video.source.hdr.type),Vivid)] | [!String.IsEmpty(Window(Home).Property(sidedata.hdr10plus.present)) + String.Contains(Player.Process(amlogic.eoft_gamut),h)] | [String.Contains(System.KernelVersion,libre) + String.Contains(VideoPlayer.HdrType,plus)]</visible>
+									<visible>[[String.IsEqual(Player.Process(video.source.hdr.type.raw), 2) + String.Contains(Player.Process(amlogic.vs10.mode),Bypass)] | [!String.IsEmpty(Window(Home).Property(sidedata.hdr10plus.present)) + String.Contains(Player.Process(amlogic.eoft_gamut),h)] | [String.Contains(System.KernelVersion,libre) + String.Contains(VideoPlayer.HdrType,plus)]] + !String.Contains(Player.Process(video.source.hdr.type),Vivid)</visible>
 									<top>$PARAM[top]</top>
 									<left>$PARAM[left]</left>
 									<control type="image">
@@ -5675,7 +5680,7 @@
 									</control>
 								</control>
 								<control type="group">
-									<visible>[String.IsEqual(Player.Process(video.source.hdr.type.raw), 4) + String.Contains(Player.Process(amlogic.vs10.mode),Bypass) + !String.Contains(Player.Process(video.source.hdr.type),Vivid)] |  [String.Contains(System.KernelVersion,22.0) + String.Contains(Player.Process(amlogic.eoft_gamut),hlg)] | [String.Contains(System.KernelVersion,libre) + String.Contains(VideoPlayer.HdrType,hlg)]</visible>
+									<visible>[[String.IsEqual(Player.Process(video.source.hdr.type.raw), 4) + String.Contains(Player.Process(amlogic.vs10.mode),Bypass)] |  [String.Contains(System.KernelVersion,22.0) + String.Contains(Player.Process(amlogic.eoft_gamut),hlg)] | [String.Contains(System.KernelVersion,libre) + String.Contains(VideoPlayer.HdrType,hlg)]] + !String.Contains(Player.Process(video.source.hdr.type),Vivid)</visible>
 									<top>$PARAM[top]</top>
 									<left>$PARAM[left]</left>
 									<control type="image">
@@ -5715,7 +5720,7 @@
 									</control>
 								</control-->
 								<control type="group">
-									<visible>[String.IsEqual(Player.Process(video.source.hdr.type.raw), 3) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision) + !String.Contains(Player.Process(video.source.hdr.type),Vivid)] |  [String.Contains(System.KernelVersion,22.0) + String.Contains(Player.Process(amlogic.eoft_gamut),DV)] | [String.Contains(System.KernelVersion,libre) + String.Contains(VideoPlayer.HdrType,vision)]</visible>
+									<visible>[[String.IsEqual(Player.Process(video.source.hdr.type.raw), 3) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)] |  [String.Contains(System.KernelVersion,22.0) + String.Contains(Player.Process(amlogic.eoft_gamut),DV)] | [String.Contains(System.KernelVersion,libre) + String.Contains(VideoPlayer.HdrType,vision)]] + !String.Contains(Player.Process(video.source.hdr.type),Vivid)</visible>
 									<top>$PARAM[top]</top>
 									<left>$PARAM[left]</left>
 									<control type="image">
@@ -6865,7 +6870,7 @@
 				<top>405</top>
 				<width>1125</width>
 				<height>140</height>
-				<texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
+				<texture border="16" colordiffuse="$VAR[infotranssel]">common/dialog.png</texture>
 			</control>
 			<control type="label">
 				<description>Dolby Vision</description>
@@ -6983,7 +6988,7 @@
 				<top>415</top>
 				<width>335</width>
 				<height>30</height>
-				<label>$VAR[DVProfileExtVar][COLOR lightgreen]  $VAR[DVELVar][/COLOR] $VAR[DVSourceELVar]</label>
+				<label>$VAR[DVProfileExtVar][COLOR lightgreen]  $VAR[DVELVar][/COLOR]</label>
 				<align>right</align>
 				<aligny>center</aligny>
 				<font>font10</font>
@@ -7130,7 +7135,7 @@
 				<top>405</top>
 				<width>745</width>
 				<height>140</height>
-				<texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
+				<texture border="16" colordiffuse="$VAR[infotranssel]">common/dialog.png</texture>
 			</control>
 			<control type="label">
 				<description>HDR</description>
@@ -7241,7 +7246,7 @@
 				<top>505</top>
 				<width>248</width>
 				<height>30</height>
-				<label>EOTF & Gamut:</label>
+				<label>EOTF &amp; Gamut:</label>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>font10</font>
@@ -7360,7 +7365,7 @@
 				<top>0</top>
 				<width>1920</width>
 				<height>425</height>
-				<texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
+				<texture border="16" colordiffuse="$VAR[infotranssel]">common/dialog.png</texture>
 			</control>
 			<control type="image">
 				<left>20</left>
@@ -7561,7 +7566,7 @@
 				<width>675</width>
 				<height>30</height>
 				<scroll>true</scroll>
-				<label>非直通$INFO[Player.Process(audiochannelssink),-]</label>
+				<label>非直通$INFO[Player.Process(audiochannelssink),-]$VAR[HadesAudioBitstreamVar, - ,]$VAR[HadesAudioBitstreamHowVar, (,)]</label>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>font10</font>
@@ -7575,7 +7580,7 @@
 				<width>675</width>
 				<height>30</height>
 				<scroll>true</scroll>
-				<label>非源码直通</label>
+				<label>非源码直通$VAR[HadesAudioBitstreamVar, - ,]$VAR[HadesAudioBitstreamHowVar, (,)]</label>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>font10</font>
@@ -7603,7 +7608,7 @@
 				<width>675</width>
 				<height>30</height>
 				<scroll>true</scroll>
-				<label>源码直通</label>
+				<label>源码直通$VAR[HadesAudioBitstreamVar, | ,]</label>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>font10</font>
@@ -7921,7 +7926,7 @@
 				<top>135</top>
 				<width>248</width>
 				<height>30</height>
-				<label>EOTF & 色域:</label>
+				<label>EOTF &amp; 色域:</label>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>font10</font>
@@ -7967,7 +7972,7 @@
 				<top>195</top>
 				<width>248</width>
 				<height>30</height>
-				<label>输入/掉帧/输出帧率:</label>
+				<label>$VAR[outputfpsname]</label>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>font10</font>
@@ -7979,7 +7984,7 @@
 				<width>675</width>
 				<height>30</height>
 				<scroll>true</scroll>
-				<label>$INFO[Skin.String(amlfps)] $INFO[Skin.String(refreshrate),,握手]</label>
+				<label>$VAR[outputfps] $INFO[Skin.String(refreshrate),,握手]</label>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>font10</font>
@@ -7991,7 +7996,7 @@
 				<top>195</top>
 				<width>248</width>
 				<height>30</height>
-				<label>$VAR[dropskip]</label>
+				<label>$VAR[dropskipid]</label>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>font10</font>
@@ -8052,24 +8057,11 @@
 				<top>255</top>
 				<width>248</width>
 				<height>30</height>
-				<label>CPU 频率:</label>
+				<label>CPU型号:</label>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>font10</font>
 				<textcolor>grey2</textcolor>
-			    <visible>String.IsEmpty(Skin.String(cputype))</visible>
-			</control>
-			<control type="label">
-				<left>35</left>
-				<top>255</top>
-				<width>248</width>
-				<height>30</height>
-				<label>CPU型号/频率:</label>
-				<align>left</align>
-				<aligny>center</aligny>
-				<font>font10</font>
-				<textcolor>grey2</textcolor>
-			    <visible>!String.IsEmpty(Skin.String(cputype))</visible>
 			</control>
 			<control type="label">
 				<left>240</left>
@@ -8077,35 +8069,21 @@
 				<width>270</width>
 				<height>30</height>
 				<scroll>true</scroll>
-				<label>$INFO[System.CpuFrequency]</label>
+				<label>$INFO[Skin.String(cputype)]</label>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>font10</font>
 				<textcolor>white</textcolor>
-			    <visible>String.IsEmpty(Skin.String(cputype))</visible>
-			</control>
-			<control type="label">
-				<left>240</left>
-				<top>255</top>
-				<width>270</width>
-				<height>30</height>
-				<scroll>true</scroll>
-				<label>$INFO[Skin.String(cputype)] | $INFO[System.CpuFrequency]</label>
-				<align>left</align>
-				<aligny>center</aligny>
-				<font>font10</font>
-				<textcolor>white</textcolor>
-			    <visible>!String.IsEmpty(Skin.String(cputype))</visible>
 			</control>
 		</control>
 		<control type="group">
-			<animation effect="slide" start="0,0" end="0,35" time="0" condition="String.Contains(System.KernelVersion,hades)">Conditional</animation>	
+			<animation effect="slide" start="0,0" end="0,35" time="0" condition="String.Contains(System.KernelVersion,hades) | !String.Contains(System.KernelVersion,libre)">Conditional</animation>	
 			<control type="label">
 				<left>35</left>
 				<top>290</top>
 				<width>248</width>
 				<height>30</height>
-				<label>$VAR[cputempname]</label>
+				<label>CPU负载/频率/温度:</label>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>font10</font>
@@ -8114,17 +8092,17 @@
 			<control type="label">
 				<left>240</left>
 				<top>290</top>
-				<width>675</width>
+				<width>280</width>
 				<height>30</height>
 				<scroll>true</scroll>
 				<label>$VAR[cputemp]</label>
 				<align>left</align>
 				<aligny>center</aligny>
-				<font>font10</font>
+				<font>arial10</font>
 				<textcolor>white</textcolor>
 			</control>
 		</control>
-		<control type="group">
+		<!--control type="group">
 				<visible>!String.Contains(System.KernelVersion,libre) + !String.Contains(Skin.String(BuildDate),libre)</visible>
 			<control type="label">
 				<description>CPU</description>
@@ -8166,34 +8144,32 @@
 				<textcolor>white</textcolor>
 				<visible>String.IsEmpty(System.CpuAltUsage)</visible>
 			</control>
-		</control>
+		</control-->
 		<control type="group">
-			<animation effect="slide" start="0,0" end="0,-35" time="0" condition="String.Contains(System.KernelVersion,hades)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="0,-35" time="0" condition="String.Contains(System.KernelVersion,hades) | !String.Contains(System.KernelVersion,libre)">Conditional</animation>
 			<control type="label">
 				<description>CPU</description>
 				<left>35</left>
 				<top>325</top>
 				<width>248</width>
 				<height>30</height>
-				<label>渲染引擎/负载:</label>
+				<label>GPU负载/单帧/余量:</label>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>font10</font>
 				<textcolor>grey2</textcolor>
-				<visible>String.Contains(System.KernelVersion,libre) | String.Contains(Skin.String(BuildDate),libre)</visible>
 			</control>
 			<control type="label">
 				<left>240</left>
 				<top>325</top>
-				<width>270</width>
+				<width>300</width>
 				<height>30</height>
 				<scroll>true</scroll>
-				<label>$INFO[Window(playerprocessinfo).Property(DV.Engine),, | ]$INFO[Window(playerprocessinfo).Property(DV.GPURender)]$INFO[Window(Home).Property(hades.sys.gpu),, %]$INFO[Window(Home).Property(hades.sys.gputemp), · ,]</label>
+				<label>$VAR[gpuheadroom]</label>
 				<align>left</align>
 				<aligny>center</aligny>
-				<font>font10</font>
+				<font>arial10</font>
 				<textcolor>white</textcolor>
-				<visible>String.Contains(System.KernelVersion,libre) | String.Contains(Skin.String(BuildDate),libre)</visible>
 			</control>
 			</control>
 			<control type="progress">
@@ -8236,7 +8212,7 @@
 				<aligny>center</aligny>
 				<font>font12_title</font>
 				<textcolor>blue</textcolor>
-				<visible>!String.Contains(System.KernelVersion,libre) | String.Contains(System.KernelVersion,hades) | String.IsEmpty(Window(playerprocessinfo).Property(DV.Mode))</visible>
+				<visible>String.IsEmpty(Window(playerprocessinfo).Property(DV.Mode)) + String.IsEmpty(Window(Home).Property(hades.out.signal))</visible>
 			</control>
 			<control type="label">
 				<description>Header</description>
@@ -8249,7 +8225,7 @@
 				<aligny>center</aligny>
 				<font>font12_title</font>
 				<textcolor>blue</textcolor>
-				<visible>String.Contains(System.KernelVersion,libre) + !String.Contains(System.KernelVersion,hades) + !String.IsEmpty(Window(playerprocessinfo).Property(DV.Mode))</visible>
+				<visible>!String.IsEmpty(Window(playerprocessinfo).Property(DV.Mode)) | !String.IsEmpty(Window(Home).Property(hades.out.signal))</visible>
 			</control>
 			<include content="videoosd">
 				<param name="top">60</param>
@@ -8284,6 +8260,15 @@
 				<visible>String.Contains(Skin.String(BuildDate),No)</visible>
 			</control>
 			<control type="image">
+				<left>280</left>
+				<top>77</top>
+				<width>96</width>
+				<height>54</height>
+				<aspectratio>keep</aspectratio>
+				<texture>$VAR[playfanartvar]</texture>
+				<animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>	
+			</control>
+			<control type="image">
 				<left>130</left>
 				<top>20</top>
 				<width>auto</width>
@@ -8298,6 +8283,16 @@
 				<height>200</height>
 				<aspectratio>keep</aspectratio>
 				<texture>$VAR[AudioChannelsVar,flagging/channels/,.png]</texture>	
+			</control>
+			<control type="label">
+				<left>213</left>
+				<top>78</top>
+				<width>230</width>
+				<height>30</height>
+				<label>[COLOR ff00FF00]$VAR[hdmidevicevar][/COLOR]</label>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>font6</font>	
 			</control>
 			<control type="label">
 				<left>35</left>

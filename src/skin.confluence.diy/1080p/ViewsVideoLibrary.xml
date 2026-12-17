@@ -232,7 +232,7 @@
 				<scrolltime>200</scrolltime>
 				<preloaditems>2</preloaditems>
 				 <scrollout>false</scrollout>
-				<itemlayout condition="!Container.Content(episodes) | [Window.IsVisible(Favouritesbrowser) + !Skin.HasSetting(postHorizontal)]" height="328" width="230">
+				<itemlayout condition="!Container.Content(episodes) | [Window.IsVisible(Favouritesbrowser) + Skin.HasSetting(postHorizontal)]" height="328" width="230">
 					<control type="group">
 					<left>20</left>
 					<top>-10</top>
@@ -400,7 +400,7 @@
                      </control>		
 					  </control>
 				</itemlayout>
-				<focusedlayout condition="!Container.Content(episodes) | [Window.IsVisible(Favouritesbrowser) + !Skin.HasSetting(postHorizontal)]" height="328" width="230">
+				<focusedlayout condition="!Container.Content(episodes) | [Window.IsVisible(Favouritesbrowser) + Skin.HasSetting(postHorizontal)]" height="328" width="230">
 					<control type="group">
 					<left>20</left>
 					<top>-10</top>

@@ -62,7 +62,7 @@ kodi-repo/
 | `plugin.video.juku-linux-x64` | 0.81.12 | 巨库 · Linux x86_64（自带 `daemon-linux-amd64`，致谢云佬） |
 | `plugin.video.juku-windows-x64` | 0.81.4 | 巨库 · Windows x86_64（自带 `daemon-windows-amd64.exe`，致谢云佬） |
 | `plugin.video.juku-android` | 0.79.1 | 巨库 · Android arm64/armv7（`.so`，非 Android 设备不要装，致谢云佬） |
-| `skin.confluence.diy` | 2026.10.2.2 | Confluence 影院版皮肤（28 MB，带 Textures.xbt） |
+| `skin.confluence.diy` | 2026.12.1.4 | Confluence 影院版皮肤（43 MB，带 Textures.xbt） |
 | `script.skinvariables` | 2.2.8 | Skin Variables 皮肤变量工具（依赖 `script.module.jurialmunkey`、`script.module.infotagger`） |
 | `script.arctic.installer` | 3.7.5 | LE 用的导火线 3 一键安装皮肤（内置离线包，致谢繁华大佬） |
 | `script.hdmi.frl` | 3.3.0 | HDMI + DP Link 链路检测（读 TMDS / FRL1-6 / DP 速率，仅 Linux，致谢耶罗大佬） |

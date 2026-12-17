@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<variable name="HadesAudioBitstreamHowVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),truehd) + String.StartsWith(VideoPlayer.AudioCodec,truehd)">源码直通</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),eac3) + String.StartsWith(VideoPlayer.AudioCodec,eac3)">源码直通</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),ac3) + String.IsEqual(VideoPlayer.AudioCodec,ac3)">源码直通</value>
+		<value condition="String.StartsWith(Window(Home).Property(hades.audio.format),dts) + String.StartsWith(VideoPlayer.AudioCodec,dts)">源码直通</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),mlp) + String.IsEqual(VideoPlayer.AudioCodec,mlp)">源码直通</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),ac3) | String.IsEqual(Window(Home).Property(hades.audio.format),eac3)">转码</value>
+	</variable>
+	<variable name="HadesAudioBitstreamVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),truehd) + String.IsEqual(VideoPlayer.AudioCodec,truehd_atmos)">TrueHD Atmos</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),truehd)">Dolby TrueHD</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),eac3) + String.IsEqual(VideoPlayer.AudioCodec,eac3_ddp_atmos)">DD+ Atmos</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),eac3)">Dolby Digital+</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),ac3)">Dolby Digital</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),dtshd_ma) + String.StartsWith(VideoPlayer.AudioCodec,dtshd_ma_x)">DTS:X</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),dtshd_ma)">DTS-HD MA</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),dtshd)">DTS-HD</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),dts)">DTS</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),mlp)">MLP</value>
+		<value>$INFO[Window(Home).Property(hades.audio.format)]</value>
+	</variable>
+	<variable name="HadesAudioCodecVar">
+		<value condition="Window.IsActive(fullscreenvideo)">$MAP[HadesAltAudioMap, VideoPlayer.AudioCodec]</value>
+		<value condition="Window.IsActive(visualisation)">$MAP[HadesAltAudioMap, MusicPlayer.Codec]</value>
+		<value>$MAP[HadesAltAudioMap, ListItem.AudioCodec]</value>
+	</variable>
+	<variable name="HadesAudioObjectsVar">
+		<value>$INFO[Player.Process(audiobedlayout),声床 , + ]$INFO[Player.Process(audio.object.count),, 音频对象]</value>
+	</variable>
+	<variable name="HadesAudioOutVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),none)">无音频输出</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),syncdisplay)">PCM，已解码 ($LOCALIZE[13510]: $LOCALIZE[305])</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm)">PCM，已解码</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),bitstream)">$VAR[HadesAudioBitstreamVar]$VAR[HadesAudioBitstreamHowVar, (,)]</value>
+		<value>未知</value>
+	</variable>
+	<variable name="HadesAudioSignalVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),bitstream)">IEC 61937 · $INFO[Window(Home).Property(hades.audio.channels)] × $INFO[Window(Home).Property(hades.audio.rate),, kHz]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.bits),float)">PCM · $INFO[Window(Home).Property(hades.audio.channels)] × $INFO[Window(Home).Property(hades.audio.rate),, kHz] · 浮点</value>
+		<value>PCM · $INFO[Window(Home).Property(hades.audio.channels)] × $INFO[Window(Home).Property(hades.audio.rate),, kHz]$INFO[Window(Home).Property(hades.audio.bits), · , bits]</value>
+	</variable>
+	<variable name="HadesDVAheadVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.ahead),yes)">$LOCALIZE[107]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.ahead),no)">$LOCALIZE[106]</value>
+	</variable>
+	<variable name="HadesDVCmSentVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),2)">v2.9（电视采用显示管理 2）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),3)">v2.9（电视采用显示管理 3）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v29)">v2.9（其 v4.0 部分无法承载）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v40added)">v2.9 + 已添加 v4.0（设置项）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v40auto)">v2.9 + 已添加 v4.0（自动：母版亮度高于电视）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v40auto2)">v2.9 + 已添加 v4.0（自动 2：视频中无调整项）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v29set)">v2.9（设置项）</value>
+	</variable>
+	<variable name="HadesDVDisplayVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),standard)">杜比视界标准（电视主导）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),legacy)">杜比视界标准，传统信号（HDMI 1.4b）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),invalid)">杜比视界，数据无效</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),lowlatency)">杜比视界（无标准模式）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),none)">无杜比视界</value>
+	</variable>
+	<variable name="HadesDVL2Var">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.l2),0)">无</value>
+		<value>$INFO[Window(Home).Property(hades.dv.l2)]$INFO[Window(Home).Property(hades.dv.l2targets),: , nits]</value>
+	</variable>
+	<variable name="HadesDVLayersShortVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.layers),FELGAP)">BL (FEL 重新同步)</value>
+		<value>$VAR[HadesDVLayersVar]</value>
+	</variable>
+	<variable name="HadesDVLayersVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.layers),FEL)">BL + EL (FEL)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.layers),FELGAP)">BL (FEL: 增强层重新同步)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.layers),MEL)">BL + EL (MEL)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.layers),MELSKIP)">BL + EL (MEL, 未解码)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.layers),BL)">BL</value>
+	</variable>
+	<variable name="HadesDVNotSentVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.notsent),none)">无</value>
+		<value>$INFO[Window(Home).Property(hades.dv.notsent)]</value>
+	</variable>
+	<variable name="HadesDVOutputVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.state),native)">原生杜比视界（电视主导）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.state),hdr10) + String.IsEqual(Window(Home).Property(hades.dv.hdr10plus),yes)">杜比视界重建，以 HDR10+ 发送（元数据由 Hades 测量）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.state),hdr10)">杜比视界重建，以 HDR10 发送</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.state),sdr)">杜比视界重建，映射为 SDR</value>
+		<value>普通（无杜比视界）</value>
+	</variable>
+	<variable name="HadesDVPathVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.path),direct)">直接</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.path),composed)">合成</value>
+	</variable>
+	<variable name="HadesDVReasonVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),settings)">在设置中已关闭</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),choice)">此视频已选择其他输出</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),dualhdr)">已优先选择其自身 HDR10+ 而非杜比视界</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),failed)">失败；已用后续视频重试</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),edid)">EDID 不可读；已用下一个视频重试</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),display)">此电视输入无杜比视界标准</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lloff)">仅杜比视界低延迟，已在设置中关闭</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lldriver)">输出驱动无法发送杜比视界低延迟</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),hdmi14bdriver)">驱动无法发送 HDMI 1.4b 信令</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),legacy)">旧版杜比视界信令（HDMI 1.4b），未发送</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),invalid)">电视的杜比视界数据无效</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),output)">视频输出不支持</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),range)">电视无法选择 RGB 范围（NVIDIA）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),mode)">输出模式并非 24–60 Hz 下的 3840×2160</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),refresh)">刷新率固定在 24–60 Hz 之外</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),rate)">显示器仅在 2160p 下最高支持 30 Hz</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),view)">画面设置（缩放、拉伸或位移）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),sdrbase)">SDR 基础层（BT.1886）无法按 ETSI GS CCM 001 规定合成</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),hlgbase)">HLG 基础层无法合成：其 RPU 声明无 PQ 画面</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),converter)">电视连接的是 DisplayPort 输出或转换器</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),sink)">电视以 DVI 方式驱动（无 HDMI 信息帧）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),frl)">HDMI 链路运行于 FRL 模式；该模式需要 TMDS</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),link)">链路无法以 8 位 RGB 承载此模式</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),driveredid)">显卡驱动拒绝此电视的杜比视界数据块</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),refused)">被驱动拒绝（见内核日志）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),nomode)">此输出在 24–60 Hz 下无 3840×2160 模式</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),noratemode)">此输出在此刷新率下无 3840×2160 模式</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),capture)">驱动缺少杜比视界所需的某项功能（见日志）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),vaapioff)">VAAPI 已在设置中关闭</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),vaapicodec)">VAAPI 已在设置中对此编解码器关闭</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),software)">由处理器解码（VAAPI 无法解码）</value>
+		<value>此视频不可用</value>
+	</variable>
+	<variable name="HadesDVTransportVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency)">低延迟，由 LibreELEC Hades 映射至显示器（YCbCr 4:2:2，12 位）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),source) + String.IsEqual(Window(Home).Property(hades.dv.signal),ipt)">按授权播放器发送（IPT）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),source) + String.IsEqual(Window(Home).Property(hades.dv.signal),ictcp)">按合成结果 (ICtCp)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),source)">按合成结果 (YCbCr)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),fallback) + String.IsEqual(Window(Home).Property(hades.dv.composer),reshaping)">已转换为 BT.2020 (libplacebo 重塑)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),fallback)">已转换为 BT.2020 (此视频无法实现)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),bt2020) + String.IsEqual(Window(Home).Property(hades.dv.composer),reshaping)">已转换为 BT.2020 (libplacebo 重塑)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),bt2020)">已转换为 BT.2020</value>
+	</variable>
+	<variable name="HadesInfoDVMenusVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),dv)">是：画面模式无变化</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),own)">保留此视频的格式</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdr)">未使用（原因见 kodi.log）</value>
+	</variable>
+	<variable name="HadesInfoDVStepVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.step)) + !String.IsEmpty(Window(Home).Property(hades.dv.guistep))">等级 $INFO[Window(Home).Property(hades.dv.step)] · $INFO[Window(Home).Property(hades.dv.guistep)] 含增强层</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.step),0) + !String.IsEmpty(Window(Home).Property(hades.dv.guiround))">无（忠实还原） · 不含增强层</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.step)) + !String.IsEmpty(Window(Home).Property(hades.dv.guiround))">等级 $INFO[Window(Home).Property(hades.dv.step)] · 不含增强层</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.step),0)">无（忠实还原）</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.step))">等级 $INFO[Window(Home).Property(hades.dv.step)]</value>
+	</variable>
+	<variable name="HadesInfoSampleVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.srcbits))">$INFO[Window(Home).Property(hades.audio.srcbits),, bits]$INFO[Window(Home).Property(hades.audio.srcrate), · , Hz]</value>
+		<value>$INFO[Window(Home).Property(hades.audio.srcrate),, Hz]</value>
+	</variable>
+	<variable name="HadesOutAdaptVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.adapt),brighter)">是：视频比显示器更亮$INFO[Window(Home).Property(hades.out.adaptpeaks), (, nits)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.adapt),always)">是：始终（设置项）$INFO[Window(Home).Property(hades.out.adaptpeaks), (, nits)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.adapt),notbrighter)">否：视频不比显示器更亮</value>
+		<value>否（原因见 kodi.log）</value>
+	</variable>
+	<variable name="HadesOutCllVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.cll),none)">未提供</value>
+		<value>$INFO[Window(Home).Property(hades.out.cll),, nits]</value>
+	</variable>
+	<variable name="HadesOutColorspaceVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),Default)">默认（按模式决定）</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_RGB)">BT.2020 RGB</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_YCC)">BT.2020 YCbCr</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),DCI-P3_RGB_D65)">P3-D65 RGB</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.colorspace))">$INFO[Window(Home).Property(hades.out.colorspace)]</value>
+		<value>未知</value>
+	</variable>
+	<variable name="HadesOutDepthVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),dv)">8 位：杜比视界将其 12 位承载其中</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),link) + String.IsEqual(Window(Home).Property(hades.out.depthwhy),setting)">$INFO[Window(Home).Property(hades.out.depth)] bits, $INFO[Window(Home).Property(hades.out.linkformat)] (系统→显示中设置的 8 位 RGB)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),link) + String.IsEqual(Window(Home).Property(hades.out.depthwhy),link)">$INFO[Window(Home).Property(hades.out.depth)] bits, $INFO[Window(Home).Property(hades.out.linkformat)] (链路无法承载更多)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),link)">$INFO[Window(Home).Property(hades.out.depth)] bits, $INFO[Window(Home).Property(hades.out.linkformat)] (按驱动所述)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),reported)">$INFO[Window(Home).Property(hades.out.depth)] bits (按驱动所述)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),fixed)">$INFO[Window(Home).Property(hades.out.depth)] bits (固定)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),upto)">最高 $INFO[Window(Home).Property(hades.out.depth)] bits; 由驱动选择</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),driver)">由驱动选择</value>
+		<value>未知</value>
+	</variable>
+	<variable name="HadesOutDisplayVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.display))">$INFO[Window(Home).Property(hades.out.display)]</value>
+		<value>未知</value>
+	</variable>
+	<variable name="HadesOutFbVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.plane),video)">视频位于独立图层</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.fbdepth),16f)">RGB 16 位浮点$INFO[Window(Home).Property(hades.out.fbformat), (,)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.fbdepth))">RGB $INFO[Window(Home).Property(hades.out.fbdepth)] bits$INFO[Window(Home).Property(hades.out.fbformat), (,)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.fbformat))">$INFO[Window(Home).Property(hades.out.fbformat)]</value>
+		<value>未知</value>
+	</variable>
+	<variable name="HadesOutHdr10PlusCurveVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.hdr10plus.anchors),0)">无</value>
+		<value>$INFO[Window(Home).Property(hades.out.hdr10plus.anchors)] 锚点</value>
+	</variable>
+	<variable name="HadesOutHdr10PlusTargetVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.hdr10plus.target),0)">未提供</value>
+		<value>$INFO[Window(Home).Property(hades.out.hdr10plus.target),, nits]</value>
+	</variable>
+	<variable name="HadesOutMasteringVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.mastering))">$INFO[Window(Home).Property(hades.out.mastering),, nits]</value>
+		<value>未提供</value>
+	</variable>
+	<variable name="HadesOutPrimariesVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.primaries),p3)">P3-D65</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.primaries),bt2020)">BT.2020</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.primaries),bt709)">BT.709</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.primaries),other)">其他</value>
+		<value>未提供</value>
+	</variable>
+	<variable name="HadesOutSignalVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),dv)">原生杜比视界(电视主导)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),hdr10plus)">HDR10+(PQ)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),pq)">HDR10(PQ)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),hlg)">HLG</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),hdrgamma)">HDR(gamma)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr)">SDR</value>
+		<value>未知</value>
+	</variable>
+	<variable name="HadesPlayerInfoSubVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.path))">$INFO[Window(Home).Property(hades.out.mode),, · ]$VAR[HadesAudioOutVar]</value>
+		<value>$INFO[Window(Home).Property(hades.out.mode)]</value>
+	</variable>
+	<variable name="HadesSourceFormatVar">
+		<value condition="String.IsEqual(VideoPlayer.HdrType,hdr10) + String.IsEqual(Window(Home).Property(hades.video.hdr10plus),yes)">HDR10+</value>
+		<value condition="!String.IsEmpty(VideoPlayer.HdrType)">$MAP[HadesHdrMap, VideoPlayer.HdrType]</value>
+		<value>SDR</value>
+	</variable>
+	<variable name="HadesSubtitleCodecVar">
+		<value condition="Window.IsActive(fullscreenvideo)">$MAP[HadesCodecMap, VideoPlayer.SubtitleCodec]</value>
+	</variable>
+	<variable name="HadesSysGpuVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.gpu))">$INFO[Window(Home).Property(hades.sys.gpu),,%]$INFO[Window(Home).Property(hades.sys.gputemp), · ,]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.gputemp))">用途未知 · $INFO[Window(Home).Property(hades.sys.gputemp)]</value>
+		<value>未知</value>
+	</variable>
+	<variable name="HadesVideoCodecVar">
+		<value condition="Window.IsActive(fullscreenvideo)">$MAP[HadesCodecMap, VideoPlayer.VideoCodec]</value>
+		<value>$MAP[HadesCodecMap, ListItem.VideoCodec]</value>
+	</variable>
+	<variable name="HadesVideoHWDecoderVar">
+		<value condition="Player.Process(videohwdecoder)">HW</value>
+		<value>SW</value>
+	</variable>
+	<map name="HadesAltAudioMap" ref="HadesCodecMap">
+		<entry key="dtshd_ma_x">DTS-HD MA / DTS:X</entry>
+		<entry key="dtshd_ma_x_imax">DTS-HD MA / DTS:X IMAX</entry>
+		<entry key="eac3_ddp_atmos">Dolby Digital+ / Atmos</entry>
+		<entry key="truehd_atmos">Dolby TrueHD / Atmos</entry>
+	</map>
+	<map name="HadesCodecMap">
+		<entry key="aac">AAC</entry>
+		<entry key="aac_lc">AAC-LC</entry>
+		<entry key="aac_ssr">AAC-SSR</entry>
+		<entry key="aac_ltp">AAC-LTP</entry>
+		<entry key="he_aac_v2">HE-AACv2</entry>
+		<entry key="he_aac">HE-AAC</entry>
+		<entry key="aac_latm">AAC</entry>
+		<entry key="ac3">Dolby Digital</entry>
+		<entry key="aif">AIFF</entry>
+		<entry key="aifc">AIFF</entry>
+		<entry key="aiff">AIFF</entry>
+		<entry key="alac">ALAC</entry>
+		<entry key="ape">APE</entry>
+		<entry key="avc">AVC</entry>
+		<entry key="cdda">CDDA</entry>
+		<entry key="dolbydigital">Dolby Digital</entry>
+		<entry key="dts">DTS</entry>
+		<entry key="dtshd_hra">DTS-HD HRA</entry>
+		<entry key="dtshd_ma">DTS-HD MA</entry>
+		<entry key="dtsma">DTS-HD MA</entry>
+		<entry key="dtshd_ma_x">DTS-HD MA [COLOR 60FFFFFF]•[/COLOR] DTS:X</entry>
+		<entry key="dtshd_ma_x_imax">DTS-HD MA [COLOR 60FFFFFF]•[/COLOR] DTS:X IMAX</entry>
+		<entry key="eac3">Dolby Digital+</entry>
+		<entry key="eac3_ddp_atmos">Dolby Digital+ [COLOR 60FFFFFF]•[/COLOR] Atmos</entry>
+		<entry key="flac">FLAC</entry>
+		<entry key="mp1">MP1</entry>
+		<entry key="mp2">MP2</entry>
+		<entry key="mp3">MP3</entry>
+		<entry key="mp3float">MP3</entry>
+		<entry key="ogg">OGG</entry>
+		<entry key="opus">OPUS</entry>
+		<entry key="pcm">PCM</entry>
+		<entry key="pcm_bluray">PCM</entry>
+		<entry key="pcm_s16le">PCM</entry>
+		<entry key="pcm_s24le">PCM</entry>
+		<entry key="truehd">TrueHD</entry>
+		<entry key="truehd_atmos">TrueHD [COLOR 60FFFFFF]•[/COLOR] Atmos</entry>
+		<entry key="vorbis">Vorbis</entry>
+		<entry key="wav">WAV</entry>
+		<entry key="wavpack">WAVP</entry>
+		<entry key="wmapro">WMA-PRO</entry>
+		<entry key="wmav2">WMA</entry>
+		<entry key="av1">AV1</entry>
+		<entry key="avc1">AVC1</entry>
+		<entry key="div3">DivX</entry>
+		<entry key="divx">DivX</entry>
+		<entry key="dx50">DivX</entry>
+		<entry key="flv">FLV</entry>
+		<entry key="h264">H.264</entry>
+		<entry key="hev1">H.265</entry>
+		<entry key="hevc">H.265</entry>
+		<entry key="hvc1">H.265</entry>
+		<entry key="mpeg1">MPEG-1</entry>
+		<entry key="mpeg2">MPEG-2</entry>
+		<entry key="mpeg2video">MPEG-2</entry>
+		<entry key="mp4v">MPEG-4</entry>
+		<entry key="mpeg4">MPEG-4</entry>
+		<entry key="theora">Theora</entry>
+		<entry key="vc1">VC-1</entry>
+		<entry key="vc-1">VC-1</entry>
+		<entry key="vp8">VP8</entry>
+		<entry key="vp9">VP9</entry>
+		<entry key="wmv">WMV</entry>
+		<entry key="wmv3">WMV</entry>
+		<entry key="wvc1">VC-1</entry>
+		<entry key="xvid">XviD</entry>
+		<entry key="ass">ASS</entry>
+		<entry key="dvb_subtitle">DVB-SUB</entry>
+		<entry key="dvb_teletext">DVB-Text</entry>
+		<entry key="dvd_subtitle">VobSub</entry>
+		<entry key="hdmv_pgs_subtitle">PGS</entry>
+		<entry key="microdvd">MicroDVD</entry>
+		<entry key="mov_text">Timed Text</entry>
+		<entry key="mpl2">MPL2</entry>
+		<entry key="realtext">RealText</entry>
+		<entry key="sami">SAMI</entry>
+		<entry key="srt">SubRip</entry>
+		<entry key="ssa">SSA</entry>
+		<entry key="subrip">Subrip</entry>
+		<entry key="text">Text</entry>
+		<entry key="ttml">TTML</entry>
+		<entry key="vplayer">VPlayer</entry>
+		<entry key="webvtt">WebVTT</entry>
+		<entry key="xsub">XSUB</entry>
+	</map>
+	<map name="HadesHdrMap">
+		<entry key="dolbyvision">Dolby Vision</entry>
+		<entry key="hdr10plus">HDR10+</entry>
+		<entry key="hdr10">HDR10</entry>
+		<entry key="hlg">HLG</entry>
+	</map>
+	<include name="HadesInfoHeading">
+		<param name="label" />
+		<param name="visible">true</param>
+		<param name="top">0</param>
+		<definition>
+			<control type="group">
+				<top>$PARAM[top]</top>
+				<width>590</width>
+				<height>46</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="label">
+					<left>0</left>
+					<top>4</top>
+					<width>590</width>
+					<height>34</height>
+					<aligny>center</aligny>
+					<font>font25_title</font>
+					<textcolor>FF12A0C7</textcolor>
+					<shadowcolor>FF000000</shadowcolor>
+					<label>[UPPERCASE]$PARAM[label][/UPPERCASE]</label>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>40</top>
+					<width>590</width>
+					<height>1</height>
+					<texture colordiffuse="40FFFFFF">special://xbmc/system/hades/colors-white.png</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="HadesInfoNote">
+		<param name="label" />
+		<param name="visible">true</param>
+		<definition>
+			<control type="label">
+				<width>590</width>
+				<height>30</height>
+				<aligny>center</aligny>
+				<font>font12</font>
+				<textcolor>FFA0A0A0</textcolor>
+				<shadowcolor>FF000000</shadowcolor>
+				<label>$PARAM[label]</label>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="HadesInfoRow">
+		<param name="name" />
+		<param name="value" />
+		<param name="visible">true</param>
+		<param name="font">font12</param>
+		<definition>
+			<control type="group">
+				<width>590</width>
+				<height>30</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="label">
+					<left>0</left>
+					<top>0</top>
+					<width>250</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>font10</font>
+					<textcolor>FFA0A0A0</textcolor>
+					<shadowcolor>FF000000</shadowcolor>
+					<label>$PARAM[name]</label>
+				</control>
+				<control type="label">
+					<left>250</left>
+					<top>0</top>
+					<width>340</width>
+					<height>30</height>
+					<align>right</align>
+					<aligny>center</aligny>
+					<font>$PARAM[font]</font>
+					<textcolor>FFF0F0F0</textcolor>
+					<shadowcolor>FF000000</shadowcolor>
+					<label>$PARAM[value]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="HadesInfoRowWide">
+		<param name="name" />
+		<param name="value" />
+		<param name="visible">true</param>
+		<definition>
+			<control type="group">
+				<width>590</width>
+				<height>58</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="label">
+					<left>0</left>
+					<top>0</top>
+					<width>590</width>
+					<height>28</height>
+					<aligny>center</aligny>
+					<font>font10</font>
+					<textcolor>FFA0A0A0</textcolor>
+					<shadowcolor>FF000000</shadowcolor>
+					<label>$PARAM[name]</label>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>26</top>
+					<width>590</width>
+					<height>30</height>
+					<align>right</align>
+					<aligny>center</aligny>
+					<font>font12</font>
+					<textcolor>FFF0F0F0</textcolor>
+					<shadowcolor>FF000000</shadowcolor>
+					<label>$PARAM[value]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+</includes>

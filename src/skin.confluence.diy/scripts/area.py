@@ -1,5 +1,18 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 """
 KODI皮肤脚本：rating.py - 国家区域筛选+idFile ar后缀管理（含all/qt专属逻辑）
 核心功能：

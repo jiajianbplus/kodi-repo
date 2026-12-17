@@ -8,7 +8,7 @@
 	<onunload>ClearProperty(optionsdialog_content,Home)</onunload>
 	<coordinates>
 		<left>380</left>
-		<top>210</top>
+		<top>160</top>
 	</coordinates>
 	<controls>
 		<control type="group" id="11000">
@@ -17,7 +17,7 @@
 			<animation effect="fade" time="150">VisibleChange</animation>
 			<include content="DialogBackgroundCommons">
 				<param name="DialogBackgroundWidth" value="1200" />
-				<param name="DialogBackgroundHeight" value="450" />
+				<param name="DialogBackgroundHeight" value="670" />
 				<param name="DialogHeaderWidth" value="1160" />
 				<param name="DialogHeaderLabel" value="$INFO[Window(home).Property(optionsdialog_header)]" />
 				<param name="DialogHeaderId" value="1" />
@@ -30,7 +30,7 @@
 				<left>53</left>
 				<top>105</top>
 				<width>1095</width>
-				<height>270</height>
+				<height>525</height>
 				<itemgap>6</itemgap>
 				<onleft>11100</onleft>
 				<onright>11100</onright>
@@ -54,6 +54,7 @@
 					<visible>!String.IsEqual(Player.Process(video.source.hdr.type.raw), 2)</visible>
 					<!--onclick>Close</onclick-->
                     <onclick>Dialog.Close(all)</onclick>
+	                <visible>!String.Contains(System.KernelVersion,libre) + !String.Contains(Skin.String(BuildDate),libre)</visible>
 				</control>
 				<control type="button" id="1110201">
 					<height>60</height>
@@ -62,6 +63,7 @@
 					<onclick>Action(vs10.sdr)</onclick>
 					<visible>!String.IsEqual(Player.Process(video.source.hdr.type.raw), 2)</visible>
 					<visible>String.Contains(Player.Process(video.source.hdr.type),HDR10) | String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) | String.Contains(Player.Process(video.source.hdr.type),HLG) | !String.IsEmpty(VideoPlayer.HdrType)</visible>
+	                <visible>!String.Contains(System.KernelVersion,libre) + !String.Contains(Skin.String(BuildDate),libre)</visible>
                     <onclick>Dialog.Close(all)</onclick>
 				</control>
 				<control type="button" id="1110202">
@@ -71,6 +73,7 @@
 					<onclick>Action(vs10.hdr10)</onclick>
 					<visible>!String.IsEqual(Player.Process(video.source.hdr.type.raw), 2)</visible>
 					<visible>String.Contains(Player.Process(video.source.hdr.type),SDR) | String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) | String.Contains(VideoPlayer.HdrType,vision) | String.IsEmpty(VideoPlayer.HdrType)</visible>
+	                <visible>!String.Contains(System.KernelVersion,libre) + !String.Contains(Skin.String(BuildDate),libre)</visible>
                     <onclick>Dialog.Close(all)</onclick>
 				</control>
 				<control type="button" id="1110203">
@@ -80,8 +83,17 @@
 					<onclick>Action(vs10.dv)</onclick>
 					<visible>!String.IsEqual(Player.Process(video.source.hdr.type.raw), 2)</visible>
 					<visible>String.Contains(Player.Process(video.source.hdr.type),SDR) | String.Contains(Player.Process(video.source.hdr.type),HDR10) | String.Contains(Player.Process(video.source.hdr.type),HLG) | String.Contains(VideoPlayer.HdrType,h) | String.IsEmpty(VideoPlayer.HdrType)</visible>
+	                <visible>!String.Contains(System.KernelVersion,libre) + !String.Contains(Skin.String(BuildDate),libre)</visible>
                     <onclick>Dialog.Close(all)</onclick>
 				</control>
+					<control type="button" id="11108">
+					    <height>60</height>
+					    <width>1095</width>
+		                <font>font13</font>
+						<label>播放信息页透明度选择</label>
+						<onclick>Skin.SelectBool(31468, 31390|100transinfo, 31393|90transinfo, 31394|80transinfo, 31395|70transinfo, 31469|60transinfo, 31470|50transinfo)</onclick>
+						<label2>$VAR[infotransnum]</label2>
+					</control>
 				<control type="radiobutton" id="11107">
 					<height>60</height>
 					<width>1095</width>

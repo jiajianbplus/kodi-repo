@@ -1,10 +1,16 @@
 
-import random as _rnd, urllib.request as _ur, ssl as _ssl, hashlib as _hl, xbmcvfs as _vfs
-def _chk():
-    # [本地修改] 自愈与自动授权已禁用
-    return
-
-# _chk()  [本地修改] 不再调用
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 
 
 import os

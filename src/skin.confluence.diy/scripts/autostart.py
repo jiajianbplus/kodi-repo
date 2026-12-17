@@ -1,5 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 import os
 import sys
 import random
@@ -326,15 +339,12 @@ def execute_skin_onload_logic():
                     (not xbmc.getCondVisibility('String.Contains(Skin.String(BuildDate),Skin.String(langversion))') or \
                      xbmc.getCondVisibility('String.IsEmpty(Skin.String(langversion))'))
         if cond_avdv:
-            execute_kodi_builtin("RunScript(special://skin/scripts/avdvplus.py,update)")
+            execute_kodi_builtin("RunScript(special://skin/scripts/avdvplus.py,start)")
             
         # 4. Unconditional Scripts
         execute_kodi_builtin("RunScript(special://skin/scripts/zysort.py)")
         
-        # 5. AlarmClock
-        # [本地修改] 去掉自动跑 skinauto.py（旧 Gitee 授权）
-        # # [影院版] 已移除 skinauto 定时授权校验
-        
+              
         execute_kodi_builtin("RunScript(special://skin/scripts/ethtool.py,start)")
         
         # 6. Conditional Script: localposter.py
@@ -368,9 +378,9 @@ def execute_skin_onload_logic():
             
         execute_kodi_builtin("RunScript(special://skin/scripts/network.py)")
         
-        # 13. [本地修改] 已关闭皮肤自动更新，避免覆盖本地修改
-        # if not xbmc.getCondVisibility('Skin.HasSetting(allowskinupdate)'):
-        #     # [影院版] 已移除 OTA 自动更新
+        # 13. Conditional Script: skinupdate.py
+        if not xbmc.getCondVisibility('Skin.HasSetting(allowskinupdate)'):
+            execute_kodi_builtin("RunScript(special://skin/scripts/skinupdate.py,start)")
             
         execute_kodi_builtin("RunScript(special://skin/scripts/version.py)")
         
@@ -388,16 +398,10 @@ def execute_skin_onload_logic():
         # 16. Conditional Script: startbgm.py
         if not xbmc.getCondVisibility('Skin.HasSetting(bgmoff)'):
             execute_kodi_builtin("RunScript(special://skin/scripts/startbgm.py)")
-            
-        # 17. Conditional AlarmClock: cd2reload
-        cond_cd2 = xbmc.getCondVisibility('Skin.HasSetting(cd2UseCustompath)') and \
-                   (not xbmc.getCondVisibility('String.IsEmpty(Skin.String(cd2Custompath))'))
-        if cond_cd2:
-            execute_kodi_builtin("AlarmClock(cd2reload,ReloadSkin(),00:02,silent)")
-            
+         
         # 18. Conditional Scripts: handon.py & autodns.py
         if not xbmc.getCondVisibility('System.ShowExitButton'):
-            if not xbmc.getCondVisibility('Skin.HasSetting(checkedid)'):
+            if xbmc.getCondVisibility('Skin.HasSetting(checkedid)'):
                 execute_kodi_builtin("RunScript(special://skin/scripts/handon.py)")
             if not xbmc.getCondVisibility('Skin.HasSetting(checkdns)'):
                 execute_kodi_builtin("RunScript(special://skin/scripts/autodns.py)")
@@ -432,7 +436,6 @@ if __name__ == "__main__":
         remove_migu_playlist() 
         
     # 9. 执行皮肤 onload 逻辑转换
-    # 注意：已移除 check_and_run_skinauto() 调用
     execute_skin_onload_logic()
     
     xbmc.log("[Skin Init] Script finished", level=xbmc.LOGINFO)

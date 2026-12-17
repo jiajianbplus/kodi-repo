@@ -39,11 +39,12 @@
 			<onclick>Skin.SetPath(cd2Custompath)</onclick>
 		</control>
 		<control type="button" id="90109">
+		    <textwidth>255</textwidth>
 			<include>ButtonHomeSubCommonValues</include>
-			<label>扫码登录网盘</label>
+			<label>扫码登录/升级CD2</label>
 			<onclick>dialog.close(all,true)</onclick>
-			<onclick condition="System.HasAddon(plugin.clouddrive2) + System.AddonIsEnabled(plugin.clouddrive2)">RunAddon(plugin.clouddrive2)</onclick>
-			<onclick condition="!System.HasAddon(plugin.clouddrive2) | !System.AddonIsEnabled(plugin.clouddrive2)">activatewindowandfocus(systeminfo, 95,0)</onclick>
+			<onclick>RunScript(special://skin/scripts/logincd2.py)</onclick>
+			<visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 		</control>
 		<!--control type="button" id="90107">
 			<include>ButtonHomeSubCommonValues</include>

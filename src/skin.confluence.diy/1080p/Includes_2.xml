@@ -5048,4 +5048,19 @@
 	 <include name="sidebuttonct">
 		<alttexturefocus border="5"colordiffuse="$INFO[Skin.String(customcolor)]">diffuse/banner.png</alttexturefocus>
     </include>
+	 <include name="menuposter">
+        <control type="button">
+            <visible>false</visible>
+			<onfocus condition="!String.IsEmpty(ListItem.Art(poster))">SetProperty(listitem.poster,$INFO[ListItem.Art(poster)],home)</onfocus>
+			<onfocus condition="!String.IsEmpty(ListItem.Art(season.poster))">SetProperty(listitem.poster,$INFO[ListItem.Art(season.poster)],home)</onfocus>
+			<onfocus condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">SetProperty(listitem.poster,$INFO[ListItem.Art(season.poster)],home)</onfocus>
+			<onfocus condition="!String.IsEmpty(ListItem.Label)">SetProperty(menulabel,$INFO[ListItem.Label],home)</onfocus>
+            <onunfocus>ClearProperty(menulabel,home)</onunfocus>
+            <onunfocus>ClearProperty(listitem.poster,home)</onunfocus>
+			<onunfocus condition="!String.IsEmpty(ListItem.Art(poster))">SetProperty(listitem.poster,$INFO[ListItem.Art(poster)],home)</onunfocus>
+			<onunfocus condition="!String.IsEmpty(ListItem.Art(season.poster))">SetProperty(listitem.poster,$INFO[ListItem.Art(season.poster)],home)</onunfocus>
+			<onunfocus condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">SetProperty(listitem.poster,$INFO[ListItem.Art(season.poster)],home)</onunfocus>
+			<onunfocus condition="!String.IsEmpty(ListItem.Label)">SetProperty(menulabel,$INFO[ListItem.Label],home)</onunfocus>
+        </control>		
+    </include>
 </includes>

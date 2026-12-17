@@ -138,8 +138,8 @@
 						<top>21</top>
 						<width>24</width>
 						<height>24</height>
-						<texture colordiffuse="green">overlaywatched.png</texture>
-						<visible>Window.IsVisible(Videos) + !ListItem.IsResumable + [String.Contains(ListItem.Label,{非}) | String.Contains(ListItem.Label,{影}) | String.Contains(ListItem.Label,{剧})]</visible>
+						<texture colordiffuse="green">$VAR[Defs_checkmark]</texture>
+						<visible>Window.IsVisible(Videos)</visible>
 					</control>
 					<control type="image">
 						<left>998</left>
@@ -304,8 +304,8 @@
 						<top>21</top>
 						<width>24</width>
 						<height>24</height>
-						<texture colordiffuse="green">overlaywatched.png</texture>
-						<visible>Window.IsVisible(Videos) + !ListItem.IsResumable + [String.Contains(ListItem.Label,{非}) | String.Contains(ListItem.Label,{影}) | String.Contains(ListItem.Label,{剧})]</visible>
+						<texture colordiffuse="green">$VAR[Defs_checkmark]</texture>
+						<visible>Window.IsVisible(Videos)</visible>
 					</control>
 					<control type="image">
 						<left>998</left>
@@ -1046,8 +1046,8 @@
 						<top>21</top>
 						<width>24</width>
 						<height>24</height>
-						<texture colordiffuse="green">overlaywatched.png</texture>
-						<visible>Window.IsVisible(Videos) + !ListItem.IsResumable + [String.Contains(ListItem.Label,{非}) | String.Contains(ListItem.Label,{影}) | String.Contains(ListItem.Label,{剧})]</visible>
+						<texture colordiffuse="green">$VAR[Defs_checkmark]</texture>
+						<visible>Window.IsVisible(Videos)</visible>
 					</control>
 					<control type="image">
 						<left>1648</left>
@@ -1230,8 +1230,8 @@
 						<top>21</top>
 						<width>24</width>
 						<height>24</height>
-						<texture colordiffuse="green">overlaywatched.png</texture>
-						<visible>Window.IsVisible(Videos) + !ListItem.IsResumable + [String.Contains(ListItem.Label,{非}) | String.Contains(ListItem.Label,{影}) | String.Contains(ListItem.Label,{剧})]</visible>
+						<texture colordiffuse="green">$VAR[Defs_checkmark]</texture>
+						<visible>Window.IsVisible(Videos)</visible>
 					</control>
 					<control type="image">
 						<left>1648</left>

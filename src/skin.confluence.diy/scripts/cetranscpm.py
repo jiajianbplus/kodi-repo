@@ -1,3 +1,16 @@
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 import os
 import shutil
 import subprocess
@@ -980,13 +993,13 @@ def handle_special_kernel(file_path, default_path=None):
         return False
 
     flash_free_space = get_available_space(FLASH_DIR)
-    min_required_space = 50 * 1024 * 1024  # 50MB
+    min_required_space = 100 * 1024 * 1024  # 50MB
     
     if flash_free_space < min_required_space:
         xbmc.log(f"[DEBUG] /flash 剩余空间不足 50MB (当前: {flash_free_space/(1024*1024):.2f}MB)，弹出警告窗口", xbmc.LOGDEBUG)
         confirm_convert = xbmcgui.Dialog().yesno(
             "空间不足警告",
-            "检测到你的系统分区剩余空间过小，请先转为单系统！\n选择“是”立即转换，选择“否”则忽略警告继续执行。"
+            "检测到你的系统分区剩余空间过小，需要释放空间！\n选择“是”立即转换，选择“否”则忽略警告继续执行(可能切换失败)。"
         )
         
         if confirm_convert:

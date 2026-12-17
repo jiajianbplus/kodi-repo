@@ -13,6 +13,11 @@
 			<size>18</size>
 		</font>
 		<font>
+			<name>arial10</name>
+			<filename>arial.ttf</filename>
+			<size>21</size>
+		</font>
+		<font>
 			<name>font10</name>
 			<filename>fzltdhk.ttf</filename>
 			<size>21</size>
@@ -20,6 +25,11 @@
 		<font>
 			<name>font11</name>
 			<filename>fzltdhk.ttf</filename>
+			<size>26</size>
+		</font>
+		<font>
+			<name>arial11</name>
+			<filename>arial.ttf</filename>
 			<size>26</size>
 		</font>
 		<font>
@@ -202,12 +212,12 @@
 		<!-- Arial Font better for non English -->
 		<font>
 			<name>font6</name>
-			<filename>fzltdhk.ttf</filename>
+			<filename>arial.ttf</filename>
 			<size>16</size>
 		</font>
 		<font>
 			<name>font8</name>
-			<filename>fzltdhk.ttf</filename>
+			<filename>arial.ttf</filename>
 			<size>18</size>
 		</font>
 		<font>

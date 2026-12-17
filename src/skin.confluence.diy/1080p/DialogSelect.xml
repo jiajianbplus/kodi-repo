@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog">
 	<defaultcontrol always="true">3</defaultcontrol>
+	<onload>RunScript(special://skin/scripts/detailnote.py,select)</onload>
+    <onunload condition="!String.IsEmpty(Skin.String(noteon))">Skin.SetString(noteon,"")</onunload>
 	<include>dialogeffect</include>
 	<depth>DepthDialog+</depth>
 	<controls>
@@ -115,11 +117,11 @@
 			</control>
 	     <control type="group">
 			<top>133</top>
-		    <animation effect="fade" start="0" end="100" delay="250" time="200" condition="Control.HasFocus(3) + [String.Contains(Container(3).ListItem.Label,storage) | String.Contains(Container(3).ListItem.Label,D:) | String.Contains(Container(3).ListItem.Label,115)]">Conditional</animation>
+		    <animation effect="fade" start="0" end="100" delay="250" time="200" condition="Control.HasFocus(3) + String.IsEqual(Skin.String(noteon),1)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,69" time="0" condition="[Control.IsVisible(3) + !Integer.IsGreater(Container(3).NumItems,4)] | [Control.IsVisible(6) + !Integer.IsGreater(Container(6).NumItems,2)]">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,69" time="0" condition="[Control.IsVisible(3) + !Integer.IsGreater(Container(3).NumItems,6)] | [Control.IsVisible(6) + !Integer.IsGreater(Container(6).NumItems,3)]">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,69" time="0" condition="[Control.IsVisible(3) + !Integer.IsGreater(Container(3).NumItems,8)] | [Control.IsVisible(6) + !Integer.IsGreater(Container(6).NumItems,4)]">Conditional</animation>
-			<visible>Control.HasFocus(3) + [String.Contains(Container(3).ListItem.Label,storage) | String.Contains(Container(3).ListItem.Label,D:) | String.Contains(Container(3).ListItem.Label,115)]</visible>
+			<visible>Control.HasFocus(3) + String.IsEqual(Skin.String(noteon),1)</visible>
 			<control type="image">
 				<left>50</left>
 				<top>0</top>

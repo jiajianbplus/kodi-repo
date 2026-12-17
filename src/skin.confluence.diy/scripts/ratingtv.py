@@ -1,4 +1,17 @@
 # -*- coding: utf-8 -*-
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 """
 KODI脚本：ratingtv.py（最终版_v18）
 核心修改：参数0/4/5-9的2.2场景中，负数idShow分尾数处理（1/4/6/9不变，其他减1）

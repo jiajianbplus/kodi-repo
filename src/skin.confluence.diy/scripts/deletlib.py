@@ -1,4 +1,17 @@
 # -*- coding: utf-8 -*-
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 import xbmc
 import xbmcgui
 import xbmcvfs
@@ -473,6 +486,12 @@ def handle_single_item():
         # 获取ListItem.DBType和ListItem.DBID
         db_type = xbmc.getInfoLabel('ListItem.DBType')
         db_id = xbmc.getInfoLabel('ListItem.DBID')
+        
+        # 优化逻辑：如果没有获取成功当前选中项的信息，延迟0.5秒再次获取
+        if not db_type or not db_id:
+            xbmc.sleep(500)  # 延迟0.5秒
+            db_type = xbmc.getInfoLabel('ListItem.DBType')
+            db_id = xbmc.getInfoLabel('ListItem.DBID')
         
         if not db_type or not db_id:
             xbmcgui.Dialog().ok("错误", "无法获取项目信息")

@@ -1,3 +1,16 @@
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 import xbmc
 # ---- 日志脱敏（防止局域网/WebDAV 路径中的用户名密码明文写入日志）----
 try:
@@ -37,8 +50,9 @@ import os
 import time
 import threading
 import sys
+import json
 from tempfile import gettempdir
-from urllib.parse import urlparse, parse_qs, unquote_plus
+from urllib.parse import urlparse, parse_qs, unquote_plus, unquote
 
 SCRIPT_NAME = "ISO_Resume_Point_Extractor"
 SCRIPT_PATH = "special://skin/scripts/resumeplay.py"
@@ -75,6 +89,8 @@ class ISOResumeExtractor:
         self.is_resumable = self._check_resumable()
         self.video_db_path = self._find_latest_video_db()
         self.resume_time = None  # 初始续播点
+        self.resume_source = ""  # 续播点来源标记：JSON-RPC / 数据库 bookmark / PercentPlayed 估算
+        self.runtime_seconds = None  # 影片总时长（秒），由 JSON-RPC 一并取回，供百分比兜底使用
         self.resume_time_hhmmss = ""
         self.theoretical_time = self._calc_theoretical_resume_time()
         self.theoretical_time_failed = self.theoretical_time is None
@@ -532,21 +548,147 @@ class ISOResumeExtractor:
 
         return resume_points
 
+    def _media_basename(self, path):
+        """取媒体文件名用于宽松比对。
+
+        Kodi 对 ISO/BluRay 源常返回 bluray://udf%3a%2f%2f%252fstorage%2f...%2fxxx.iso
+        /BDMV/PLAYLIST/00002.mpls 这类多重转义的伪协议路径，与列表项的
+        /storage/.../xxx.iso 看起来完全不同，实则同一文件。这里反复 URL 解码后
+        截取到 .iso 为止的文件名，避免把合法结果误判为串号。
+        """
+        value = str(path or "").strip()
+        for _ in range(5):
+            decoded = unquote(value)
+            if decoded == value:
+                break
+            value = decoded
+        value = value.replace("\\", "/").rstrip("/")
+        idx = value.lower().find(".iso")
+        if idx != -1:
+            start = value.rfind("/", 0, idx)
+            return value[start + 1: idx + 4].lower()
+        return value.rsplit("/", 1)[-1].lower()
+
+    def _get_resume_via_jsonrpc(self):
+        """已入库影片的快捷路径：凭 ListItem.DBID 用 JSON-RPC 直接取续播点。
+
+        相比原先手工定位 MyVideos*.db、再靠文件名/插件 URL 猜 idFile 的流程，
+        dbid 本身就是库内主键，一次 VideoLibrary.GetXxxDetails(resume) 即可拿到
+        精确 bookmark；同时顺带取回 runtime，供 PercentPlayed 估算兜底复用。
+
+        返回：续播秒数（>0 才有效），失败返回 None。
+        """
+        try:
+            dbid_str = (xbmc.getInfoLabel("ListItem.DBID") or "").strip()
+        except Exception as e:
+            self.log(f"读取 ListItem.DBID 失败: {e}")
+            return None
+        try:
+            dbtype = (xbmc.getInfoLabel("ListItem.DBTYPE") or "").strip().lower()
+        except Exception:
+            dbtype = ""
+
+        if not dbid_str.isdigit() or int(dbid_str) <= 0:
+            self.log(f"ListItem.DBID 非库内条目（'{dbid_str}'），跳过 JSON-RPC 快捷路径")
+            return None
+
+        dbid = int(dbid_str)
+        # (method, 主键参数名, result 中的 details 键)
+        details_map = {
+            "movie":      ("VideoLibrary.GetMovieDetails",      "movieid",      "moviedetails"),
+            "episode":    ("VideoLibrary.GetEpisodeDetails",    "episodeid",    "episodedetails"),
+            "musicvideo": ("VideoLibrary.GetMusicVideoDetails", "musicvideoid", "musicvideodetails"),
+        }
+        if dbtype in details_map:
+            candidates = [(dbtype, details_map[dbtype])]
+            self.log(f"ListItem.DBTYPE={dbtype}, DBID={dbid}")
+        elif dbtype:
+            # tvshow/season 等非直接播放类型：其 id 可能与 movieid 同号，绝不能乱试
+            self.log(f"ListItem.DBTYPE='{dbtype}' 非可直接播放类型，跳过 JSON-RPC 快捷路径")
+            return None
+        else:
+            # DBTYPE 缺失时按常见概率依次尝试，并用返回的文件路径校验，防止 dbid 串号
+            candidates = list(details_map.items())
+            self.log(f"ListItem.DBTYPE 为空，DBID={dbid}，依次尝试影片/剧集/MV 接口")
+
+        # DBTYPE 明确时 dbid 就是该类库表的主键，不存在串号风险，无需再取 file 校验；
+        # 只有 DBTYPE 缺失、需要遍历多个接口时，才取 file 做宽松身份比对。
+        need_file_check = not dbtype
+        for item_type, (method, id_key, details_key) in candidates:
+            props = ["resume", "runtime"] + (["file"] if need_file_check else [])
+            request = {
+                "jsonrpc": "2.0",
+                "method": method,
+                "params": {id_key: dbid, "properties": props},
+                "id": 1,
+            }
+            try:
+                raw = xbmc.executeJSONRPC(json.dumps(request))
+                data = json.loads(raw)
+            except Exception as e:
+                self.log(f"JSON-RPC {method} 调用失败: {e}")
+                continue
+
+            if "error" in data:
+                self.log(f"JSON-RPC {method} 返回错误: {data.get('error')}")
+                continue
+
+            details = (data.get("result") or {}).get(details_key) or {}
+            if not details:
+                continue
+
+            # ---- 仅在 DBTYPE 缺失时做宽松校验；bluray:// 伪协议需解码后再比 ----
+            if need_file_check:
+                file_value = str(details.get("file") or "").strip()
+                targets = [t for t in (self.current_filename, self.current_file_path) if t]
+                if file_value and targets:
+                    file_base = self._media_basename(file_value)
+                    if not any(file_base == self._media_basename(t) for t in targets):
+                        self.log(f"JSON-RPC {method} 返回文件 '{self._shorten(file_value)}' 与当前列表项不符，跳过（防止 dbid 串号）")
+                        continue
+
+            # ---- 缓存总时长，供 PercentPlayed 估算使用 ----
+            resume_info = details.get("resume") or {}
+            runtime = details.get("runtime") or resume_info.get("total")
+            try:
+                if runtime and float(runtime) > 0:
+                    self.runtime_seconds = round(float(runtime))
+            except (TypeError, ValueError):
+                pass
+
+            position = resume_info.get("position")
+            try:
+                if position is not None and float(position) > 0:
+                    resume_time = round(float(position))
+                    self.resume_source = f"JSON-RPC({method})"
+                    self.log(f"JSON-RPC 命中精确续播点: {method}, dbid={dbid}, {resume_time} 秒（总时长 {self.runtime_seconds} 秒）")
+                    return resume_time
+            except (TypeError, ValueError):
+                pass
+
+            self.log(f"JSON-RPC {method} 未返回有效 position（resume={resume_info}），继续尝试")
+
+        self.log("JSON-RPC 未取得续播点，转入数据库 / 百分比兜底")
+        return None
+
     def _calc_theoretical_resume_time(self):
         try:
-            percent_str = xbmc.getInfoLabel("ListItem.PercentPlayed").strip()
+            percent_str = (xbmc.getInfoLabel("ListItem.PercentPlayed") or "").strip()
             if not percent_str or percent_str == "NaN":
                 self.log(f"Error: Invalid progress - {percent_str}")
                 return None
             percent_played = float(percent_str) / 100
 
-            duration_str = xbmc.getInfoLabel("ListItem.Duration").strip()
-            if not duration_str:
-                self.log("Error: Video duration is empty (ListItem.Duration returned empty)")
-                return None
-            
-            total_seconds = self._time_str_to_seconds(duration_str)
+            # 优先用列表标签的 Duration，标签缺失时回退到 JSON-RPC 取回的 runtime
+            total_seconds = None
+            duration_str = (xbmc.getInfoLabel("ListItem.Duration") or "").strip()
+            if duration_str:
+                total_seconds = self._time_str_to_seconds(duration_str)
+            if not total_seconds and self.runtime_seconds:
+                self.log(f"ListItem.Duration 不可用，改用 JSON-RPC runtime: {self.runtime_seconds} 秒")
+                total_seconds = self.runtime_seconds
             if not total_seconds:
+                self.log("Error: Video duration is empty (ListItem.Duration 与 JSON-RPC runtime 均无有效值)")
                 return None
 
             theoretical_time = round(percent_played * total_seconds)
@@ -555,6 +697,22 @@ class ISOResumeExtractor:
         except (ValueError, TypeError) as e:
             self.log(f"Failed to calculate theoretical resume time: {str(e)}")
             return None
+
+    def _approx_resume_time(self):
+        """拿不到精确 bookmark 时的兜底：用 ListItem.PercentPlayed × 总时长估算。
+
+        只在 JSON-RPC 与数据库精确查询都失败后启用，避免"有播放进度却直接播放失败"。
+        """
+        theoretical = self.theoretical_time
+        if not theoretical or theoretical <= 0:
+            # 列表信息标签可能在脚本启动后才刷新，这里重试一次
+            theoretical = self._calc_theoretical_resume_time()
+        if theoretical and theoretical > 0:
+            self.resume_source = "ListItem.PercentPlayed 估算"
+            self.log(f"使用 PercentPlayed 估算的近似续播点: {theoretical} 秒")
+            return theoretical
+        self.log("PercentPlayed 也无法给出有效进度（为空/NaN/0）")
+        return None
 
     def _select_closest_resume_point(self, resume_points):
         if len(resume_points) == 0:
@@ -588,8 +746,8 @@ class ISOResumeExtractor:
             self.log("In video info window, execute SendClick(8)")
             xbmc.executebuiltin('SendClick(8)')
         
-        self.log("Cannot get valid resume point, exiting after 1 second")
-        time.sleep(1)
+        self.log("Cannot get valid resume point, exiting")
+        time.sleep(0.2)
         raise SystemExit()
 
     def wait_for_fullscreen(self):
@@ -663,7 +821,7 @@ class ISOResumeExtractor:
                xbmc.getCondVisibility("Window.IsVisible(DialogContextMenu)"):
                 self.log("上下文菜单已弹出")
                 return True
-            time.sleep(0.1)
+            time.sleep(0.02)
             if self.monitor.abortRequested():
                 self.log("程序请求退出，停止监控上下文菜单")
                 return False
@@ -749,12 +907,11 @@ class ISOResumeExtractor:
                 if self.in_video_info:
                     self.log("在电影详情页，执行SendClick(8)")
                     xbmc.executebuiltin('SendClick(8)')
-                    time.sleep(0.2)
+                    time.sleep(0.05)
                     
                     if self._wait_for_contextmenu():
                         self.log("检测到新上下文菜单，执行SendClick(1002)")
                         xbmc.executebuiltin('SendClick(1002)')
-                        time.sleep(0.2)
                         threading.Thread(target=self._check_fullscreen_and_seek, daemon=True).start()
                     else:
                         self.log("上下文菜单未弹出，停止处理")
@@ -768,7 +925,6 @@ class ISOResumeExtractor:
                     xbmc.executebuiltin('Action(Select)')
                     threading.Thread(target=self._check_fullscreen_and_seek, daemon=True).start()
                 
-                time.sleep(1)
             elif choice == 1:
                 self.log("非Home窗口: 执行从头播放")
                 self._write_resume_to_temp(0)
@@ -824,17 +980,39 @@ class ISOResumeExtractor:
                 self._write_resume_to_temp(0)
                 return
 
-            file_ids = self._get_file_ids()
-            if not file_ids:
-                self._handle_error("未查询到匹配的idFile")
+            # ---- 1) 已入库影片：凭 dbid 走 JSON-RPC，一次调用直接取精确续播点 ----
+            resume_time = self._get_resume_via_jsonrpc()
 
-            resume_points = self._get_resume_points_by_file_ids(file_ids)
-            if not resume_points:
-                self._handle_error("未查询到有效的type=1续播点")
+            # JSON-RPC 可能补回了 runtime，刷新一次百分比估算值（用于多续播点筛选/兜底）
+            if self.runtime_seconds and self.theoretical_time_failed:
+                self.theoretical_time = self._calc_theoretical_resume_time()
+                self.theoretical_time_failed = self.theoretical_time is None
 
-            self.resume_time = self._select_closest_resume_point(resume_points)
-            if not self.resume_time:
-                self._handle_error("无法确定有效的续播点")
+            # ---- 2) JSON-RPC 未命中：沿用原有的数据库 idFile / bookmark 精确查询 ----
+            if not resume_time:
+                file_ids = self._get_file_ids()
+                if file_ids:
+                    resume_points = self._get_resume_points_by_file_ids(file_ids)
+                    if resume_points:
+                        candidate = self._select_closest_resume_point(resume_points)
+                        if candidate and candidate > 0:
+                            resume_time = candidate
+                            self.resume_source = "数据库 bookmark"
+                        else:
+                            self.log("数据库续播点筛选结果无效，继续尝试百分比兜底")
+                else:
+                    self.log("未查询到匹配的 idFile，继续尝试百分比兜底")
+
+            # ---- 3) 仍无精确续播点：用 PercentPlayed 估算，不再直接播放失败 ----
+            if not resume_time:
+                resume_time = self._approx_resume_time()
+
+            if not resume_time:
+                self._handle_error("精确续播点与 PercentPlayed 估算均不可用")
+                return
+
+            self.resume_time = resume_time
+            self.log(f"最终采用的续播点: {self.resume_time} 秒（来源: {self.resume_source}）")
 
             self.resume_time_hhmmss = time.strftime('%H:%M:%S', time.gmtime(self.resume_time))
             self.log(f"最终有效的续播点: {self.resume_time} 秒 ({self.resume_time_hhmmss})")

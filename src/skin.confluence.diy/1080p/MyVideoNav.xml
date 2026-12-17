@@ -3,9 +3,9 @@
 	<defaultcontrol>50</defaultcontrol>
 	<menucontrol>9000</menucontrol>
 	<views>50,5000,51,500,505,504,550,551,560,508,503,515,511</views>
-	<onload condition="Skin.HasSetting(filtenable) + !String.IsEqual(Skin.String(tvshow_view),2)">RunScript(special://skin/scripts/tvshow_view.py)</onload>
-	<onload condition="!Skin.HasSetting(filepathon)">RunScript(special://skin/scripts/videosnav.py)</onload>
-	<onload condition="!String.IsEqual(Skin.String(libfirstrun),1)">RunScript(special://skin/scripts/libhelper.py)</onload>
+	<onload condition="[Skin.HasSetting(filtenable) + !String.IsEqual(Skin.String(tvshow_view),2)]">RunScript(special://skin/scripts/tvshow_view.py)</onload>
+	<onload condition="[!Skin.HasSetting(filepathon)]">RunScript(special://skin/scripts/videosnav.py)</onload>
+	<onload condition="[!String.IsEqual(Skin.String(libfirstrun),1)]">RunScript(special://skin/scripts/libhelper.py)</onload>
 	<onunload condition="String.IsEqual(Skin.String(allowdemo),1) + Player.HasVideo">Stop</onunload>
 	<onunload condition="Skin.HasSetting(filtenable)">RunScript(special://skin/scripts/filtreset.py)</onunload>
     <onunload condition="!String.IsEmpty(Skin.String(allowdemo))">Skin.SetString(allowdemo,"")</onunload>

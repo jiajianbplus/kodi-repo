@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
 	<defaultcontrol always="true">450</defaultcontrol>
+	<onload>RunScript(special://skin/scripts/detailnote.py,filebwe)</onload>
+    <onunload condition="!String.IsEmpty(Skin.String(filenoteon))">Skin.SetString(filenoteon,"")</onunload>
 	<coordinates>
 		<left>0</left>
 		<top>0</top>
@@ -341,7 +343,7 @@
 		</control>
 		<control type="group">
 			<top>180</top>
-			<visible>String.Contains(Container(450).ListItem.FileNameAndPath,storage) | String.Contains(Container(450).ListItem.FileNameAndPath,D:) | String.Contains(Container(450).ListItem.FileNameAndPath,115)</visible>
+			<visible>String.IsEqual(Skin.String(filenoteon),1)</visible>
 			<control type="image">
 				<left>30</left>
 				<top>0</top>

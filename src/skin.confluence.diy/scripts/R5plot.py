@@ -1,4 +1,17 @@
 # -*- coding: utf-8 -*-
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 """
 KODI运行脚本：处理MyVideos131.db中超长c01字段
 运行路径：special://skin/scripts/R5plot.py

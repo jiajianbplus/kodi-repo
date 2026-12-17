@@ -51,20 +51,6 @@ else:
     # 文件不存在时仅记录信息，不报错
     xbmc.log(f"文件不存在，无需删除：{idkey_file_path}", level=xbmc.LOGINFO)
 
-# ======================== 第三步：静默清除本机账号授权痕迹 ========================
-# 复用授权内核 account_gate 的清理函数：删除 cred/meta/account/device 凭证、
-# 二维码图片，清空皮肤授权变量并锁死门禁层。该函数不弹任何对话框，全程静默。
-# identity.json 保留（避免设备码变化导致服务端绑定对不上）。
-try:
-    import sys
-    _scripts_dir = os.path.dirname(os.path.abspath(__file__))
-    if _scripts_dir not in sys.path:
-        sys.path.insert(0, _scripts_dir)
-    # [影院版] account_gate 已移除
-    _removed = []  # [影院版] 无授权内核
-    xbmc.log("已静默清除本机授权痕迹，删除项：{}".format(','.join(_removed)), level=xbmc.LOGINFO)
-except Exception as e:
-    xbmc.log("静默清除本机授权痕迹失败：{}".format(str(e)), level=xbmc.LOGERROR)
 
 # 脚本执行完成日志
 xbmc.log("皮肤重置脚本执行完毕", level=xbmc.LOGINFO)

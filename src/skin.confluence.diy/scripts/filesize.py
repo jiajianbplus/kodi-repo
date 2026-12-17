@@ -1,4 +1,17 @@
 # -*- coding: utf-8 -*-
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 import xbmc
 # ---- 日志脱敏（防止局域网/WebDAV 路径中的用户名密码明文写入日志）----
 try:

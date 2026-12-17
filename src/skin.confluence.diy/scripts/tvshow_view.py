@@ -1,5 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 """
 KODI脚本：仅执行一次的tvshow_view视图重建（带执行标记+皮肤字符串设置）
 核心：填充tvshow表原有c23字段的空位（同步rating表tvshow类型数据）

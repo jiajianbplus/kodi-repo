@@ -85,7 +85,7 @@
 				<width>1940</width>
 				<height>1100</height>
 					<texture border="16" colordiffuse="$VAR[transselect2]">common/dialog.png</texture>
-					<visible>!Skin.HasSetting(detailbgcoveroff) | !System.HasAddon(plugin.video.themoviedb.helper) | !System.AddonIsEnabled(plugin.video.themoviedb.helper) | String.Contains(ListItem.FolderPath,type=person)</visible>
+					<visible>!Skin.HasSetting(detailbgcoveroff) | !System.HasAddon(plugin.video.themoviedb.helper) | !System.AddonIsEnabled(plugin.video.themoviedb.helper) | String.Contains(ListItem.FolderPath,type=person) | String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.BlurImage))</visible>
 				</control>
 			<control type="image">
 					<left>-10</left>
@@ -723,10 +723,10 @@
         </control>
 			</control>	
 				<control type="group">
-				    <top>20</top>
-                    <left>570</left>
+				    <top>815</top>
+                    <left>575</left>
                     <visible>!String.Contains(ListItem.FolderPath,type=person)</visible>					
-				   <include>dipingxianposter_bottom</include>
+				   <include>dipingxianposter_header</include>
 				</control>
 				<control type="grouplist">
 				                <top>80</top>

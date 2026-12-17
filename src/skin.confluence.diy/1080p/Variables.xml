@@ -452,6 +452,10 @@
 		<value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
 		<value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
 	</variable>
+	<variable name="playfanartvar">
+	    <value condition="!String.IsEmpty(Player.Art(fanart))">$INFO[Player.Art(fanart)]</value>
+		<value>/storage/.kodi/addons/skin.confluence.diy/resources/icon.png</value>
+	</variable>
 	<variable name="DialogInfoBackgroundVar">
 		<value condition="System.AddonIsEnabled(plugin.video.themoviedb.helper)">$INFO[Window(Home).Property(TMDbHelper.ListItem.BlurImage)]</value>
 		<value>$VAR[Defaultcustombg]</value>
@@ -460,6 +464,7 @@
 		<value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
 		<value condition="!String.IsEmpty(ListItem.Art(season.poster))">$INFO[ListItem.Art(season.poster)]</value>
 		<value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
+		<value condition="!String.IsEmpty(Window(home).Property(ListItem.poster))">$INFO[Window(home).Property(ListItem.poster)]</value>
 		<value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
 	</variable>
 	<variable name="PosterThumb_inf">
@@ -750,9 +755,9 @@
 		<value condition="!String.IsEmpty(Window(playerprocessinfo).Property(DV.Transport))">$INFO[Window(playerprocessinfo).Property(DV.Transport)]</value>
 		<value condition="String.Contains(Window(Home).Property(hades.out.signal),dv)">RGB 8bit · DV 12bit</value>
 		<value condition="String.Contains(Window(Home).Property(hades.out.signal),plus)">12bit HDR10+ </value>
-		<value condition="String.Contains(Window(Home).Property(hades.out.signal),pq)">10bit HDR10 (PQ) </value>
+		<value condition="String.Contains(Window(Home).Property(hades.out.signal),pq)">10bit HDR10</value>
 		<value condition="String.Contains(Window(Home).Property(hades.out.signal),hlg)">10bit HLG </value>
-		<value condition="String.Contains(Window(Home).Property(hades.out.signal),gamma)">10bit HDR (gamma) </value>
+		<value condition="String.Contains(Window(Home).Property(hades.out.signal),gamma)">10bit HDR</value>
 		<value condition="String.Contains(Window(Home).Property(hades.out.signal),sdr)">8bit SDR </value>
 		<value condition="[String.Contains(System.SupportedHDRTypes,H) | String.IsEqual(Skin.String(hidehdr),1) | String.Contains(Window(Home).Property(hades.out.signal),h)] + !String.IsEmpty(Window(playerprocessinfo).Property(DV.SourcePixelFormat))">10-bit $INFO[Window(playerprocessinfo).Property(DV.SourcePixelFormat)]</value>
 		<value condition="[String.IsEmpty(System.SupportedHDRTypes) + !String.IsEqual(Skin.String(hidehdr),1) + !String.IsEmpty(Window(playerprocessinfo).Property(DV.SourcePixelFormat))]">8-bit $INFO[Window(playerprocessinfo).Property(DV.SourcePixelFormat)]</value>
@@ -760,7 +765,9 @@
     <variable name="eoft_gamut">
 		<value condition="!String.IsEmpty(Player.Process(amlogic.eoft_gamut))">$INFO[Player.Process(amlogic.eoft_gamut)]</value>
 		<value condition="!String.IsEmpty(Window(playerprocessinfo).Property(DV.SignalIntent))">$INFO[Window(playerprocessinfo).Property(DV.SignalIntent)]</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.colorspace))">$INFO[Window(Home).Property(hades.out.colorspace)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.colorspace)) + String.IsEqual(Window(Home).Property(hades.out.signal),dv)">DV-Std $INFO[Window(Home).Property(hades.out.colorspace)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.colorspace)) + String.IsEqual(Window(Home).Property(hades.out.signal),sdr)">[UPPERCASE]$VAR[HadesOutSignalVar,, | ][/UPPERCASE]BT.709</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.colorspace))">[UPPERCASE]$VAR[HadesOutSignalVar,, | ][/UPPERCASE]$INFO[Window(Home).Property(hades.out.colorspace)]</value>
 		<value condition="String.Contains(System.SupportedHDRTypes,H) | String.IsEqual(Skin.String(hidehdr),1)">HDR-BT.2020</value>
 		<value condition="String.IsEmpty(System.SupportedHDRTypes) + !String.IsEqual(Skin.String(hidehdr),1)">SDR-BT.709</value>
 	</variable>		
@@ -768,22 +775,33 @@
 		<value condition="!String.IsEmpty(Player.Process(amlogic.displaymode))">$INFO[Player.Process(amlogic.displaymode)]</value>
 		<value condition="!String.IsEmpty(Window(playerprocessinfo).Property(DV.Display))">$INFO[Window(playerprocessinfo).Property(DV.Display)]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.mode))">$INFO[Window(Home).Property(hades.out.mode)]</value>
-	</variable>				
-    <variable name="dropskip">
+	</variable>		
+    <variable name="outputfpsname">
+		<value condition="!String.Contains(System.KernelVersion,libre)">输入/掉帧/输出帧率:</value>
+		<value condition="String.Contains(System.KernelVersion,libre)">输出帧率:</value>
+	</variable>		
+    <variable name="outputfps">
+		<value condition="!String.Contains(System.KernelVersion,libre)">$INFO[Skin.String(amlfps)]</value>
+		<value condition="String.Contains(System.KernelVersion,libre)">$INFO[System.FPS,, fps]</value>
+	</variable>							
+    <variable name="dropskipid">
 		<value condition="!String.Contains(System.KernelVersion,hades)">累计掉帧/跳帧:</value>
-		<value condition="String.Contains(System.KernelVersion,hades)">有效/无效帧(10秒):</value>
-	</variable>				
+		<value condition="String.Contains(System.KernelVersion,hades)">画质模式/掉帧/跳帧:</value>
+	</variable>						
     <variable name="dropskipnum">
 		<value condition="!String.Contains(System.KernelVersion,hades)">$INFO[Window(playerprocessinfo).Property(DV.DroppedSkipped)]</value>
-		<value condition="String.Contains(System.KernelVersion,hades)">$INFO[Window(Home).Property(hades.dv.shown)]$INFO[Window(Home).Property(hades.dv.notshown), / , ]</value>
+		<value condition="String.Contains(System.KernelVersion,hades) + !String.IsEmpty(Window(Home).Property(hades.play.dropped))">$INFO[Skin.String(qualitymode)]$INFO[Window(Home).Property(hades.play.dropped), | ,]$INFO[Window(Home).Property(hades.play.skipped), / ,帧]</value>
+		<value condition="String.Contains(System.KernelVersion,hades) + String.IsEmpty(Window(Home).Property(hades.play.dropped))">$INFO[Skin.String(qualitymode)] | 0/0帧</value>
 	</variable>								
-    <variable name="cputempname">
+    <!--variable name="cputempname">
+		<value condition="!String.Contains(System.KernelVersion,libre) + !String.Contains(Skin.String(BuildDate),libre) + !String.IsEmpty(Skin.String(cputype))">CPU 频率/温度:</value>
+		<value condition="String.Contains(System.KernelVersion,libre) | String.Contains(Skin.String(BuildDate),libre) + !String.IsEmpty(Skin.String(cputype))">CPU负载/频率/温度:</value>
 		<value condition="!String.Contains(System.KernelVersion,libre) + !String.Contains(Skin.String(BuildDate),libre)">CPU 温度:</value>
 		<value condition="String.Contains(System.KernelVersion,libre) | String.Contains(Skin.String(BuildDate),libre)">CPU 负载/温度:</value>
-	</variable>				
+	</variable-->				
     <variable name="cputemp">
-		<value condition="!String.Contains(System.KernelVersion,libre) + !String.Contains(Skin.String(BuildDate),libre)">$INFO[System.CPUTemperature]</value>
-		<value condition="String.Contains(System.KernelVersion,libre) | String.Contains(Skin.String(BuildDate),libre)">$INFO[Window(playerprocessinfo).Property(DV.CPU)]$INFO[Window(Home).Property(hades.sys.cpu),, %]  |  $INFO[System.CPUTemperature]</value>
+		<value condition="!String.Contains(System.KernelVersion,libre) + !String.Contains(Skin.String(BuildDate),libre)">[B]$INFO[Skin.String(cpuperusage),,%] | $INFO[System.CpuFrequency] | $INFO[System.CPUTemperature][/B]</value>
+		<value condition="String.Contains(System.KernelVersion,libre) | String.Contains(Skin.String(BuildDate),libre)">[B]$INFO[Window(playerprocessinfo).Property(DV.CPU)]$INFO[Window(Home).Property(hades.sys.cpu),,%] | $INFO[System.CpuFrequency] | $INFO[System.CPUTemperature][/B]</value>
 	</variable>	
 	<variable name="HdrTypeplay">
 		<value condition="[String.IsEqual(Player.Process(video.source.hdr.type.raw), 3) | !String.IsEmpty(Window(Home).Property(sidedata.dovi.present)) | [String.Contains(VideoPlayer.HdrType,vision) + String.Contains(System.KernelVersion,libre)]] + [String.IsEqual(VideoPlayer.AudioCodec,truehd_atmos) | [String.IsEqual(VideoPlayer.AudioCodec,truehd) + String.Contains(Player.Process(audio.is.dolby.atmos),Atmos)]]">Dolby Vision·Atmos</value>
@@ -794,8 +812,8 @@
 		<value condition="String.IsEqual(Player.Process(video.source.hdr.type.raw), 3) | !String.IsEmpty(Window(Home).Property(sidedata.dovi.present)) | [String.Contains(VideoPlayer.HdrType,vision) + String.Contains(System.KernelVersion,libre)]">Dolby Vision</value>
 		<value condition="String.Contains(Player.Process(video.source.hdr.type),Vivid)">HDR Vivid</value>
 		<value condition="String.IsEqual(Player.Process(video.source.hdr.type.raw), 2) | !String.IsEmpty(Window(Home).Property(sidedata.hdr10plus.present)) | [String.Contains(VideoPlayer.HdrType,plus) + String.Contains(System.KernelVersion,libre)]">HDR10 PLUS</value>
-		<value condition="String.IsEqual(Player.Process(video.source.hdr.type.raw), 1) |  | String.Contains(VideoPlayer.HdrType,hdr)">HDR10</value>
-		<value condition="String.IsEqual(Player.Process(video.source.hdr.type.raw), 4) |  | String.Contains(VideoPlayer.HdrType,hlg)">HLG</value>
+		<value condition="String.IsEqual(Player.Process(video.source.hdr.type.raw), 1) | String.Contains(VideoPlayer.HdrType,hdr)">HDR10</value>
+		<value condition="String.IsEqual(Player.Process(video.source.hdr.type.raw), 4) | String.Contains(VideoPlayer.HdrType,hlg)">HLG</value>
 		<value condition="String.IsEqual(Player.Process(video.source.hdr.type.raw), 0) | [String.IsEmpty(Window(Home).Property(sidedata.dovi.present)) + String.IsEmpty(VideoPlayer.HdrType)]">SDR</value>
 		<value>HDR未知</value>
 	</variable>	
@@ -829,7 +847,7 @@
 	<variable name="cornerflagging">
 		<value condition="String.Contains(ListItem.FileName,3d) + !String.Contains(ListItem.FileName,redirect) + !String.Contains(ListItem.FolderPath,http)">3D</value>
 		<value condition="String.IsEqual(ListItem.VideoResolution,1080) | String.Contains(ListItem.FileName,1080) | String.Contains(ListItem.FileName,bd25) | String.Contains(ListItem.FileName,bd50) | String.Contains(ListItem.FolderName,1080) | String.Contains(ListItem.FolderName,bd25) | String.Contains(ListItem.FolderName,bd50)">1080hd</value>
-		<value condition="String.IsEqual(ListItem.HdrType,dolbyvision) | String.Contains(ListItem.FileName,杜比视界) | String.Contains(ListItem.FileName,.dv.) | String.Contains(ListItem.FileName,dovi) | String.Contains(ListItem.FileName,dolbyvision) | String.Contains(ListItem.FileName,dolby-vision) | String.Contains(ListItem.FileName,dolby vision) | String.Contains(ListItem.FileName,Dolby_Vision) | String.Contains(ListItem.FolderName,杜比视界) | String.Contains(ListItem.FolderName,.dv.) | String.Contains(ListItem.FolderName,dovi) | String.Contains(ListItem.FolderName,dolbyvision) | String.Contains(ListItem.FolderName,dolby-vision) | String.Contains(ListItem.FolderName,dolby vision) | String.Contains(ListItem.FolderName,Dolby_Vision)">4kdv</value>	
+		<value condition="String.IsEqual(ListItem.HdrType,dolbyvision) | String.Contains(ListItem.FileName,杜比视界) | String.Contains(ListItem.FileName,dv) | String.Contains(ListItem.FileName,dovi) | String.Contains(ListItem.FileName,dolbyvision) | String.Contains(ListItem.FileName,dolby-vision) | String.Contains(ListItem.FileName,dolby vision) | String.Contains(ListItem.FileName,Dolby_Vision)">4kdv</value>	
 		<value condition="String.IsEqual(ListItem.HdrType,Hdr) | String.Contains(ListItem.FileName,hdr10plus) | String.Contains(ListItem.FileName,hdr10) | String.Contains(ListItem.FileName,hdr) | String.Contains(ListItem.FileName,hlg) | String.Contains(ListItem.FolderName,hdr10plus) | String.Contains(ListItem.FolderName,hdr10) | String.Contains(ListItem.FolderName,hdr) | String.Contains(ListItem.FolderName,hlg)">4khdr</value>
 		<value condition="String.IsEqual(ListItem.VideoResolution,4K) | String.Contains(ListItem.FileName,2160) | String.Contains(ListItem.FileName,4k) | String.Contains(ListItem.FileName,uhd) | String.Contains(ListItem.FolderName,2160) | String.Contains(ListItem.FolderName,4k) | String.Contains(ListItem.FolderName,uhd)">2160p</value>
 		<value>none</value>
@@ -838,14 +856,11 @@
 	<variable name="cornerflagginginfo">
 	    <value condition="String.Contains(Skin.String(shortpath),3d)">3D</value>
 		<value condition="String.IsEqual(ListItem.VideoResolution,1080) | String.Contains(Skin.String(shortpath),1080) | String.Contains(Skin.String(shortpath),bd25) | String.Contains(Skin.String(shortpath),bd50)">1080hd</value>
-		<value condition="String.IsEqual(ListItem.HdrType,dolbyvision) | String.Contains(ListItem.FileName,杜比视界) | String.Contains(ListItem.FileName,.dv.) | String.Contains(ListItem.FileName,dovi) | String.Contains(ListItem.FileName,dolbyvision) | String.Contains(ListItem.FileName,dolby-vision) | String.Contains(ListItem.FileName,dolby vision) | String.Contains(ListItem.FileName,Dolby_Vision) | String.Contains(ListItem.FolderName,杜比视界) | String.Contains(ListItem.FolderName,.dv.) | String.Contains(ListItem.FolderName,dovi) | String.Contains(ListItem.FolderName,dolbyvision) | String.Contains(ListItem.FolderName,dolby-vision) | String.Contains(ListItem.FolderName,dolby vision) | String.Contains(ListItem.FolderName,Dolby_Vision)">4kdv</value>	
-		<value condition="String.IsEqual(ListItem.HdrType,Hdr) | String.Contains(Skin.String(shortpath),hdr10plus) | String.Contains(Skin.String(shortpath),hdr10) | String.Contains(Skin.String(shortpath),hdr) | String.Contains(Skin.String(shortpath),hlg) | String.Contains(Skin.String(shortpath),hevc)">4khdr</value>
-		<value condition="String.IsEqual(ListItem.VideoResolution,4K) | String.Contains(Skin.String(shortpath),2160) | String.Contains(Skin.String(shortpath),4k) | String.Contains(Skin.String(shortpath),uhd)">2160p</value>
+		<value condition="String.IsEqual(ListItem.HdrType,dolbyvision) | String.Contains(ListItem.FileName,杜比视界) | String.Contains(ListItem.FileName,dv) | String.Contains(ListItem.FileName,dovi) | String.Contains(ListItem.FileName,dolbyvision) | String.Contains(ListItem.FileName,dolby-vision) | String.Contains(ListItem.FileName,dolby vision) | String.Contains(ListItem.FileName,Dolby_Vision)">4kdv</value>
+		<value condition="String.Contains(ListItem.HdrType,h) | String.Contains(ListItem.FileName,hdr) | String.Contains(ListItem.FileName,hlg) | String.Contains(ListItem.FolderName,hdr10plus) | String.Contains(ListItem.FolderName,hdr) | String.Contains(ListItem.FolderName,hlg)">4khdr</value>
+		<value condition="String.IsEqual(ListItem.VideoResolution,4K) | String.Contains(ListItem.FileName,2160) | String.Contains(ListItem.FileName,4k) | String.Contains(ListItem.FileName,uhd) | String.Contains(ListItem.FolderName,2160) | String.Contains(ListItem.FolderName,4k) | String.Contains(ListItem.FolderName,uhd)">2160p</value>
 		<value condition="String.Contains(ListItem.FileName,3d)">3D</value>
 		<value condition="String.IsEqual(ListItem.VideoResolution,1080) | String.Contains(ListItem.FileName,1080) | String.Contains(ListItem.FileName,bd25) | String.Contains(ListItem.FileName,bd50) | String.Contains(ListItem.FolderName,1080) | String.Contains(ListItem.FolderName,bd25) | String.Contains(ListItem.FolderName,bd50)">1080hd</value>
-		<value condition="String.IsEqual(ListItem.HdrType,dolbyvision) | String.Contains(ListItem.FileName,杜比视界) | String.Contains(ListItem.FileName,.dv.) | String.Contains(ListItem.FileName,dovi) | String.Contains(ListItem.FileName,dolbyvision) | String.Contains(ListItem.FileName,dolby-vision) | String.Contains(ListItem.FileName,dolby vision) | String.Contains(ListItem.FileName,Dolby_Vision) | String.Contains(ListItem.FolderName,杜比视界) | String.Contains(ListItem.FolderName,.dv.) | String.Contains(ListItem.FolderName,dovi) | String.Contains(ListItem.FolderName,dolbyvision) | String.Contains(ListItem.FolderName,dolby-vision) | String.Contains(ListItem.FolderName,dolby vision) | String.Contains(ListItem.FolderName,Dolby_Vision)">4kdv</value>	
-		<value condition="String.IsEqual(ListItem.HdrType,Hdr) | String.Contains(ListItem.FileName,hdr10plus) | String.Contains(ListItem.FileName,hdr10) | String.Contains(ListItem.FileName,hdr) | String.Contains(ListItem.FileName,hlg) | String.Contains(ListItem.FolderName,hdr10plus) | String.Contains(ListItem.FolderName,hdr10) | String.Contains(ListItem.FolderName,hdr) | String.Contains(ListItem.FolderName,hlg)">4khdr</value>
-		<value condition="String.IsEqual(ListItem.VideoResolution,4K) | String.Contains(ListItem.FileName,2160) | String.Contains(ListItem.FileName,4k) | String.Contains(ListItem.FileName,uhd) | String.Contains(ListItem.FolderName,2160) | String.Contains(ListItem.FolderName,4k) | String.Contains(ListItem.FolderName,uhd)">2160p</value>
 		<value>none</value>
 	</variable>		
 	<variable name="rating">
@@ -1007,6 +1022,7 @@
 		<value condition="Skin.HasSetting(TitleFormat_1st) + !String.IsEmpty(ListItem.OriginalTitle) + !String.IsEqual(ListItem.Label,ListItem.OriginalTitle)">$INFO[ListItem.OriginalTitle] ($INFO[ListItem.Label])</value>
 		<value condition="Skin.HasSetting(TitleFormat_2nd) + !String.IsEmpty(ListItem.OriginalTitle) + !String.IsEqual(ListItem.Label,ListItem.OriginalTitle)">$INFO[ListItem.Label] ($INFO[ListItem.OriginalTitle])</value>
 		<value condition="Skin.HasSetting(TitleFormat_only) + !String.IsEmpty(ListItem.OriginalTitle) + !String.IsEqual(ListItem.Label,ListItem.OriginalTitle)">$INFO[ListItem.OriginalTitle]</value>
+		<value condition="!String.IsEmpty(Window(home).Property(menulabel))">$INFO[Window(home).Property(menulabel)]</value>
 		<value>$INFO[ListItem.Label]</value>
 	</variable>
 	<variable name="VideoManagerPosterThumb">
@@ -1071,8 +1087,8 @@
 	<variable name="DVNameVar">
 		<value condition="[String.IsEqual(Player.Process(video.source.hdr.type.raw), 0) | String.IsEqual(Player.Process(video.source.hdr.type.raw), 1) | String.IsEqual(Player.Process(video.source.hdr.type.raw), 2) | String.IsEqual(Player.Process(video.source.hdr.type.raw), 4)] + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)">     → Dolby Vision</value>
 		<value condition="[String.IsEqual(Player.Process(video.source.hdr.type.raw), 0) | String.IsEqual(Player.Process(video.source.hdr.type.raw), 3) | String.IsEqual(Player.Process(video.source.hdr.type.raw), 4)] + String.Contains(Player.Process(amlogic.vs10.mode),hdr10)">     → HDR10</value>
-		<value condition="String.Contains(Player.Process(amlogic.vs10.mode),bypass) | [String.IsEqual(Player.Process(video.source.hdr.type.raw), 3) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)]">无需启用</value>
 		<value condition="!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + String.Contains(Player.Process(amlogic.vs10.mode),sdr)">     → SDR</value>
+		<value>无需启用</value>
 	</variable>
 	<variable name="NoconvertVar">
 		<value condition="String.IsEmpty(Window(Home).Property(sidedata.dovi.present)) + String.Contains(Player.Process(amlogic.eoft_gamut),DV)">     → Dolby Vision</value>
@@ -1235,6 +1251,7 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(sidedata.mdcv.max_luminance))">$INFO[Window(Home).Property(sidedata.mdcv.min_luminance)]  /  [COLOR lightgreen]$INFO[Window(Home).Property(sidedata.mdcv.max_luminance)][/COLOR] nits</value>
 		<value condition="!String.IsEmpty(Window(playerprocessinfo).Property(DV.SourceMastering)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.SourceMastering),N/A)"> $INFO[Window(playerprocessinfo).Property(DV.SourceMastering)]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.mastering))"> $INFO[Window(Home).Property(hades.out.mastering),, nits]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.source))"> $INFO[Window(Home).Property(hades.dv.source),, nits]</value>
 		<value>未获取有效数据</value>
 	</variable>				
 	<variable name="BLCLL">
@@ -1242,6 +1259,7 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(sidedata.mdcv.max_fall))">$INFO[Window(Home).Property(sidedata.cll.max_cll)]  /  [COLOR lightgreen]$INFO[Window(Home).Property(sidedata.cll.max_fall)][/COLOR] nits</value>
 		<value condition="!String.IsEmpty(Window(playerprocessinfo).Property(DV.SourceLight)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.SourceLight),N/A)"> $INFO[Window(playerprocessinfo).Property(DV.SourceLight)]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.cll))"> $INFO[Window(Home).Property(hades.out.cll),, nits]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.l6))"> $INFO[Window(Home).Property(hades.dv.l6),, nits]</value>
 		<value>未获取有效数据</value>
 	</variable>		
 	<variable name="DVProfileExtVar">
@@ -1363,7 +1381,7 @@
 		<value>$INFO[ListItem.Art(fanart)]</value>
 	</variable>
 	<variable name="Image_Overlay_Backing">
-	    <value condition="ListItem.IsPlaying | [!ListItem.IsResumable + [String.Contains(ListItem.Label,{非}) | String.Contains(ListItem.Label,{影}) | String.Contains(ListItem.Label,{剧})]]">indicator/circle</value>
+	    <value condition="ListItem.IsPlaying">indicator/circle</value>
         <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + !Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0)">indicator/circle</value>
         <value condition="ListItem.IsRecording">indicator/circle</value>
         <value condition="ListItem.HasTimer">indicator/circle</value>
@@ -1408,7 +1426,13 @@
         <value condition="Window.IsVisible(AddonBrowser.xml) + ListItem.Property(addon.isinstalled)">indicator/library.png</value>
 	 </variable>
 	 <variable name="Defs_checkmark">
-		<value condition="String.IsEqual(listitem.Overlay,OverlayWatched.png) | [!String.IsEmpty(listitem.PlayCount) + !Integer.IsEqual(listitem.PlayCount,0) + Integer.IsEqual(listitem.Property(UnWatchedEpisodes),0)] | [!ListItem.IsResumable + [String.Contains(ListItem.Label,{非}) | String.Contains(ListItem.Label,{影}) | String.Contains(ListItem.Label,{剧})]]">indicator/checkmark.png</value>
+		<!-- 播放历史：优先按标题里的状态文字判定（ListItem.Label 稳定，不依赖可能被重载丢失的 Property）。
+		     「未看完/播放时间过短/播放完毕」是 history.py 写入的独有状态标记，正常媒体库标题不会含这些词。 -->
+		<value condition="String.Contains(ListItem.Label,未看完) | String.Contains(ListItem.Label,过短)">none</value>
+		<value condition="String.Contains(ListItem.Label,播放完毕)">indicator/checkmark.png</value>
+		<value condition="String.IsEqual(ListItem.Property(HistoryStatus),finished)">indicator/checkmark.png</value>
+		<value condition="String.IsEqual(ListItem.Property(HistoryStatus),short) | String.IsEqual(ListItem.Property(HistoryStatus),resume)">none</value>
+		<value condition="String.IsEqual(listitem.Overlay,OverlayWatched.png) | [!String.IsEmpty(listitem.PlayCount) + !Integer.IsEqual(listitem.PlayCount,0) + Integer.IsEqual(listitem.Property(UnWatchedEpisodes),0)]">indicator/checkmark.png</value>
 		<value>none</value>
     </variable>
 	<variable name="Defs_PercentPlayed">
@@ -1417,7 +1441,7 @@
         <value condition="!String.IsEmpty(ListItem.PercentPlayed) + [!Integer.IsEqual(ListItem.PercentPlayed,0) | ListItem.IsResumable]">$INFO[ListItem.PercentPlayed]</value>
         <value condition="Window.IsVisible(AddonBrowser.xml) + String.EndsWith(ListItem.Label2,%)">$INFO[ListItem.Label2]</value>
         <value condition="String.IsEqual(ListItem.Overlay,OverlayWatched.png)">100</value>
-        <value condition="[Integer.IsGreater(ListItem.PlayCount,0) + !String.IsEqual(ListItem.DBType,song) + !String.IsEqual(ListItem.DBType,album) + !String.IsEqual(ListItem.DBType,artist) + !String.IsEqual(ListItem.DBType,image) + !String.IsEqual(ListItem.DBType,addon)] | [!ListItem.IsResumable + [String.Contains(ListItem.Label,{非}) | String.Contains(ListItem.Label,{影}) | String.Contains(ListItem.Label,{剧})]]">100</value>
+        <value condition="[Integer.IsGreater(ListItem.PlayCount,0) + !String.IsEqual(ListItem.DBType,song) + !String.IsEqual(ListItem.DBType,album) + !String.IsEqual(ListItem.DBType,artist) + !String.IsEqual(ListItem.DBType,image) + !String.IsEqual(ListItem.DBType,addon)]">100</value>
     </variable>
 	<variable name="Image_Overlay_Backing1">
         <value condition="[String.IsEqual(ListItem(1).DBType,tvshow) | String.IsEqual(ListItem(1).DBType,season) | String.IsEqual(ListItem(1).DBType,episode)] + !Integer.IsEqual(ListItem(1).Property(UnWatchedEpisodes),0)">indicator/circle</value>
@@ -2426,6 +2450,14 @@
 		<value condition="Skin.HasSetting(70trans)">70%透明度</value>
 		<value>皮肤默认</value>
 	</variable>
+	<variable name="infotransnum">
+		<value condition="Skin.HasSetting(90transinfo)">90%透明度</value>
+		<value condition="Skin.HasSetting(80transinfo)">80%透明度</value>
+		<value condition="Skin.HasSetting(70transinfo)">70%透明度</value>
+		<value condition="Skin.HasSetting(60transinfo)">60%透明度</value>
+		<value condition="Skin.HasSetting(50transinfo)">50%透明度</value>
+		<value>皮肤默认</value>
+	</variable>
 	<variable name="transselect1">
 		<value condition="Skin.HasSetting(90trans)">DF282A2E</value>
 		<value condition="Skin.HasSetting(80trans)">BF282A2E</value>
@@ -2436,6 +2468,14 @@
 		<value condition="Skin.HasSetting(90trans)">DF282A2E</value>
 		<value condition="Skin.HasSetting(80trans)">CF282A2E</value>
 		<value condition="Skin.HasSetting(70trans)">BF282A2E</value>
+		<value>EF282A2E</value>
+	</variable>
+	<variable name="infotranssel">
+		<value condition="Skin.HasSetting(90transinfo)">CF282A2E</value>
+		<value condition="Skin.HasSetting(80transinfo)">AF282A2E</value>
+		<value condition="Skin.HasSetting(70transinfo)">8F282A2E</value>
+		<value condition="Skin.HasSetting(60transinfo)">6F282A2E</value>
+		<value condition="Skin.HasSetting(50transinfo)">4F282A2E</value>
 		<value>EF282A2E</value>
 	</variable>
 	<variable name="themeselect">
@@ -2584,9 +2624,9 @@
 	</variable>
 	<variable name="skinlogoimage">
 		<value condition="Skin.HasSetting(customlogo) + !String.IsEqual(Skin.String(authfail),1) + $EXP[skinauthid]">$INFO[Skin.String(logoimage)]</value>
-		<value condition="Skin.HasSetting(customlogo) + [String.IsEqual(Skin.String(authfail),1) | !$EXP[skinauthid]]"></value>
+		<value condition="Skin.HasSetting(customlogo) + [String.IsEqual(Skin.String(authfail),1) | !$EXP[skinauthid]]">logo.png</value>
 		<value condition="Skin.HasSetting(logooff)">None</value>
-		<value></value>
+		<value>logo.png</value>
 	</variable>
 	<variable name="6bimage">
 		<value condition="Skin.HasSetting(custom6b) + !String.IsEqual(Skin.String(authfail),1) + $EXP[skinauthid]">$INFO[Skin.String(playerimage)]</value>
@@ -2624,6 +2664,12 @@
 		<value condition="Skin.HasSetting(forcesdr)">强制(任何显示设备都转SDR)</value>
 		<value condition="Skin.HasSetting(offsdr)">关闭</value>
 		<value>自动(接SDR显示设备才转SDR)</value>
+	</variable>
+    <variable name="logoposition">
+		<value condition="Skin.HasSetting(lefttop)">左上角</value>
+		<value condition="Skin.HasSetting(righttop)">右上角</value>
+		<value condition="Skin.HasSetting(rightbottom)">右下角</value>
+		<value>左下角(默认)</value>
 	</variable>
 	<variable name="homeclouddrive">
 		<value condition="[!Skin.HasSetting(cd2UseCustompath) | String.IsEmpty(Skin.String(cd2Custompath))] + [Skin.HasSetting(checkcd2path) | String.IsEmpty(Skin.String(cd2path))]">/storage/videos/CloudNAS/CloudDrive</value>
@@ -2718,8 +2764,9 @@
 	</variable>
 	<variable name="dvtypevar">
 		<value condition="!String.IsEmpty(System.SupportedHDRTypes)">$INFO[System.SupportedHDRTypes]</value>
+		<value condition="String.IsEmpty(System.SupportedHDRTypes) + String.IsEqual(Skin.String(hidehdr),2)">HDR10,HLG,Dolby Vision</value>
 		<value condition="String.IsEmpty(System.SupportedHDRTypes) + String.IsEqual(Skin.String(hidehdr),1)">HDR10,HLG</value>
-		<value condition="String.IsEmpty(System.SupportedHDRTypes) + !String.IsEqual(Skin.String(hidehdr),1)">只支持SDR</value>
+		<value condition="String.IsEmpty(System.SupportedHDRTypes) + !String.IsEqual(Skin.String(hidehdr),1) + !String.IsEqual(Skin.String(hidehdr),2)">只支持SDR</value>
 		<value>未知</value>
 	</variable>
 	<variable name="iconblack">
@@ -2990,8 +3037,14 @@
 		<value>$INFO[VideoPlayer.SubtitleCodec]</value>
 	</variable>					
     <variable name="dvmodeinfo">
-		<value condition="Window.IsActive(fullscreenvideo)">$MAP[dvmodemap, Window(playerprocessinfo).Property(DV.Mode)]</value>
+		<value condition="!String.IsEmpty(Window(playerprocessinfo).Property(DV.Mode))">$MAP[dvmodemap, Window(playerprocessinfo).Property(DV.Mode)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),dv)">[UPPERCASE]$VAR[HadesOutSignalVar][/UPPERCASE]</value>
+		<value>解码信息</value>
 	</variable>					
+    <variable name="gpuheadroom">
+		<value condition="!String.IsEmpty(Window(playerprocessinfo).Property(DV.Engine)) | !String.IsEmpty(Window(playerprocessinfo).Property(DV.GPURender)) | !String.IsEmpty(Window(Home).Property(hades.sys.gpu)) | !String.IsEmpty(Window(Home).Property(hades.dv.gpu))">[B]$INFO[Window(playerprocessinfo).Property(DV.Engine),, | ]$INFO[Window(playerprocessinfo).Property(DV.GPURender)]$INFO[Window(Home).Property(hades.sys.gpu),,%]$INFO[Window(Home).Property(hades.sys.gputemp), | ,]$INFO[Window(Home).Property(hades.dv.gpu), | ,ms]$INFO[Window(Home).Property(hades.dv.headroom), | ,ms][/B]</value>
+		<value>[B]0% | 0.00ms | 0.00ms[/B]</value>
+	</variable>							
     <variable name="sim‌Trad">
 		<value condition="String.Contains(ListItem.Label2,Simp) + String.Contains(ListItem.Label2,engli)">★简英双语</value>
 		<value condition="String.Contains(ListItem.Label2,Trad) + String.Contains(ListItem.Label2,engli)">★繁英双语</value>
@@ -3003,5 +3056,9 @@
 		<value condition="String.Contains(ListItem.Label2,defau)">默认</value>
 		<value condition="String.Contains(ListItem.Label2,script)">★检测中..</value>
 		<value>$INFO[ListItem.Label2]</value>
-	</variable>				
+	</variable>					
+    <variable name="hdmidevicevar">
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.connector))">$INFO[Window(Home).Property(hades.out.connector)]</value>
+		<value>$INFO[Skin.String(hdmidevice)]</value>
+	</variable>					
 </includes>

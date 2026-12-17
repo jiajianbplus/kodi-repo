@@ -1,3 +1,16 @@
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 import xbmc
 import xbmcaddon
 import xbmcgui
@@ -109,6 +122,164 @@ def update_actor_art_urls(conn, actor_id, new_art_urls):
         xbmc.log(f"[CastPhoto Script] Update actor art_urls Error: {str(e)}", xbmc.LOGERROR)
         return False
 
+def upsert_actor_art(cursor, actor_id, url):
+    """手动上传导演头像时同步写 art 表。
+
+    Task1 现在以 art 表为准，若只更新 actor.art_urls，下次进入详情页
+    又会被 art 表里的旧图覆盖，所以两处必须一起写。
+    """
+    try:
+        cursor.execute(
+            "SELECT art_id FROM art WHERE media_type='actor' AND media_id=? "
+            "AND type='thumb'", (actor_id,))
+        row = cursor.fetchone()
+        if row:
+            cursor.execute("UPDATE art SET url=? WHERE art_id=?", (url, row[0]))
+        else:
+            cursor.execute(
+                "INSERT INTO art (media_id, media_type, type, url) "
+                "VALUES (?, 'actor', 'thumb', ?)", (actor_id, url))
+        xbmc.log(f"[CastPhoto Script] Upserted art table for actor {actor_id}: {url}", xbmc.LOGDEBUG)
+        return True
+    except Exception as e:
+        xbmc.log(f"[CastPhoto Script] upsert_actor_art Error: {str(e)}", xbmc.LOGERROR)
+        return False
+
+
+def get_table_columns(cursor, table):
+    """取指定表的字段名列表（兼容不同 Kodi 版本的字段命名差异）"""
+    try:
+        cursor.execute("PRAGMA table_info(%s)" % table)
+        return [row[1] for row in cursor.fetchall()]
+    except Exception as e:
+        xbmc.log(f"[CastPhoto Script] get_table_columns({table}) Error: {str(e)}", xbmc.LOGERROR)
+        return []
+
+
+def fetch_director_actor_id_from_actor_link(cursor, media_type, media_id):
+    """在 actor_link 表里找 role='Director' 的行，返回其 actor_id。
+
+    Kodi 的 actor_link.role 存的是角色名，导演行固定为 'Director'
+    （真机实测 actor_link 中确有 role='Director' 的记录）。
+    """
+    try:
+        cursor.execute(
+            "SELECT actor_id FROM actor_link WHERE media_type=? AND media_id=? "
+            "AND role IS NOT NULL AND LOWER(TRIM(role))='director' "
+            "ORDER BY COALESCE(cast_order, 9999), actor_id LIMIT 1",
+            (media_type, media_id))
+        row = cursor.fetchone()
+        if row and row[0] is not None:
+            return int(row[0])
+    except Exception as e:
+        xbmc.log(f"[CastPhoto Script] actor_link query Error: {str(e)}", xbmc.LOGERROR)
+    return None
+
+
+def get_episode_tvshow_id(cursor, episode_id):
+    """取 episode 所属 tvshow 的 idShow。
+
+    Kodi 20/21 的 episode 表用 idShow，早期版本用 idTvshow，这里两种都兼容。
+    """
+    cols = get_table_columns(cursor, 'episode')
+    for col in ('idTvshow', 'idShow'):
+        if col not in cols:
+            continue
+        try:
+            cursor.execute(
+                "SELECT %s FROM episode WHERE idEpisode=? AND %s IS NOT NULL AND %s<>0 LIMIT 1"
+                % (col, col, col), (episode_id,))
+            row = cursor.fetchone()
+            if row and row[0]:
+                return int(row[0])
+        except Exception as e:
+            xbmc.log(f"[CastPhoto Script] episode.%s query Error: {str(e)}", xbmc.LOGERROR)
+    return None
+
+
+def fetch_actor_art_url(cursor, actor_id):
+    """取 actor 在 art 表里的图片地址：优先 type='thumb'，没有则取该演员任意类型的图。"""
+    try:
+        cursor.execute(
+            "SELECT url FROM art WHERE media_type='actor' AND media_id=? "
+            "AND type='thumb' AND url IS NOT NULL AND url<>'' "
+            "ORDER BY art_id LIMIT 1", (actor_id,))
+        row = cursor.fetchone()
+        if row and row[0]:
+            return row[0].strip()
+        cursor.execute(
+            "SELECT url FROM art WHERE media_type='actor' AND media_id=? "
+            "AND url IS NOT NULL AND url<>'' ORDER BY art_id LIMIT 1", (actor_id,))
+        row = cursor.fetchone()
+        if row and row[0]:
+            return row[0].strip()
+    except Exception as e:
+        xbmc.log(f"[CastPhoto Script] art query Error: {str(e)}", xbmc.LOGERROR)
+    return ''
+
+
+def resolve_director_candidates(cursor, dbtype, dbid):
+    """按优先级列出导演候选 (actor_id, 来源)，供后续逐个尝试取图。
+
+    1) director_link 表：media_id=dbid 且 media_type=dbtype
+    2) actor_link 表：media_type=dbtype 且 role='Director'（方式1）
+    3) actor_link 表：episode 所属 tvshow 的 media_type='tvshow' 且 role='Director'（方式2）
+    """
+    candidates = []
+
+    # 1) director_link
+    try:
+        cursor.execute(
+            "SELECT actor_id FROM director_link WHERE media_id=? AND media_type=? "
+            "ORDER BY actor_id LIMIT 1", (dbid, dbtype))
+        row = cursor.fetchone()
+        if row and row[0] is not None:
+            candidates.append((int(row[0]), 'director_link'))
+    except Exception as e:
+        xbmc.log(f"[CastPhoto Script] director_link query Error: {str(e)}", xbmc.LOGERROR)
+
+    # 2) actor_link 同级
+    actor_id = fetch_director_actor_id_from_actor_link(cursor, dbtype, dbid)
+    if actor_id is not None and all(actor_id != c[0] for c in candidates):
+        candidates.append((actor_id, 'actor_link[%s]' % dbtype))
+
+    # 3) episode 回溯所属 tvshow
+    if dbtype == 'episode':
+        show_id = get_episode_tvshow_id(cursor, dbid)
+        if show_id:
+            actor_id = fetch_director_actor_id_from_actor_link(cursor, 'tvshow', show_id)
+            if actor_id is not None and all(actor_id != c[0] for c in candidates):
+                candidates.append((actor_id, 'actor_link[tvshow=%d]' % show_id))
+
+    return candidates
+
+
+def resolve_director_actor(cursor, dbtype, dbid):
+    """解析导演 actor_id（找不到返回 None）"""
+    candidates = resolve_director_candidates(cursor, dbtype, dbid)
+    return candidates[0][0] if candidates else None
+
+
+def resolve_director_image(cursor, dbtype, dbid):
+    """解析导演照片，返回 (actor_id, art_url, source)。
+
+    按 director_link -> actor_link(同级) -> actor_link(tvshow) 依次尝试，
+    取到第一张可用图片为止；都没有图片时返回首个候选 actor_id 以便取名字。
+    """
+    candidates = resolve_director_candidates(cursor, dbtype, dbid)
+    if not candidates:
+        return None, '', None
+
+    for actor_id, source in candidates:
+        art_url = fetch_actor_art_url(cursor, actor_id)
+        if art_url:
+            xbmc.log(f"[CastPhoto Script] Director image found via {source} (actor_id={actor_id}): {art_url}", xbmc.LOGDEBUG)
+            return actor_id, art_url, source
+
+    xbmc.log(f"[CastPhoto Script] Director actor found but no image in art table: {candidates[0]}", xbmc.LOGDEBUG)
+    return candidates[0][0], '', candidates[0][1]
+
+
 def is_no_core():
     """
     检测当前系统是否为 No / LibreELEC 核心。
@@ -193,61 +364,62 @@ def execute_task1(db_path, dbtype, dbid):
         
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
-        
-        # 查询director_link表 - 现在同时检查media_id和media_type
-        cursor.execute("SELECT actor_id FROM director_link WHERE media_id = ? AND media_type = ?", (dbid, dbtype))
-        results = cursor.fetchall()
-        
-        xbmc.log(f"[CastPhoto Script] Task1 - Found {len(results)} rows in director_link table matching both media_id and media_type", xbmc.LOGDEBUG)
-        
-        if not results:
+
+        # 解析导演 actor_id 与照片地址。
+        # director_link 表在很多片库里是空的（真机实测 episode 类型 0 条），
+        # 所以按 director_link -> actor_link(同级) -> actor_link(tvshow) 依次回退。
+        actor_id, art_url, source = resolve_director_image(cursor, dbtype, dbid)
+        xbmc.log(f"[CastPhoto Script] Task1 - Director resolved via {source}, actor_id={actor_id}", xbmc.LOGDEBUG)
+
+        if not actor_id:
             conn.close()
-            xbmc.log(f"[CastPhoto Script] Task1 - No results found in director_link table matching both media_id and media_type", xbmc.LOGDEBUG)
+            xbmc.log(f"[CastPhoto Script] Task1 - No director found in director_link / actor_link", xbmc.LOGDEBUG)
             return
-            
-        # 由于我们已经在SQL中过滤了media_type，现在只需取第一个结果
-        target_row = results[0]
-        actor_id = target_row[0]
-        xbmc.log(f"[CastPhoto Script] Task1 - Actor ID: {actor_id}", xbmc.LOGDEBUG)
-        
-        # 查询actor表
-        cursor.execute("SELECT art_urls, name FROM actor WHERE actor_id = ?", (actor_id,))
-        actor_result = cursor.fetchone()
-        
-        xbmc.log(f"[CastPhoto Script] Task1 - Actor query result: {actor_result}", xbmc.LOGDEBUG)
-        
-        if actor_result and actor_result[0]:
-            art_urls = actor_result[0]
-            name = actor_result[1]  # 获取name字段
-            xbmc.log(f"[CastPhoto Script] Task1 - Raw art_urls: {art_urls}", xbmc.LOGDEBUG)
-            xbmc.log(f"[CastPhoto Script] Task1 - Actor name: {name}", xbmc.LOGDEBUG)
-            
-            # 只要art_urls非空，就设置directorimg标志
-            if art_urls and art_urls.strip():  # 检查art_urls是否非空
-                set_skin_string('directorimg', '1')
-                xbmc.log(f"[CastPhoto Script] Task1 - Set directorimg=1", xbmc.LOGDEBUG)
-                
-                # 检查当前ListItem.Director是否为空值
-                current_director = get_listitem_info('Director')
-                xbmc.log(f"[CastPhoto Script] Task1 - Current ListItem.Director: '{current_director}'", xbmc.LOGDEBUG)
-                
-                if not current_director or current_director.strip() == '':
-                    # 如果Director为空，设置directorname
-                    if name:
-                        set_skin_string('directorname', name)
-                        xbmc.log(f"[CastPhoto Script] Task1 - Set directorname={name}", xbmc.LOGDEBUG)
-                    else:
-                        xbmc.log(f"[CastPhoto Script] Task1 - Name field is empty, cannot set directorname", xbmc.LOGDEBUG)
-                
-                # 提取URL（如果包含<thumb></thumb>标签）
-                extracted_url = extract_url_from_thumb_tag(art_urls)
-                xbmc.log(f"[CastPhoto Script] Task1 - Extracted URL: {extracted_url}", xbmc.LOGDEBUG)
-                
-                # 直接设置directorurl为提取后的URL
-                set_skin_string('directorurl', extracted_url)
-                xbmc.log(f"[CastPhoto Script] Task1 - Set directorurl={extracted_url}", xbmc.LOGDEBUG)
+
+        # 导演照片改为以 art 表为准。
+        # actor.art_urls 是 scraper 写的冗余字段，常残留 https://wsrv.nl/?url=
+        # 代理（真机实测 1982 条），直接喂给皮肤 <texture> 会报
+        # SSL connect error(35)，导演照片全白。art 表则由 jukuposter.py
+        # 统一落盘到 Thumbnails/juku_art/，是本地绝对路径，零外网依赖。
+        cursor.execute("SELECT name FROM actor WHERE actor_id = ?", (actor_id,))
+        name_row = cursor.fetchone()
+        name = name_row[0] if name_row else None
+
+        xbmc.log(f"[CastPhoto Script] Task1 - art table thumb: {art_url}", xbmc.LOGDEBUG)
+
+        # 同时读旧的冗余字段做补充：jukuposter.py 也会把 actor.art_urls 落盘，
+        # 偶尔 art 表那张图取不到但这里已落盘，此时优先用本地文件。
+        cursor.execute("SELECT art_urls FROM actor WHERE actor_id = ?", (actor_id,))
+        legacy = cursor.fetchone()
+        legacy_url = extract_url_from_thumb_tag(legacy[0]).strip() if legacy and legacy[0] else ''
+        xbmc.log(f"[CastPhoto Script] Task1 - actor.art_urls: {legacy_url}", xbmc.LOGDEBUG)
+
+        # 以 art 表为主，但在两个字段里优先挑本地绝对路径（零外网依赖）
+        image_url = next((u for u in (art_url, legacy_url) if u.startswith('/')), '')
+        if not image_url:
+            image_url = art_url or legacy_url
+
+        if image_url:
+            set_skin_string('directorimg', '1')
+            xbmc.log(f"[CastPhoto Script] Task1 - Set directorimg=1", xbmc.LOGDEBUG)
+
+            # 检查当前ListItem.Director是否为空值
+            current_director = get_listitem_info('Director')
+            xbmc.log(f"[CastPhoto Script] Task1 - Current ListItem.Director: '{current_director}'", xbmc.LOGDEBUG)
+
+            if not current_director or current_director.strip() == '':
+                if name:
+                    set_skin_string('directorname', name)
+                    xbmc.log(f"[CastPhoto Script] Task1 - Set directorname={name}", xbmc.LOGDEBUG)
+                else:
+                    xbmc.log(f"[CastPhoto Script] Task1 - Name field is empty, cannot set directorname", xbmc.LOGDEBUG)
+
+            # 兼容 art 表里偶尔存在的 <thumb></thumb> 包装
+            extracted_url = extract_url_from_thumb_tag(image_url)
+            set_skin_string('directorurl', extracted_url)
+            xbmc.log(f"[CastPhoto Script] Task1 - Set directorurl={extracted_url}", xbmc.LOGDEBUG)
         else:
-            xbmc.log(f"[CastPhoto Script] Task1 - No art_urls found or art_urls is empty", xbmc.LOGDEBUG)
+            xbmc.log(f"[CastPhoto Script] Task1 - No director image found", xbmc.LOGDEBUG)
         
         conn.close()
         xbmc.log(f"[CastPhoto Script] Task1 completed", xbmc.LOGDEBUG)
@@ -436,17 +608,20 @@ def handle_director_option():
                 conn = sqlite3.connect(db_path)
                 cursor = conn.cursor()
                 
-                # 在director_link表中查找匹配的记录
-                cursor.execute("SELECT actor_id FROM director_link WHERE media_id = ? AND media_type = ?", (dbid, dbtype))
-                result = cursor.fetchone()
-                
-                if result:
+                # 查找该媒体对应的导演演员：
+                # director_link 找不到时回退到 actor_link（方式1：同级 role='Director'；
+                # 方式2：episode 所属 tvshow 的 role='Director'），
+                # 避免重复新建 actor 记录。
+                actor_id = resolve_director_actor(cursor, dbtype, dbid)
+                xbmc.log(f"[CastPhoto Script] Resolved director actor_id: {actor_id}", xbmc.LOGDEBUG)
+
+                if actor_id is not None:
                     # 情况1：找到了匹配的记录
-                    actor_id = result[0]
                     xbmc.log(f"[CastPhoto Script] Found existing actor_id: {actor_id}", xbmc.LOGDEBUG)
                     
-                    # 更新actor表中的art_urls字段
+                    # 更新actor表中的art_urls字段，并同步 art 表（Task1 以 art 表为准）
                     cursor.execute("UPDATE actor SET art_urls = ? WHERE actor_id = ?", (image_path, actor_id))
+                    upsert_actor_art(cursor, actor_id, image_path)
                     conn.commit()
                     xbmc.log(f"[CastPhoto Script] Updated actor {actor_id} art_urls to: {image_path}", xbmc.LOGDEBUG)
                     
@@ -473,6 +648,7 @@ def handle_director_option():
                     # 在actor表中插入新记录
                     cursor.execute("INSERT INTO actor (actor_id, name, art_urls) VALUES (?, ?, ?)", 
                                    (new_actor_id, director_name, image_path))
+                    upsert_actor_art(cursor, new_actor_id, image_path)
                     conn.commit()
                     xbmc.log(f"[CastPhoto Script] Inserted new actor with id: {new_actor_id}, name: {director_name}, art_urls: {image_path}", xbmc.LOGDEBUG)
                     

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-	<defaultcontrol always="true">2</defaultcontrol>
+	<defaultcontrol>11</defaultcontrol>
 	<coordinates>
 		<left>360</left>
 		<top>110</top>
@@ -117,8 +117,12 @@
                          <width>427</width>
                          <height>240</height>
 						<control type="image">
+						 <left>7</left>
+                        <top>8</top>
+                         <width>411</width>
+                         <height>224</height>
 						<aspectratio>stretch</aspectratio>
-						<texture fallback="defaultvideocover.png" diffuse="diffuse/landscape_w356_h200.png">$VAR[Image_Landscape]</texture>
+						<texture fallback="common/corner.png" diffuse="diffuse/landscape_w356_h200.png">$VAR[Image_Landscape]</texture>
 					</control>
 					 <control type="label">
                     <font>font10</font>
@@ -155,7 +159,7 @@
 					<control type="image">
 						<aspectratio>stretch</aspectratio>
 							<texture infill="false" border="14" colordiffuse="$INFO[Skin.String(customcolor)]">diffuse/selectbox_thin.png</texture>
-						<visible>Control.HasFocus(11)</visible>
+							<animation effect="fade" start="100" end="50" time="0" reversible="false" condition="!Control.HasFocus(11)">conditional</animation>
 					</control>
 						<control type="image">
 						 <left>7</left>
@@ -163,7 +167,7 @@
                          <width>411</width>
                          <height>224</height>
 						<aspectratio>stretch</aspectratio>
-						<texture fallback="defaultvideocover.png"  diffuse="diffuse/landscape_w356_h200.png">$VAR[Image_Landscape]</texture>
+						<texture fallback="blackback.png"  diffuse="diffuse/landscape_w356_h200.png">$VAR[Image_Landscape]</texture>
 					</control>
 					 <control type="label">
                     <font>font10</font>

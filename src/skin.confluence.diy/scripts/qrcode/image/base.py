@@ -1,0 +1,2 @@
+class BaseImage:
+    pass

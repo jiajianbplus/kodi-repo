@@ -182,6 +182,7 @@
                     <texture diffuse="diffuse/circle.png" colordiffuse="ffededed">$VAR[Image_OSD_StudioIcon]</texture>
                 </control>
 				<visible>!String.IsEmpty(VideoPlayer.Studio) | !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Studio.1.Name))</visible>
+				<visible>System.AddonIsEnabled(resource.images.studios.coloured) + System.HasAddon(resource.images.studios.coloured)</visible>
 			</control>
             <control type="label">
                 <left>-40</left>

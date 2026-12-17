@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-免授权引导（影院版 / 基于 2026.10.2.2）
+免授权引导（影院版 / 基于 2026.12.1.4）
 ------------------------------------------------
-原皮肤在开机时会通过 skinauto.py + skinupdate.py 执行联网授权校验与 OTA 更新。
+原皮肤开机时的联网授权校验与 OTA 更新机制已整体移除。
 本脚本在皮肤加载最早期直接把授权相关标志位写为“已通过”，
 使整皮中所有依赖 Skin.String(authfail) / skinlogofail 的可见性判断
 一律走“已授权”分支，从而彻底跳过授权验证。
@@ -19,6 +19,11 @@ xbmc.executebuiltin('Skin.SetString(authfail,0)')
 xbmc.executebuiltin('Skin.SetString(skinlogofail,0)')
 # 屏蔽更新提示
 xbmc.executebuiltin('Skin.SetString(skincanupdate,0)')
+
+# 授权展示走“已授权”分支（创始用户：skinauth 非空 + authdate 在 250904..250910）
+xbmc.executebuiltin('Skin.SetString(skinauth,10000)')
+xbmc.executebuiltin('Skin.SetString(skinauthhide,影院版)')
+xbmc.executebuiltin('Skin.SetString(authdate,250905)')
 # 清掉可能残留的授权失败窗口属性
 xbmc.executebuiltin('ClearProperty(authfail,Home)')
 

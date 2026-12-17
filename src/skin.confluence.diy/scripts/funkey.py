@@ -1,5 +1,18 @@
 # -*- coding: utf-8 -*-
 
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
+
 import xbmc
 import xbmcgui
 import xbmcvfs
@@ -10,6 +23,8 @@ import shutil
 
 # ------------------- 核心配置参数（可自定义修改） -------------------
 BUTTON_CONFIGS = [
+    {"name": "确认键(全局生效)", "function": "Select"},
+    {"name": "菜单键(全局生效)", "function": "ContextMenu"},
     {"name": "一键呼出搜索(全局生效)", "function": "RunScript(special://skin/scripts/search.py,select)"},
     {"name": "一键启动巨库(需安装巨库插件)(全局生效)", "function": "RunAddon(plugin.video.juku)"},
     {"name": "一键呼出影视分库页面(全局生效)", "function": "ActivateWindow(Favouritesbrowser)"},
@@ -23,6 +38,7 @@ BUTTON_CONFIGS = [
     {"name": "一键快速关机(全局生效)", "function": "RunScript(special://skin/scripts/fastoff.py)"},
     {"name": "一键截图(全局生效)", "function": "Screenshot"},
     {"name": "一键呼出信息页(播放中生效)", "function": "playerprocessinfo"},
+    {"name": "设置暂停快捷键(播放中生效)", "function": "PlayPause"},
     {"name": "一键呼出Tinyppi信息页(播放中生效)", "function": "RunAddon(script.tinyppi)"},
     {"name": "一键呼出字幕(播放中生效)", "function": "activatewindow(1144)"},
     {"name": "一键呼出音轨(播放中生效)", "function": "activatewindow(1145)"},
@@ -42,8 +58,10 @@ BUTTON_CONFIGS = [
     {"name": "1.5倍速播放(播放中生效)", "function": "PlayerControl(tempo(1.5))"},
     {"name": "快进(播放中生效)", "function": "FastForward"},
     {"name": "回退(播放中生效)", "function": "Rewind"},
-    {"name": "下一集/频道/首(播放中生效)", "function": "RunScript(special://skin/scripts/nextitem.py,next)"},
-    {"name": "上一集/频道/首(播放中生效)", "function": "RunScript(special://skin/scripts/nextitem.py,Previous)"},
+    {"name": "下一章/首(播放中生效)", "function": "SkipNext"},
+    {"name": "上一章/首(播放中生效)", "function": "SkipPrevious"},
+    {"name": "下一集/频道(播放中生效)", "function": "RunScript(special://skin/scripts/nextitem.py,next)"},
+    {"name": "上一集/频道(播放中生效)", "function": "RunScript(special://skin/scripts/nextitem.py,Previous)"},
     {"name": "快进10分钟(播放中生效)", "function": "BigStepForward"},
     {"name": "快退10分钟(播放中生效)", "function": "BigStepBack"},
     {"name": "呼出音频偏移窗口(播放中生效)", "function": "AudioDelay"},

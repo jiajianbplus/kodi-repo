@@ -1,4 +1,17 @@
 # -*- coding: utf-8 -*-
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 """定位 Kodi 当前正在使用的数据库 (MyVideosNNN.db / TexturesNN.db)。
 
 可在两种环境运行:

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog">
 	<defaultcontrol always="true">100</defaultcontrol>
-	<onload condition="String.Contains(Skin.String(BuildDate),libre) | String.Contains(Skin.String(BuildDate),No) | String.Contains(System.KernelVersion,22) | String.Contains(System.KernelVersion,libre)">RunScript(special://skin/scripts/informat.py)</onload>
+	<onload condition="String.Contains(Skin.String(BuildDate),libre) | String.Contains(Skin.String(BuildDate),No) | String.Contains(System.KernelVersion,22.0) | String.Contains(System.KernelVersion,libre)">RunScript(special://skin/scripts/informat.py)</onload>
 	<onload condition="!String.Contains(Skin.String(BuildDate),libre) + !String.Contains(Skin.String(BuildDate),No) + !String.Contains(System.KernelVersion,libre) + !System.ShowExitButton">RunScript(special://skin/scripts/informatng.py)</onload>
 	<onload condition="[String.Contains(Skin.String(BuildDate),No) | String.Contains(System.KernelVersion,22)] + !System.HasAddon(script.module.sidedata)">InstallAddon(script.module.sidedata)</onload>
     <onunload condition="!String.IsEmpty(Skin.String(cpuperusage))">Skin.SetString(cpuperusage,"")</onunload>

@@ -1,5 +1,19 @@
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 import sys
 import xbmc
+import xbmcvfs
 # ---- 日志脱敏（防止局域网/WebDAV 路径中的用户名密码明文写入日志）----
 try:
     from logmask import sanitize_credentials
@@ -315,9 +329,36 @@ def ensure_path_decoded(path_string):
     """兼容旧接口"""
     return deep_unquote(path_string)
 
+def has_bdmv_folder(dir_path):
+    """
+    检查指定目录下是否包含 'BDMV' 或 'bdmv' 子文件夹。
+    用于确认该目录是否为蓝光原盘根目录。
+    """
+    if not dir_path:
+        return False
+    
+    # 确保路径以分隔符结尾，以便 listdir 正确工作
+    clean_dir = dir_path.rstrip('/\\')
+    
+    try:
+        # 使用 xbmcvfs.listdir 获取目录内容
+        # 返回值为 (dirs, files)
+        dirs, files = xbmcvfs.listdir(clean_dir)
+        
+        # 检查 dirs 列表中是否有 BDMV 或 bdmv (不区分大小写比较)
+        for d in dirs:
+            if d.lower() == 'bdmv':
+                return True
+    except Exception as e:
+        # 如果读取失败（权限问题或网络问题），保守返回 False
+        log_msg(f"Check BDMV folder failed for {clean_dir}: {e}")
+        
+    return False
+
 def clean_bluray_path(path_string):
     """
     清理蓝光/UDF 虚拟路径前缀及 BDMV 路径后缀。
+    优化：仅在确认存在 BDMV 文件夹时才追加 index.bdmv。
     """
     if not path_string:
         return path_string
@@ -339,13 +380,25 @@ def clean_bluray_path(path_string):
         start_idx = offset + bdmv_match.start()
         path_string = path_string[:start_idx]
 
-    # 3. 处理结尾字符
+    # 3. 处理结尾字符并验证 BDMV 结构
     sep_pattern = r'(%2f|/)$'
     
+    # 情况 A: 以 .iso 结尾 (通常不需要追加 index.bdmv，除非是挂载后的行为，这里保持原样或去掉末尾斜杠)
     if re.search(r'\.iso' + sep_pattern, path_string, re.IGNORECASE):
         path_string = re.sub(sep_pattern, '', path_string, flags=re.IGNORECASE)
+        
+    # 情况 B: 以 / 或 %2f 结尾 (可能是目录)
     elif re.search(sep_pattern, path_string, re.IGNORECASE):
-        path_string = path_string + "BDMV/index.bdmv"
+        # 先去掉末尾的分隔符，得到纯净的目录路径
+        clean_dir_path = re.sub(sep_pattern, '', path_string, flags=re.IGNORECASE)
+        
+        # 【核心优化】检查该目录下是否真的存在 BDMV 文件夹
+        if has_bdmv_folder(clean_dir_path):
+            # 确认为蓝光原盘，追加标准入口文件
+            path_string = clean_dir_path + "/BDMV/index.bdmv"
+        else:
+            # 不是蓝光原盘（可能是剧集文件夹或其他），保持目录路径，去掉末尾斜杠
+            path_string = clean_dir_path
 
     return path_string
 
@@ -601,4 +654,4 @@ def main():
         log_msg("Failed to extract valid path")
 
 if __name__ == "__main__":
-    main()
+    main() 

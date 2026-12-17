@@ -4,6 +4,7 @@
 	<onload condition="!Skin.HasSetting(offresume) + ListItem.IsResumable + !Window.IsVisible(MovieInformation) + !String.IsEqual(Skin.String(plhistory),1)">setfocus(3000)</onload>
 	<onload condition="Window.IsVisible(videos) + String.IsEmpty(ListItem.DBTYPE) + !Skin.HasSetting(simpletmdb) + !ListItem.IsResumable + String.IsEmpty(ListItem.AddonName) + !String.IsEqual(Skin.String(plhistory),1)">setfocus(6000)</onload>
 	<onunload>Skin.SetString(strmhide,"")</onunload>
+	<onunload>ClearProperty(listitem.poster,home)</onunload>
 	<include>dialogeffect</include>
 	<coordinates>
 		<left>0</left>
@@ -20,14 +21,14 @@
 	<control type="group">
 		<left>410</left>
 		<top>162</top>
-		<animation effect="slide" start="0,0" end="235,0" time="0" condition="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)">conditional</animation>
+		<animation effect="slide" start="0,0" end="235,0" time="0" condition="String.IsEmpty(Window(home).Property(ListItem.poster)) + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)">conditional</animation>
 		<control type="image">
 			<description>background image</description>
 			<top>0</top>
 			<width>1100</width>
 			<height>755</height>
 			<texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
-            <visible>!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(season.poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster)) | !String.IsEmpty(ListItem.Icon)</visible>					 
+            <visible>!String.IsEmpty(Window(home).Property(ListItem.poster)) | !String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(season.poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster)) | !String.IsEmpty(ListItem.Icon)</visible>					 
 		</control>
 		<control type="image">
 			<description>background image</description>
@@ -35,7 +36,7 @@
 			<width>630</width>
 			<height>755</height>
 			<texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
-            <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)</visible>					 
+            <visible>String.IsEmpty(Window(home).Property(ListItem.poster)) + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)</visible>					 
 		</control>
 		<control type="label">
 				<left>20</left>
@@ -67,7 +68,7 @@
             <bordersize>0</bordersize>
 			<aspectratio>keep</aspectratio>
             <texture>$VAR[skinlogoimage]</texture>
-		    <animation effect="slide" start="0,0" end="-470,0" time="0" condition="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)">conditional</animation>
+		    <animation effect="slide" start="0,0" end="-470,0" time="0" condition="String.IsEmpty(Window(home).Property(ListItem.poster)) + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)">conditional</animation>
         </control>
 		<control type="image">
             <top>70</top>
@@ -75,7 +76,7 @@
             <left>20</left>
 			<width>1060</width>
             <texture colordiffuse="$INFO[Skin.String(customcolor)]">common/white.png</texture>
-            <visible>!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(season.poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster)) | !String.IsEmpty(ListItem.Icon)</visible>			
+            <visible>!String.IsEmpty(Window(home).Property(ListItem.poster)) | !String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(season.poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster)) | !String.IsEmpty(ListItem.Icon)</visible>			
         </control>
 		<control type="image">
             <top>70</top>
@@ -83,7 +84,7 @@
             <left>20</left>
 			<width>590</width>
             <texture colordiffuse="$INFO[Skin.String(customcolor)]">common/white.png</texture>
-            <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)</visible>						
+            <visible>String.IsEmpty(Window(home).Property(ListItem.poster)) + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)</visible>						
         </control>
 		<control type="grouplist" id="996">
 			<description>grouplist for context buttons</description>
@@ -95,7 +96,7 @@
 			<height>618</height>
 			<itemgap>5</itemgap>
 			<pagecontrol>60</pagecontrol>
-		    <animation effect="slide" start="0,0" end="-470,0" time="0" condition="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)">conditional</animation>
+		    <animation effect="slide" start="0,0" end="-470,0" time="0" condition="String.IsEmpty(Window(home).Property(ListItem.poster)) + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)">conditional</animation>
 		<control type="button" id="6000">
 			<description>button template</description>
 			<left />
@@ -112,6 +113,7 @@
 			<include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
 			<onclick>RunScript(special://skin/scripts/checkforbxy.py)</onclick>
 			<visible>Window.IsVisible(videos) + String.IsEmpty(ListItem.DBTYPE) + !Skin.HasSetting(simpletmdb) + String.IsEmpty(ListItem.AddonName) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+			 <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 		</control>
 		<control type="button" id="3000">
 			<description>button template</description>
@@ -159,7 +161,8 @@
 				     <include condition="!String.IsEmpty(Skin.String(customcolor))">homebuttonct</include>
 				     <include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
 			<onclick>RunScript(special://skin/scripts/deletlib.py,file)</onclick>
-			<visible>Window.IsVisible(videos) + !String.IsEmpty(ListItem.DBTYPE) + String.IsEmpty(ListItem.AddonName) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+			<visible>[!String.IsEmpty(ListItem.DBTYPE) | !String.IsEmpty(Window(home).Property(ListItem.poster))] + String.IsEmpty(ListItem.AddonName) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+			<visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 		</control>
 		<control type="button" id="6001">
 			<description>button template</description>
@@ -177,6 +180,7 @@
 				     <include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
 			<onclick>RunScript(special://skin/scripts/checkforbxy.py)</onclick>
 			<visible>Window.IsVisible(videos) + String.IsEmpty(ListItem.DBTYPE) + Skin.HasSetting(simpletmdb) + String.IsEmpty(ListItem.AddonName) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+					 <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 		</control>
 		<control type="button" id="2000">
 			<description>button template</description>
@@ -195,6 +199,7 @@
 			<onclick>RunScript(special://skin/scripts/cd2strm.py,addstrm)</onclick>
 			<visible>[String.Contains(ListItem.FileNameAndPath,nfs) | String.Contains(ListItem.FileNameAndPath,smb) | String.Contains(ListItem.FileNameAndPath,115)] + !Window.IsVisible(MovieInformation) + Skin.HasSetting(cd2strm) + !String.Contains(ListItem.FileNameAndPath,videos\strm) + !String.Contains(ListItem.FileNameAndPath,videos/strm)</visible>
 			<visible>!String.IsEqual(Skin.String(strmhide),1) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+					 <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 		</control>
 		<control type="button" id="2001">
 			<description>button template</description>
@@ -213,6 +218,7 @@
 			<onclick>RunScript(special://skin/scripts/strmsource.py,deletstrm)</onclick>
 			<visible>[String.Contains(ListItem.FileNameAndPath,videos\strm) | String.Contains(ListItem.FileNameAndPath,videos/strm)] + !Window.IsVisible(MovieInformation) + Skin.HasSetting(cd2strm)</visible>
 			<visible>!String.IsEqual(Skin.String(strmhide),1) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+					 <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 		</control>
 		<control type="button" id="5000">
 			<description>button template</description>
@@ -231,6 +237,7 @@
 			<onclick>RunScript(special://skin/scripts/filterlink.py,menu)</onclick>
 			<visible>[Container.Content(Movies) | Container.Content(Tvshows) | Container.Content(Sets)] + Skin.HasSetting(filtenable) + !Window.IsVisible(MovieInformation) + [String.Contains(ListItem.Filename,iso) | [!String.Contains(ListItem.Filename,iso) + !ListItem.IsResumable]]</visible>
 			<visible>!String.IsEqual(Skin.String(strmhide),1) + !String.IsEqual(Skin.String(plhistory),1)</visible>
+					 <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 		</control>
 		<control type="button" id="5001">
 			<width>450</width>
@@ -245,6 +252,7 @@
 				     <include condition="String.IsEmpty(Skin.String(customcolor))">homebuttondf</include>
 			<onclick>RunScript(special://skin/scripts/covermanager.py,simple)</onclick>
 			<visible>Container.Content(favourites) | String.Contains(ListItem.FileNameAndPath,favourites:)</visible>
+					 <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 		</control>
 		</control>
 	    <control type="scrollbar" id="60">
@@ -260,7 +268,7 @@
 			<onleft>996</onleft>
 			<onright>996</onright>
 			<orientation>vertical</orientation>
-		    <animation effect="slide" start="0,0" end="-470,0" time="0" condition="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)">conditional</animation>
+		    <animation effect="slide" start="0,0" end="-470,0" time="0" condition="String.IsEmpty(Window(home).Property(ListItem.poster)) + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Icon)">conditional</animation>
 		</control>
 	</control>
 	</controls>

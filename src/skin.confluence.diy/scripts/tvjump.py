@@ -1,4 +1,17 @@
 # -*- coding: utf-8 -*-
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 import xbmc
 import xbmcgui
 import xbmcvfs
@@ -834,6 +847,9 @@ class ContinuousPlayMonitor(xbmc.Monitor):
         self.xml_tree = self._load_xml_tree()
 
         self.current_title = None
+        self.current_playing_file = None
+        self.intro_playback_sample = None
+        self.intro_played_seconds = 0.0
         self.current_folder_path = None
         self.current_dbid = None
         self.current_id_show = None
@@ -959,6 +975,38 @@ class ContinuousPlayMonitor(xbmc.Monitor):
             message = f"未找到 {'和'.join(missing_parts)} 记录，请短按'记录键'设置。"
             show_notification("提示", message, xbmcgui.NOTIFICATION_INFO, 5000)
 
+    def _intro_playback_ready(self):
+        if not self.player.isPlayingVideo() or xbmc.getCondVisibility(
+            "Player.Caching | Player.Paused | Player.Seeking"
+        ):
+            self.intro_playback_sample = None
+            self.intro_played_seconds = 0.0
+            return False
+
+        try:
+            position = self.player.getTime()
+        except RuntimeError:
+            self.intro_playback_sample = None
+            self.intro_played_seconds = 0.0
+            return False
+
+        now = time.monotonic()
+        previous = self.intro_playback_sample
+        self.intro_playback_sample = (position, now)
+        if previous is not None:
+            previous_position, previous_time = previous
+            advance = position - previous_position
+            elapsed = now - previous_time
+            if 0 < advance <= elapsed + 0.5:
+                self.intro_played_seconds += min(advance, elapsed)
+            elif advance != 0:
+                self.intro_played_seconds = 0.0
+        return self.intro_played_seconds >= 2.0
+
+    def _show_intro_prompt(self):
+        xbmcgui.Window(10000).setProperty("Minsk.IntroPlayingFile", self.current_playing_file)
+        xbmc.executebuiltin("ActivateWindow(1121)")
+
     def run(self):
         """监控器主循环。"""
         log("持续监控已启动。")
@@ -989,13 +1037,27 @@ class ContinuousPlayMonitor(xbmc.Monitor):
             # 获取总时长
             total_duration_sec = parse_time_string(xbmc.getInfoLabel("Player.Duration(hh:mm:ss)"))
 
-            if current_title and current_title != self.current_title:
+            try:
+                playing_file = self.player.getPlayingFile()
+            except RuntimeError:
+                playing_file = ""
+            if current_title and playing_file and (
+                current_title != self.current_title or playing_file != self.current_playing_file
+            ):
+                self.current_playing_file = playing_file
+                self.intro_playback_sample = None
+                self.intro_played_seconds = 0.0
                 self._reinitialize_for_new_episode(current_title, current_folder_path, current_dbid)
+                self._intro_playback_ready()
                 time.sleep(1)
                 continue
 
             # 片头判断：已播放时间 < 记录的片头秒数
-            if not self.has_handled_opening and self.start_seconds is not None:
+            if (
+                not self.has_handled_opening and self.start_seconds is not None
+                and playing_file and playing_file == self.current_playing_file
+                and self._intro_playback_ready()
+            ):
                 # 检查是否为双片头标记模式
                 start_times = []
                 
@@ -1031,7 +1093,7 @@ class ContinuousPlayMonitor(xbmc.Monitor):
                         formatted_time = format_seconds(large_time)
                         xbmc.executebuiltin(f"Skin.SetString(epintro,{formatted_time})")
                         xbmc.executebuiltin(f"Skin.SetString(epintross,{small_time})")
-                        xbmc.executebuiltin("ActivateWindow(1121)")
+                        self._show_intro_prompt()
                         
                         self.has_handled_opening = True
                         log(f"双片头标记模式：已播放 {played_time_sec}s，标记范围 [{small_time}, {large_time}]，剩余跳过时间 {remaining_skip_time}s，执行跳转操作")
@@ -1051,7 +1113,7 @@ class ContinuousPlayMonitor(xbmc.Monitor):
                         adjusted_seconds = max(0, self.start_seconds - 5)  # 片头秒数减去5秒
                         xbmc.executebuiltin(f"Skin.SetString(epintro,{formatted_time})")
                         xbmc.executebuiltin(f"Skin.SetString(epintross,{adjusted_seconds})")
-                        xbmc.executebuiltin("ActivateWindow(1121)")
+                        self._show_intro_prompt()
                         
                         self.has_handled_opening = True
                     elif played_time_sec > self.start_seconds:

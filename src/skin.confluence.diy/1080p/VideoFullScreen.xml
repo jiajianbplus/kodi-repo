@@ -8,7 +8,7 @@
 	<onload condition="!Skin.HasSetting(autozoom)">RunScript(special://skin/scripts/videozoom.py,auto)</onload>
 	<onload>RunScript(special://skin/scripts/filesize.py,delay)</onload>
 	<onload>RunScript(special://skin/scripts/epsub.py,sub)</onload>
-	<onload>RunScript(special://skin/scripts/embypath.py,play)</onload>		
+	<onload>RunScript(special://skin/scripts/embypath.py,play)</onload>
 	<onload condition="!String.Contains(Skin.String(BuildDate),avdv) + !String.Contains(Skin.String(BuildDate),No) + !String.Contains(Skin.String(BuildDate),F9) + !String.Contains(Skin.String(BuildDate),F10)">RunScript(special://skin/scripts/leinfo.py,play)</onload>	
 	<onload condition="!Skin.HasSetting(offsdr) + [[!String.Contains(System.SupportedHDRTypes,HDR) + !String.IsEqual(Skin.String(hidehdr),1)] | Skin.HasSetting(forcesdr)] + !String.Contains(Player.Process(video.source.hdr.type),SDR) + !String.Contains(Player.Process(amlogic.vs10.mode),sdr)">AlarmClock(transtosdr,Action(vs10.sdr),00:01,silent)</onload>
 	<onload condition="Window.IsVisible(1130)">Dialog.Close(1130)</onload>
@@ -24,7 +24,7 @@
     <onunload condition="!String.IsEmpty(Skin.String(osdartlogo))">Skin.SetString(osdartlogo,"")</onunload>
     <onunload condition="!String.IsEmpty(Skin.String(osdposter))">Skin.SetString(osdposter,"")</onunload>
     <onunload condition="!String.IsEmpty(Skin.String(hidelogo))">Skin.SetString(hidelogo,"")</onunload>
-    <onunload condition="String.IsEqual(Skin.String(plhistory),1) + !Skin.HasSetting(subhistory)">AlarmClock(endhistory,RunScript(special://skin/scripts/history.py),00:03,silent)</onunload>
+    <onunload condition="String.IsEqual(Skin.String(plhistory),1) + !Skin.HasSetting(subhistory)">AlarmClock(endhistory,RunScript(special://skin/scripts/history.py,auto=1),00:00:02,silent)</onunload>
     <onunload condition="String.IsEqual(Skin.String(minskinfo),1)">RunScript(special://skin/scripts/leinfo.py,stop)</onunload>
 	<depth>DepthOSD+</depth>
 	<coordinates>
@@ -1368,6 +1368,11 @@
 			<visible>!Skin.HasSetting(ShowLogosFullscreen)</visible>
 			<visible>String.IsEqual(Player.Process(av.change),1) | String.IsEqual(Skin.string(hidelogo),0)</visible>
 			<visible>!VideoPlayer.Content(LiveTV)</visible>
+		    <animation effect="slide" time="0" start="0,0" end="-50,-820" condition="!Skin.HasSetting(ShowLogosFullscreen) + Skin.HasSetting(lefttop)">conditional</animation>
+		    <animation effect="slide" time="0" start="0,0" end="1605,-820" condition="!Skin.HasSetting(ShowLogosFullscreen) + Skin.HasSetting(righttop) + [String.Contains(Player.Process(amlogic.vs10.mode),Bypass) | [String.IsEqual(Player.Process(video.source.hdr.type.raw), 3) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)]]">conditional</animation>
+		    <animation effect="slide" time="0" start="0,0" end="1475,-820" condition="!Skin.HasSetting(ShowLogosFullscreen) + Skin.HasSetting(righttop) + [!String.Contains(Player.Process(amlogic.vs10.mode),Bypass) | [!String.IsEqual(Player.Process(video.source.hdr.type.raw), 3) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)]]">conditional</animation>
+		    <animation effect="slide" time="0" start="0,0" end="1605,0" condition="!Skin.HasSetting(ShowLogosFullscreen) + Skin.HasSetting(rightbottom) + [String.Contains(Player.Process(amlogic.vs10.mode),Bypass) | [String.IsEqual(Player.Process(video.source.hdr.type.raw), 3) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)]]">conditional</animation>
+		    <animation effect="slide" time="0" start="0,0" end="1475,0" condition="!Skin.HasSetting(ShowLogosFullscreen) + Skin.HasSetting(rightbottom) + [!String.Contains(Player.Process(amlogic.vs10.mode),Bypass) | [!String.IsEqual(Player.Process(video.source.hdr.type.raw), 3) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)]]">conditional</animation>
 		    <animation effect="fade" time="300" start="100" end="0" condition="Window.IsVisible(VideoOSD)">conditional</animation>
 			<animation type="Hidden">
 				<effect type="fade" start="100" end="0" delay="2500" time="500"/>
@@ -1381,7 +1386,7 @@
 			</include-->
 			<include content="VideoCodecFlag">
 				<param name="groupId">42</param><param name="imageId">43</param>
-				<param name="visible">[String.IsEqual(Player.Process(video.source.hdr.type.raw), 0) + [String.Contains(Player.Process(amlogic.vs10.mode),Bypass) | String.Contains(Player.Process(amlogic.vs10.mode),sdr)]] | [String.Contains(System.KernelVersion,libre) + String.IsEmpty(VideoPlayer.HdrType)]</param>
+				<param name="visible">[String.IsEqual(Player.Process(video.source.hdr.type.raw), 0) + String.Contains(Player.Process(amlogic.vs10.mode),Bypass)] | [String.Contains(System.KernelVersion,libre) + String.IsEmpty(VideoPlayer.HdrType)]</param>
 				<param name="texture">flags/fullscreen/01.png</param>
 			</include>
 			<include content="VideoCodecFlag">
@@ -1421,39 +1426,24 @@
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">48</param><param name="imageId">49</param>
-				<param name="visible">[Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) | Integer.IsEqual(Player.Process(video.source.hdr.type.raw),1)] + String.Contains(Player.Process(amlogic.vs10.mode),sdr)</param>
+				<param name="visible">!String.Contains(Player.Process(amlogic.vs10.mode),Bypass) + String.Contains(Player.Process(amlogic.vs10.mode),sdr)</param>
 				<param name="texture">flags/fullscreen/0vs.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">48</param><param name="imageId">49</param>
-				<param name="visible">[Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)] | [String.Contains(System.KernelVersion,libre) + String.Contains(VideoPlayer.HdrType,vision)]</param>
+				<param name="visible">[Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision) + !String.Contains(Player.Filenameandpath,imax)] | [String.Contains(System.KernelVersion,libre) + String.Contains(VideoPlayer.HdrType,vision)]</param>
 				<param name="texture">flags/fullscreen/401.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">48</param><param name="imageId">49</param>
-				<param name="visible">String.IsEqual(Player.Process(video.source.hdr.type.raw), 2) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
+				<param name="visible">!String.IsEqual(Player.Process(video.source.hdr.type.raw), 3) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
 				<param name="texture">flags/fullscreen/400vs.png</param>
 			</include>
 			<include content="VideoCodecFlag">
-				<param name="groupId">48</param><param name="imageId">49</param>
-				<param name="visible">String.IsEqual(Player.Process(video.source.hdr.type.raw), 1) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
-				<param name="texture">flags/fullscreen/400vs.png</param>
-			</include>
-			<include content="VideoCodecFlag">
-				<param name="groupId">48</param><param name="imageId">49</param>
-				<param name="visible">String.IsEqual(Player.Process(video.source.hdr.type.raw), 0) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
-				<param name="texture">flags/fullscreen/400vs.png</param>
-			</include>
-			<include content="VideoCodecFlag">
-				<param name="groupId">48</param><param name="imageId">49</param>
-				<param name="visible">String.IsEqual(Player.Process(video.source.hdr.type.raw), 4) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
-				<param name="texture">flags/fullscreen/400vs.png</param>
-			</include>
-			<!--include content="VideoCodecFlag">
 				<param name="groupId">48</param><param name="imageId">49</param>
 				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.Contains(Player.Filenameandpath,imax)</param>
 				<param name="texture">flags/fullscreen/400x.png</param>
-			</include-->
+			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">50</param><param name="imageId">51</param>
 				<param name="visible">[Integer.IsEqual(Player.Process(video.source.hdr.type.raw),4) + String.Contains(Player.Process(amlogic.vs10.mode),Bypass)] | [String.Contains(System.KernelVersion,libre) + String.Contains(VideoPlayer.HdrType,g)]</param>

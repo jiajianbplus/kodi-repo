@@ -11,7 +11,7 @@ import xbmcgui
 import xbmcvfs
 
 # === 核心配置 ===
-SKIN_ADDON_ID = "skin.confluence.minsk"
+SKIN_ADDON_ID = "skin.confluence.diy"
 TOTAL_EXPECTED_SIZE = 25 * 1024 * 1024  # 25MB作为总进度基准
 
 # 路径配置
@@ -24,8 +24,8 @@ PRIMARY_VER_URL = "https://gitee.com/ce-fans/minsk-skin/raw/master/minsk-skin/ve
 BACKUP_VER_BASE_URL = "https://hub.gitmirror.com/https://raw.githubusercontent.com/biuanb/MINSK-SKIN/main/resource/version.txt"
 
 # 下载地址（Sjoin分割方式）
-PRIMARY_DL_PRE_URL = "https://gitee.com/ce-fans/minsk-skin/raw/master/minsk-skin/skin.confluence.minsk-"
-BACKUP_DL_PRE_URL = "https://hub.gitmirror.com/https://raw.githubusercontent.com/biuanb/MINSK-SKIN/main/resource/skin.confluence.minsk-"
+PRIMARY_DL_PRE_URL = "https://gitee.com/ce-fans/minsk-skin/raw/master/minsk-skin/skin.confluence.diy-"
+BACKUP_DL_PRE_URL = "https://hub.gitmirror.com/https://raw.githubusercontent.com/biuanb/MINSK-SKIN/main/resource/skin.confluence.diy-"
 DL_BASE_SUFFIX = ".zip"
 SPLIT_SUFFIXES = ["001", "002", "003"]  # Sjoin分割文件后缀
 

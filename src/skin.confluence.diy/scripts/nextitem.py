@@ -1,5 +1,18 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 """
 KODI智能播放控制脚本
 支持数据库查询和文件系统查找两种方式
@@ -553,6 +566,9 @@ class NextItemPlayer:
             e_pattern = r'[Ee][Pp]?%d(?:\D|$)' % next_episode
             e_zero_padded_pattern = r'[Ee][Pp]?%s(?:\D|$)' % str(next_episode).zfill(2)
             e_more_padded_pattern = r'[Ee][Pp]?%s(?:\D|$)' % str(next_episode).zfill(3)
+            # 中文“第N集”与 Episode N / EP N 格式
+            cn_pattern = r'第\s*%d\s*集' % next_episode
+            ep_word_pattern = r'(?i)\b(?:Episode|EP)\s*%s\b' % next_episode
             
             # 分别检查每个条件
             se_match = re.search(se_pattern, decoded_file, re.IGNORECASE)
@@ -561,10 +577,13 @@ class NextItemPlayer:
             e_match = re.search(e_pattern, decoded_file, re.IGNORECASE)
             e_zero_match = re.search(e_zero_padded_pattern, decoded_file, re.IGNORECASE)
             e_more_match = re.search(e_more_padded_pattern, decoded_file, re.IGNORECASE)
+            cn_match = re.search(cn_pattern, decoded_file)
+            ep_word_match = re.search(ep_word_pattern, decoded_file)
             
             # 检查文件是否匹配任一模式
             if (se_match or se_zero_match or se_more_match or 
-                e_match or e_zero_match or e_more_match):
+                e_match or e_zero_match or e_more_match or
+                cn_match or ep_word_match):
                 
                 filepath = self.build_file_path(folder_path, file)
                 
@@ -588,6 +607,9 @@ class NextItemPlayer:
             e_pattern = r'[Ee][Pp]?%d(?:\D|$)' % next_episode
             e_zero_padded_pattern = r'[Ee][Pp]?%s(?:\D|$)' % str(next_episode).zfill(2)
             e_more_padded_pattern = r'[Ee][Pp]?%s(?:\D|$)' % str(next_episode).zfill(3)
+            # 中文“第N集”与 Episode N / EP N 格式
+            cn_pattern = r'第\s*%d\s*集' % next_episode
+            ep_word_pattern = r'(?i)\b(?:Episode|EP)\s*%s\b' % next_episode
             
             # 分别检查每个条件
             se_match = re.search(se_pattern, decoded_file, re.IGNORECASE)
@@ -596,10 +618,13 @@ class NextItemPlayer:
             e_match = re.search(e_pattern, decoded_file, re.IGNORECASE)
             e_zero_match = re.search(e_zero_padded_pattern, decoded_file, re.IGNORECASE)
             e_more_match = re.search(e_more_padded_pattern, decoded_file, re.IGNORECASE)
+            cn_match = re.search(cn_pattern, decoded_file)
+            ep_word_match = re.search(ep_word_pattern, decoded_file)
             
             # 检查文件是否匹配任一模式
             if (se_match or se_zero_match or se_more_match or 
-                e_match or e_zero_match or e_more_match):
+                e_match or e_zero_match or e_more_match or
+                cn_match or ep_word_match):
                 
                 filepath = self.build_file_path(folder_path, file)
                 
@@ -946,205 +971,6 @@ class NextItemPlayer:
             _masked_log(f'{LOG_PREFIX} 调用JSON-RPC播放下一集时出错: {e}', xbmc.LOGERROR)
             return False
 
-    def play_next_episode_silent(self):
-        """
-        静默尝试播放下一集，包含备用方案。
-        1. 尝试 PlayerControl(next)
-        2. 如果失败，直接进入基于文件名模式的备用方案
-        """
-        # 获取当前播放的文件名和路径信息
-        current_filename = xbmc.getInfoLabel("Player.Filename")
-        folder_path = xbmc.getInfoLabel("Player.Folderpath")
-        
-        if not current_filename or not folder_path:
-            _masked_log(f'{LOG_PREFIX} 无法获取当前播放的文件名或路径，无法执行备用方案。', xbmc.LOGERROR)
-            return False
-            
-        _masked_log(f'{LOG_PREFIX} 静默尝试播放下一集: CurrentFile=\'{os.path.join(folder_path, current_filename)}\'')
-        
-        xbmc.executebuiltin("PlayerControl(next)")
-        time.sleep(1.5)
-
-        if self.player.isPlaying():
-            # 检查是否还在播放当前文件
-            new_filename = xbmc.getInfoLabel("Player.Filename")
-            new_folder_path = xbmc.getInfoLabel("Player.Folderpath")
-            if new_filename != current_filename or new_folder_path != folder_path:
-                _masked_log(f'{LOG_PREFIX} 成功使用 PlayerControl(next) 切换到下一集。')
-                return True
-            else:
-                _masked_log(f'{LOG_PREFIX} PlayerControl(next) 未切换到新文件，继续尝试备用方案。')
-        
-        _masked_log(f'{LOG_PREFIX} PlayerControl(next) 失败，直接进入备用方案。')
-        
-        # 这里需要实现 get_next_episode_path 函数
-        def get_next_episode_path(current_filename, folder_path):
-            """
-            根据当前文件名和文件夹路径，查找下一集的文件路径。
-            采用多级策略，从最精确到最通用。
-            """
-            _masked_log(f'{LOG_PREFIX} 尝试查找下一集: CurrentFilename=\'{current_filename}\', FolderPath=\'{folder_path}\'')
-            
-            # --- 获取当前文件的扩展名 ---
-            current_file_ext = self.get_file_extension(current_filename)
-            _masked_log(f'{LOG_PREFIX} 当前文件扩展名: \'{current_file_ext}\'')
-            
-            # --- 关键修正：分离文件名和扩展名 ---
-            # 只对文件名主体部分进行分析，避免匹配到扩展名中的数字
-            name_without_ext, ext = os.path.splitext(current_filename)
-            _masked_log(f'{LOG_PREFIX} 分离文件名和扩展名: \'{name_without_ext}\', \'{ext}\'')
-            
-            # --- 读取文件夹中的所有文件 ---
-            dirs, all_files = xbmcvfs.listdir(folder_path)
-            
-            # 分类文件：相同扩展名的文件和其他媒体文件
-            same_ext_files = []
-            other_media_files = []
-            
-            for filename in all_files:
-                if self.is_media_file(filename):
-                    file_ext = self.get_file_extension(filename)
-                    if file_ext == current_file_ext:
-                        same_ext_files.append(filename)
-                    else:
-                        other_media_files.append(filename)
-            
-            # --- 策略 1: 查找 SxxExx 或 Exx 格式 (最高优先级) ---
-            sxxexx_match = re.search(r'S(\d+)E(\d+)', name_without_ext, re.IGNORECASE)
-            if sxxexx_match:
-                season_num = int(sxxexx_match.group(1))
-                episode_num = int(sxxexx_match.group(2))
-                next_episode_num = episode_num + 1
-                episode_digits = len(sxxexx_match.group(2))
-                next_pattern = re.compile(f"S{season_num:02d}E{next_episode_num:0{episode_digits}d}", re.IGNORECASE)
-                _masked_log(f'{LOG_PREFIX} 查找模式: {next_pattern.pattern} (SxxExx格式)')
-                
-                # 优先在相同扩展名的文件中查找
-                for filename in same_ext_files:
-                    if next_pattern.search(filename):
-                        next_file_path = os.path.join(folder_path, filename)
-                        _masked_log(f'{LOG_PREFIX} 找到下一集 (相同扩展名): {next_file_path}')
-                        return next_file_path
-                
-                # 如果相同扩展名中没找到，在其他媒体文件中查找
-                for filename in other_media_files:
-                    if next_pattern.search(filename):
-                        next_file_path = os.path.join(folder_path, filename)
-                        _masked_log(f'{LOG_PREFIX} 找到下一集 (其他扩展名): {next_file_path}')
-                        return next_file_path
-                
-                _masked_log(f'{LOG_PREFIX} 在 SxxExx 模式下未找到下一集。')
-            else:
-                # 修复EXX或EpisodeXX格式的匹配
-                exx_match = re.search(r'[Ee][Pp]?(\d+)', name_without_ext, re.IGNORECASE)
-                if exx_match:
-                    episode_num = int(exx_match.group(1))
-                    next_episode_num = episode_num + 1
-                    episode_digits = len(exx_match.group(1))
-                    # 修复正则表达式：使用更精确的匹配
-                    next_pattern = re.compile(rf'[Ee][Pp]?{next_episode_num}(?=\D|$)', re.IGNORECASE)
-                    _masked_log(f'{LOG_PREFIX} 查找模式: {next_pattern.pattern} (Exx/EpisodeXX格式)')
-                    
-                    # 优先在相同扩展名的文件中查找
-                    for filename in same_ext_files:
-                        if next_pattern.search(filename):
-                            next_file_path = os.path.join(folder_path, filename)
-                            _masked_log(f'{LOG_PREFIX} 找到下一集 (相同扩展名): {next_file_path}')
-                            return next_file_path
-                    
-                    # 如果相同扩展名中没找到，在其他媒体文件中查找
-                    for filename in other_media_files:
-                        if next_pattern.search(filename):
-                            next_file_path = os.path.join(folder_path, filename)
-                            _masked_log(f'{LOG_PREFIX} 找到下一集 (其他扩展名): {next_file_path}')
-                            return next_file_path
-                    
-                    _masked_log(f'{LOG_PREFIX} 在 Exx/EpisodeXX 模式下未找到下一集。')
-                else:
-                    next_pattern = None
-
-            if next_pattern:
-                # 已在上面处理过了
-                pass
-            else:
-                # --- 策略 2: 智能提取数字串 (兜底策略) ---
-                _masked_log(f'{LOG_PREFIX} 未找到 SxxExx 或 Exx 格式，启动智能数字提取策略。')
-                
-                exclude_patterns = [
-                    re.compile(r'(19|20)\d{2}'),
-                    re.compile(r'\b(720|1080|2160|4320)\b'),
-                    re.compile(r'\b(H264|H265|x264|x265)\b')
-                ]
-                
-                candidate_patterns = [
-                    re.compile(r'(集|EP|e|p)\s*(\d+)', re.IGNORECASE),
-                    re.compile(r'\b(\d+)\b')
-                ]
-                
-                current_episode_str = None
-                for pattern in candidate_patterns:
-                    matches = pattern.findall(name_without_ext) # 使用不含扩展名的文件名
-                    for match in matches:
-                        num_str = match[1] if isinstance(match, tuple) else match
-                        
-                        is_excluded = any(excl_pattern.search(num_str) for excl_pattern in exclude_patterns)
-                        if not is_excluded:
-                            current_episode_str = num_str
-                            _masked_log(f'{LOG_PREFIX} 成功提取到候选集数: \'{current_episode_str}\'')
-                            break
-                    if current_episode_str:
-                        break
-
-                if not current_episode_str:
-                    _masked_log(f'{LOG_PREFIX} 未能从文件名中提取到有效的集数数字串。')
-                    return None
-
-                try:
-                    current_episode_num = int(current_episode_str)
-                    next_episode_num = current_episode_num + 1
-                    next_episode_str = f"{next_episode_num:0{len(current_episode_str)}d}"
-                    
-                    _masked_log(f'{LOG_PREFIX} 尝试查找包含下一集数字 \'{next_episode_str}\' 的文件。')
-                    
-                    next_pattern = re.compile(re.escape(next_episode_str))
-                    
-                    # 优先在相同扩展名的文件中查找
-                    for filename in same_ext_files:
-                        if next_pattern.search(filename):
-                            next_file_path = os.path.join(folder_path, filename)
-                            _masked_log(f'{LOG_PREFIX} 通过智能策略找到下一集 (相同扩展名): {next_file_path}')
-                            return next_file_path
-                    
-                    # 如果相同扩展名中没找到，在其他媒体文件中查找
-                    for filename in other_media_files:
-                        if next_pattern.search(filename):
-                            next_file_path = os.path.join(folder_path, filename)
-                            _masked_log(f'{LOG_PREFIX} 通过智能策略找到下一集 (其他扩展名): {next_file_path}')
-                            return next_file_path
-                    
-                    _masked_log(f'{LOG_PREFIX} 在文件夹中未找到包含数字 \'{next_episode_str}\' 的文件。')
-
-                except ValueError:
-                    _masked_log(f'{LOG_PREFIX} 提取的数字串 \'{current_episode_str}\' 无法转换为整数。')
-
-            return None
-
-        next_episode_path = get_next_episode_path(current_filename, folder_path)
-        
-        if next_episode_path:
-            # 先停止当前播放
-            self.player_control('stop')
-            # 等待一小段时间确保播放已停止
-            time.sleep(0.5)
-            # 播放新文件
-            _masked_log(f'{LOG_PREFIX} 使用备用方案播放: {next_episode_path}')
-            self.player.play(next_episode_path)
-            return True
-        else:
-            _masked_log(f'{LOG_PREFIX} 所有尝试都失败，无法播放下一集。')
-            xbmcgui.Dialog().notification("提示", "无法找到或播放下一集", xbmcgui.NOTIFICATION_INFO, 5000)
-            return False
-
     def run_next(self):
         """执行下一集操作"""
         # 检查当前内容类型
@@ -1256,46 +1082,138 @@ class NextItemPlayer:
             # 执行完后立即退出
             sys.exit(0)
 
+    def is_episode_playing(self):
+        """判断当前是否播放剧集（含已刮削和未刮削），返回 (是否剧集, 判定依据)。
+
+        注意：只识别明确的剧集特征，不能把电影名里的普通数字（如 The.Equalizer.3）
+        当成集数，否则会把电影误判成剧集。
+        """
+        # 1. Kodi 已刮削的剧集
+        if xbmc.getCondVisibility('VideoPlayer.Content(Episodes)'):
+            return True, 'VideoPlayer.Content(Episodes)'
+
+        current_file = self.get_current_filename() or ''
+        folder_path = self.get_current_folder_path() or ''
+        title = ''
+        try:
+            title = xbmc.getInfoLabel('Player.Title') or ''
+        except Exception:
+            pass
+
+        decoded_file = urllib.parse.unquote(current_file)
+        name = os.path.basename(decoded_file)
+
+        # 2. 明确的剧集文件名特征
+        if re.search(r'[Ss]\d{1,2}[Ee]\d{1,4}(?:\D|$)', name):
+            return True, 'filename SxxExx'
+        if re.search(r'(?:^|[^A-Za-z0-9])[Ee][Pp]?\d{1,4}(?:\D|$)', name):
+            return True, 'filename Exx'
+        if re.search(r'(?i)\bEpisode\s*\d{1,4}\b', name) or re.search(r'(?i)\bEP\s*\d{1,4}\b', name):
+            return True, 'filename Episode N'
+        if re.search(r'第\s*\d{1,4}\s*集', name):
+            return True, 'filename 第N集'
+
+        # 3. 标题中的季集标记（部分未刮削源标题会带）
+        if re.search(r'[Ss]\d{1,2}[Ee]\d{1,4}(?:\D|$)', title) or re.search(r'第\s*\d{1,4}\s*集', title):
+            return True, 'title episode tag'
+
+        # 4. 标准剧集目录结构 .../Season 01/... 或 .../S01/...
+        path_text = urllib.parse.unquote(current_file + ' ' + folder_path)
+        if re.search(r'[\\/](?:Season\s*\d{1,2}|S\d{1,2})(?:[\\/]|$)', path_text, re.IGNORECASE):
+            return True, 'season folder'
+
+        # 5. 目录名以 “N集” 结尾
+        last_dir = os.path.basename(os.path.normpath(folder_path)) if folder_path else ''
+        if re.search(r'\d{1,4}\s*集\s*$', last_dir):
+            return True, 'folder N集'
+
+        return False, 'not episode'
+
+    def play_next_episode_from_filesystem(self):
+        """只按文件名/目录查找并播放下一集，绝不执行 PlayerControl(next)。"""
+        current_file = self.get_current_filename()
+        folder_path = self.get_current_folder_path()
+        if not current_file or not folder_path:
+            _masked_log(f'{LOG_PREFIX} 无法获取当前文件或目录，跳过文件查找', xbmc.LOGDEBUG)
+            return False
+
+        decoded_file = urllib.parse.unquote(current_file)
+        name = os.path.basename(decoded_file)
+        episode_num = self.extract_episode_number(decoded_file)
+
+        # 中文 “第N集” 命名
+        if episode_num is None:
+            m = re.search(r'第\s*(\d{1,4})\s*集', name)
+            if m:
+                episode_num = int(m.group(1))
+
+        # Episode N / EP N 命名
+        if episode_num is None:
+            m = re.search(r'(?i)\bEpisode\s*(\d{1,4})\b', name) or re.search(r'(?i)\bEP\s*(\d{1,4})\b', name)
+            if m:
+                episode_num = int(m.group(1))
+
+        if episode_num is None:
+            _masked_log(f'{LOG_PREFIX} 文件名不含可识别集数，未找到下一集', xbmc.LOGDEBUG)
+            return False
+
+        current_label = self.get_current_label()
+        ext = self.get_file_extension(decoded_file)
+        next_file = self.find_next_episode_file(folder_path, episode_num, current_label, ext)
+        if not next_file:
+            _masked_log(f'{LOG_PREFIX} 目录中未找到下一集文件', xbmc.LOGDEBUG)
+            return False
+
+        _masked_log(f'{LOG_PREFIX} 文件系统找到下一集: {next_file}', xbmc.LOGDEBUG)
+        self.play_media(next_file)
+        return True
+
+    def play_next_episode_silent(self):
+        """兼容旧调用：仅做文件系统下一集查找，不再先执行 PlayerControl(next)。"""
+        return self.play_next_episode_from_filesystem()
+
     def run_next_with_end_logic(self):
-        """执行下一集操作，使用tvjump脚本的end逻辑"""
+        """执行下一项：剧集跳下一集；非剧集只执行一次下一章节。"""
         _masked_log(f'{LOG_PREFIX} 运行带有end逻辑的下一集功能', xbmc.LOGDEBUG)
-        
-        if not xbmc.getCondVisibility('VideoPlayer.Content(Episodes)'):
-            # 非剧集内容，使用静默播放下一集
-            success = self.play_next_episode_silent()
-            if not success:
-                _masked_log(f'{LOG_PREFIX} 静默播放下一集失败，使用默认播放控制', xbmc.LOGDEBUG)
-                self.player_control('next')
+
+        is_episode, reason = self.is_episode_playing()
+        _masked_log(f'{LOG_PREFIX} 剧集判定: {is_episode}, 依据: {reason}', xbmc.LOGDEBUG)
+
+        if not is_episode:
+            # 电影等非剧集内容：PlayerControl(next) 即下一章节，只执行一次
+            _masked_log(f'{LOG_PREFIX} 非剧集内容，执行下一章节', xbmc.LOGDEBUG)
+            self.player_control('next')
             sys.exit(0)
-        else:
-            # 剧集内容，使用数据库信息
-            current_dbid_str = xbmc.getInfoLabel("VideoPlayer.DBID")
-            current_dbid = int(current_dbid_str) if current_dbid_str.isdigit() else None
-            
-            if not current_dbid:
-                _masked_log(f'{LOG_PREFIX} 无法获取有效的DBID，使用静默播放下一集', xbmc.LOGDEBUG)
-                success = self.play_next_episode_silent()
-                if not success:
-                    self.player_control('next')
-                sys.exit(0)
-            
-            # 获取当前剧集信息
-            current_info = self.query_episode_by_dbid(current_dbid)
-            if not current_info:
-                _masked_log(f'{LOG_PREFIX} 无法获取剧集信息，使用静默播放下一集', xbmc.LOGDEBUG)
-                success = self.play_next_episode_silent()
-                if not success:
-                    self.player_control('next')
-                sys.exit(0)
-            
-            # 使用数据库信息播放下一集
-            success = self.play_next_episode_db(current_dbid, current_info['idShow'], current_info['idSeason'], current_info['episode_num'])
-            if not success:
-                _masked_log(f'{LOG_PREFIX} 使用数据库信息播放下一集失败，使用静默播放下一集', xbmc.LOGDEBUG)
-                success = self.play_next_episode_silent()
-                if not success:
-                    self.player_control('next')
-            sys.exit(0)
+
+        # 剧集：已刮削时优先用数据库
+        if xbmc.getCondVisibility('VideoPlayer.Content(Episodes)'):
+            current_dbid_str = xbmc.getInfoLabel('VideoPlayer.DBID')
+            current_dbid = int(current_dbid_str) if current_dbid_str and current_dbid_str.isdigit() else None
+
+            if current_dbid:
+                current_info = self.query_episode_by_dbid(current_dbid)
+                if current_info:
+                    success = self.play_next_episode_db(
+                        current_dbid,
+                        current_info['idShow'],
+                        current_info['idSeason'],
+                        current_info['episode_num'],
+                    )
+                    if success:
+                        sys.exit(0)
+                    _masked_log(f'{LOG_PREFIX} 数据库方式播放下一集失败，回退文件系统', xbmc.LOGDEBUG)
+
+        # 未刮削剧集，或数据库方式失败：文件系统查找下一集
+        success = self.play_next_episode_from_filesystem()
+        if not success:
+            _masked_log(f'{LOG_PREFIX} 未找到下一集', xbmc.LOGDEBUG)
+            xbmcgui.Dialog().notification(
+                '提示',
+                '未找到下一集',
+                xbmcgui.NOTIFICATION_INFO,
+                3000,
+            )
+        sys.exit(0)
 
     def run_previous(self):
         """执行上一集操作"""

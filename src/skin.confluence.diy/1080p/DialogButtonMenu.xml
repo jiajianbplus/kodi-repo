@@ -34,6 +34,9 @@
 		       <left>705</left>
 			   <width>510</width>
 			   <top>275</top>
+                    <animation effect="slide" start="0" end="0,120" condition="Integer.IsEqual(Container(9000).NumItems,2)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,90" condition="Integer.IsEqual(Container(9000).NumItems,3)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,60" condition="Integer.IsEqual(Container(9000).NumItems,4)">Conditional</animation>
                     <animation effect="slide" start="0" end="0,30" condition="Integer.IsEqual(Container(9000).NumItems,5)">Conditional</animation>
 					<animation effect="slide" start="0" end="0,-30" condition="Integer.IsEqual(Container(9000).NumItems,7)">Conditional</animation>
 					<animation effect="slide" start="0" end="0,-60" condition="Integer.IsEqual(Container(9000).NumItems,8)">Conditional</animation>
@@ -56,6 +59,21 @@
                           <texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
 						  <height>400</height>
                           <visible>Integer.IsEqual(Container(9000).NumItems,5)</visible>
+                    </control>	
+                     <control type="image">
+                          <texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
+						  <height>340</height>
+                          <visible>Integer.IsEqual(Container(9000).NumItems,4)</visible>
+                    </control>	
+                     <control type="image">
+                          <texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
+						  <height>280</height>
+                          <visible>Integer.IsEqual(Container(9000).NumItems,3)</visible>
+                    </control>	
+                     <control type="image">
+                          <texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
+						  <height>220</height>
+                          <visible>Integer.IsEqual(Container(9000).NumItems,2)</visible>
                     </control>
                 <control type="label">
                      <label>       关机菜单</label>
@@ -129,6 +147,7 @@
 				<texturenofocus>menuitemnf.png</texturenofocus>
 				<onclick>RunScript(special://skin/scripts/fastoff.py)</onclick>
 				<visible>System.CanPowerDown</visible>
+				<visible>!System.ShowExitButton</visible>
 				<pulseonselect>false</pulseonselect>
 				<font>font13</font>
 				<label>     快速关闭系统</label>
@@ -148,6 +167,7 @@
 				<onclick condition="Skin.HasSetting(cd2strm)">RunScript(special://skin/scripts/cd2strm.py,allsync)</onclick>
 				<onclick condition="!Skin.HasSetting(cd2strm)">RunScript(special://skin/scripts/rebootoff.py,turnoff)</onclick>
 				<visible>System.CanPowerDown</visible>
+				<visible>!System.ShowExitButton</visible>
 				<pulseonselect>false</pulseonselect>
 				<font>font13</font>
 				<label>     正常关闭系统</label>
@@ -186,6 +206,7 @@
 				<pulseonselect>false</pulseonselect>
 				<font>font13</font>
 				<label>     内核切换/升级</label>
+				<visible>!System.ShowExitButton</visible>
 			</control>
 			<!--control type="button" id="5">
 				<description>Cancel Shutdown Timer</description>
@@ -255,6 +276,7 @@
 				<pulseonselect>false</pulseonselect>
 				<font>font13</font>
 				<label>     断电重启</label>
+				<visible>!System.ShowExitButton</visible>
 			</control>
 			<!--control type="button" id="9">
 				<description>Logoff button</description>
@@ -352,10 +374,11 @@
 				<include condition="String.IsEmpty(Skin.String(customcolor))">offmenubuttondf</include>
 				<texturenofocus>menuitemnf.png</texturenofocus>
 				<onclick>System.ExecWait("/usr/sbin/rebootfromnand")</onclick>
-				<onclick>Reset()</onclick>
+				<onclick>AlarmClock(restartard,RunScript(special://skin/scripts/rebootoff.py,noask),00:05,silent)</onclick>
 				<pulseonselect>false</pulseonselect>
 				<font>font13</font>
 				<label>     重启到安卓系统</label>
+				<visible>!System.ShowExitButton</visible>
 			</control>			
 			<control type="button" id="14">
 				<left>10</left>
@@ -371,6 +394,7 @@
 				<onclick>RunScript(special://skin/scripts/restartkodi.py)</onclick>
 				<font>font13</font>
 				<label>     软重启KODI</label>
+				<visible>!System.ShowExitButton</visible>
 			</control>
 		</control>
         <control type="group">
@@ -378,6 +402,7 @@
 			   <top>275</top>
                     <animation effect="slide" start="0" end="0,-30" condition="Integer.IsEqual(Container(9000).NumItems,5) | Integer.IsEqual(Container(9000).NumItems,7)">Conditional</animation>
 					<animation effect="slide" start="0" end="0,-60" condition="Integer.IsEqual(Container(9000).NumItems,6)">Conditional</animation>
+				     <visible>!System.ShowExitButton</visible>
 			      <control type="image">
 				    <top>19</top>
 					 <left>400</left>

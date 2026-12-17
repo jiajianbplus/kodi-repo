@@ -1,3 +1,16 @@
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 import xbmc
 import json
 import sys
@@ -67,7 +80,7 @@ def read_file_content(filepath):
     """Read content from a system file safely"""
     try:
         if os.path.exists(filepath):
-            with open(filepath, 'r') as f:
+            with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
                 return f.read()
         else:
             log(f"File does not exist: {filepath}")
@@ -75,6 +88,22 @@ def read_file_content(filepath):
     except Exception as e:
         log(f"Error reading file {filepath}: {e}")
         return None
+
+def process_dv_type_setting(setting_id, mapping_dict, default_val="VS10 Only"):
+    """Helper to read DV type setting and map it to a string"""
+    current_type = get_setting_value(setting_id)
+    log(f"Current DV Type setting: {current_type}")
+    
+    try:
+        type_int = int(current_type)
+        if type_int in mapping_dict:
+            return mapping_dict[type_int]
+        else:
+            log(f"Unknown type value: {type_int}, defaulting to {default_val}")
+            return default_val
+    except (ValueError, TypeError):
+        log(f"Invalid type value: {current_type}, defaulting to {default_val}")
+        return default_val
 
 def main():
     # Check arguments
@@ -87,7 +116,6 @@ def main():
 
     # 1. Get System.SupportedHDRTypes using InfoLabel
     supported_hdr_types = get_info_label("System.SupportedHDRTypes")
-    
     log(f"System.SupportedHDRTypes (InfoLabel): '{supported_hdr_types}'")
 
     # Normalize for case-insensitive comparison
@@ -120,84 +148,50 @@ def main():
     if "vision" in hdr_types_lower:
         # Case 1: Contains "Vision"
         log("Case 1: Vision detected")
-        current_type = get_setting_value(dv_type_setting_id)
-        log(f"Current DV Type setting: {current_type}")
-        
-        try:
-            type_int = int(current_type)
-            if type_int in map_dv:
-                cpmdvmode_val = map_dv[type_int]
-            else:
-                log(f"Unknown DV type value: {type_int}, defaulting to VS10 Only")
-                cpmdvmode_val = "VS10 Only"
-        except (ValueError, TypeError):
-            log(f"Invalid DV type value: {current_type}, defaulting to VS10 Only")
-            cpmdvmode_val = "VS10 Only"
+        cpmdvmode_val = process_dv_type_setting(dv_type_setting_id, map_dv)
             
     elif "hdr" in hdr_types_lower:
         # Case 2: Contains "HDR" but not "Vision"
         log("Case 2: HDR detected (no Vision)")
-        current_type = get_setting_value(dv_type_setting_id)
-        log(f"Current DV Type setting: {current_type}")
-        
-        try:
-            type_int = int(current_type)
-            if type_int in map_hdr:
-                cpmdvmode_val = map_hdr[type_int]
-            else:
-                log(f"Unknown HDR type value: {type_int}, defaulting to VS10 Only")
-                cpmdvmode_val = "VS10 Only"
-        except (ValueError, TypeError):
-            log(f"Invalid HDR type value: {current_type}, defaulting to VS10 Only")
-            cpmdvmode_val = "VS10 Only"
+        cpmdvmode_val = process_dv_type_setting(dv_type_setting_id, map_hdr)
             
     else:
-        # Case 3: Empty or neither Vision nor HDR
-        log("Case 3: No Vision or HDR detected in InfoLabel. Checking sysfs...")
+        # Case 3: Empty or neither Vision nor HDR in InfoLabel
+        log("Case 3: No Vision or HDR detected in InfoLabel. Checking EDID file...")
         
-        hdr_cap_path = "/sys/devices/virtual/amhdmitx/amhdmitx0/hdr_cap"
-        hdr_cap_content = read_file_content(hdr_cap_path)
+        edid_path = "/sys/class/amhdmitx/amhdmitx0/edid"
+        edid_content = read_file_content(edid_path)
         
-        has_active_hdr = False
-        
-        if hdr_cap_content:
-            log(f"Read hdr_cap content:\n{hdr_cap_content}")
+        if edid_content:
+            # Normalize for case-insensitive comparison
+            edid_lower = edid_content.lower()
+            has_dv = "dolbyvision" in edid_lower
+            has_hdr = "hdr" in edid_lower
             
-            # Define keys to look for
-            keys_to_check = [
-                "SMPTE ST 2084",
-                "Hybrid Log-Gamma",
-                "Supported SMD type1"
-            ]
-            
-            for key in keys_to_check:
-                # Look for pattern "Key: Value"
-                # We split lines to be safer, though regex could also work
-                for line in hdr_cap_content.splitlines():
-                    if key in line:
-                        # Extract value after colon
-                        parts = line.split(':')
-                        if len(parts) > 1:
-                            val_str = parts[-1].strip()
-                            if val_str == "1":
-                                log(f"Found active HDR capability: {key} = 1")
-                                has_active_hdr = True
-                                break # Found one, no need to check further for this key
-                if has_active_hdr:
-                    break # Found at least one active capability
+            if has_dv:
+                # Sub-case 3.1: Contains "DolbyVision"
+                log("Sub-case 3.1: DolbyVision detected in EDID.")
+                cpmdvmode_val = process_dv_type_setting(dv_type_setting_id, map_dv)
+                hidehdr_val = "2"
+                
+            elif has_hdr:
+                # Sub-case 3.2: Contains "HDR" but not "DolbyVision"
+                log("Sub-case 3.2: HDR (no DolbyVision) detected in EDID.")
+                cpmdvmode_val = process_dv_type_setting(dv_type_setting_id, map_hdr)
+                hidehdr_val = "1"
+                
+            else:
+                # Sub-case 3.3: Neither "DolbyVision" nor "HDR"
+                log("Sub-case 3.3: Neither DolbyVision nor HDR detected in EDID.")
+                cpmdvmode_val = "VS10 Only"
+                hidehdr_val = "0"
         else:
-            log("Could not read hdr_cap file or file is empty.")
-
-        if has_active_hdr:
-            log("At least one HDR capability is active (1). Setting PL-HDR.")
-            cpmdvmode_val = "PL-HDR"
-            hidehdr_val = "1"
-        else:
-            log("No active HDR capabilities found or file missing. Setting VS10 Only.")
+            # Fallback if EDID file cannot be read
+            log("Could not read EDID file or file is empty. Defaulting to VS10 Only.")
             cpmdvmode_val = "VS10 Only"
             hidehdr_val = "0"
 
-    # Common Step: Read vsvdb.inject for all cases
+    # Common Step: Read vsvdb.inject for all cases (Applies to Case 1, 2, 3.1, 3.2, 3.3)
     vsvdb_value = get_setting_value(vsvdb_setting_id)
     log(f"VSVDB Inject setting: {vsvdb_value}")
     
@@ -209,7 +203,7 @@ def main():
         cpmvsvdb_val = "OFF"
         log(f"Unknown VSVDB value type: {type(vsvdb_value)}, defaulting to OFF")
 
-    # Apply Skin Strings using the new helper
+    # Apply Skin Strings
     if cpmdvmode_val:
         set_skin_string("cpmdvmode", cpmdvmode_val)
     

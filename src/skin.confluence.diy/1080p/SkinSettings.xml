@@ -196,7 +196,7 @@
 						<onup>9006</onup>
 						<ondown>9006</ondown>
 						<usecontrolcoords>true</usecontrolcoords>
-				 					<control type="image">
+					<control type="image">
                             <description>Skin Sign</description>
                             <left>-37</left>
                             <width>1180</width>
@@ -226,7 +226,7 @@
 更多细节欢迎各位喜爱KODI和CE的朋友深入体验。</label>
                             <align>left</align>
                         </control>
-					<control type="label">
+						<control type="label">
                             <description>Skin description</description>
                             <top>-110</top>
 					   <left>0</left>
@@ -237,7 +237,7 @@
                             <label>期待您的加入，一起探索CE的无限可能！</label>
                             <align>center</align>
                         </control>
-<control type="group" id="90061">
+				 <control type="group" id="90061">
 				 <control type="button" id="900612">
 					 <top>25</top>
 					 <left>285</left>
@@ -275,41 +275,6 @@
 						<onclick>ActivateWindow(1126)</onclick>
 				 </control>
 				 </control>
-				 <control type="grouplist">
-                     <top>120</top>
-					 <width>1120</width>
-				     <align>center</align>
-				     <itemgap>20</itemgap>
-                     <orientation>horizontal</orientation>
-                     <usecontrolcoords>true</usecontrolcoords>
-				  <control type="image">
-				         <left>-10</left>
-						<top>-5</top>
-						<width>auto</width>
-						<height>40</height>
-						<texture>icons/vip.png</texture>
-						<aspectratio>keep</aspectratio>
-						<visible>!String.IsEmpty(Skin.String(skinauth)) + !String.IsEqual(Skin.String(authfail),1)</visible>
-					</control>
-					<control type="image">
-				        <left>30</left>
-						<top>-5</top>
-						<width>auto</width>
-						<height>41</height>
-						<texture>icons/creat.png</texture>
-						<aspectratio>keep</aspectratio>
-						<visible>!String.IsEmpty(Skin.String(skinauth)) + !String.IsEqual(Skin.String(authfail),1) + Integer.IsGreater(Skin.String(authdate),250903) + Integer.IsLess(Skin.String(authdate),250911)</visible>
-					</control>
-				  <control type="image">
-				        <left>30</left>
-						<top>-6</top>
-						<width>auto</width>
-						<height>41</height>
-						<texture>icons/manager.png</texture>
-						<aspectratio>keep</aspectratio>
-						<visible>!String.IsEmpty(Skin.String(skinauth)) + !String.IsEqual(Skin.String(authfail),1) + [String.Contains(Skin.String(skinauth),392229978) | String.Contains(Skin.String(skinauth),282075266) | String.Contains(Skin.String(skinauth),419214799) | String.Contains(Skin.String(skinauth),85069388) | String.Contains(Skin.String(skinauth),623166504) | String.Contains(Skin.String(skinauth),17510707)]</visible>
-					</control>
-				  </control>
 				</control>
 				<control type="scrollbar" id="60">
 					<left>1590</left>
@@ -384,6 +349,8 @@
 						<label>开机检测杜比视界设置</label>
 						<onclick>Skin.ToggleSetting(checkdvset)</onclick>
 						<selected>!Skin.HasSetting(checkdvset)</selected>
+					    <visible>!String.Contains(System.KernelVersion,forbxy)</visible>
+					    <visible>!System.ShowExitButton</visible>
 					</control>				
 					<control type="radiobutton" id="10123">
 			            <include>Buttonsetting</include>
@@ -406,7 +373,7 @@
 					<control type="togglebutton" id="101121">
 			            <include>Buttonsetting</include>
 						<label>  -手动执行中文汉化</label>
-						<onclick>RunScript(special://skin/scripts/avdvplus.py,manaul)</onclick>
+						<onclick>RunScript(special://skin/scripts/avdvplus.py,manual)</onclick>
 					</control>
 					<control type="button" id="1024">
 			            <include>Buttonsetting</include>
@@ -516,6 +483,7 @@
 						<onclick>Skin.SelectBool(31408, 31457|mx3remote, 31409|CMBremote, 31456|CMCC2remote, 31410|6bur02remote, 31451|6bur02R1, 31419|zidoov12, 31428|zidoov10, 31429|dune, 31424|g20pro, 31452|huaweir22, 31462|aurora4pro)</onclick>
 						<onclick>$VAR[remoteselect]</onclick>
 						<label2>$VAR[remoteselect1]</label2>
+					    <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 					</control>
 					<control type="togglebutton" id="10114">
 						<include>Buttonsetting</include>
@@ -523,6 +491,7 @@
 						<alttexturefocus>MenuItemFOnew.png</alttexturefocus>
 		                <alttexturenofocus>MenuItemNF.png</alttexturenofocus>
 						<onclick>RunScript(special://skin/scripts/lebtfix.py)</onclick>
+					    <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 					</control>
 					<control type="togglebutton" id="10112">
 						<include>Buttonsetting</include>
@@ -530,6 +499,7 @@
 						<alttexturefocus>MenuItemFOnew.png</alttexturefocus>
 		                <alttexturenofocus>MenuItemNF.png</alttexturenofocus>
 						<onclick>RunScript(special://skin/scripts/funkey.py)</onclick>
+					    <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 					</control>
 					<control type="togglebutton" id="10113">
 						<include>Buttonsetting</include>
@@ -537,6 +507,7 @@
 						<alttexturefocus>MenuItemFOnew.png</alttexturefocus>
 		                <alttexturenofocus>MenuItemNF.png</alttexturenofocus>
 						<onclick>RunScript(special://skin/scripts/backupkey.py)</onclick>
+					    <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 					</control>
 					<control type="radiobutton" id="102">
 						<include>Buttonsetting</include>
@@ -572,6 +543,7 @@
 					    <include>Buttonsetting</include>
 					    <label>禁用/启用蓝牙功能(包含内外置适配器)</label>
 					    <onclick>RunScript(special://skin/scripts/selectbt.py,setup)</onclick>
+					    <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 				</control>
 				 <control type="radiobutton" id="1183">
 					    <include>Buttonsetting</include>
@@ -790,7 +762,7 @@
 				<control type="radiobutton" id="209">
 					   <include>Buttonsetting</include>
 					<label> -海报设为横向16:9</label>
-					<selected>Skin.HasSetting(postHorizontal)</selected>
+					<selected>!Skin.HasSetting(postHorizontal)</selected>
 					<onclick>Skin.ToggleSetting(postHorizontal)</onclick>
 					<onclick>ReloadSkin()</onclick>
 					<texturefocus>MenuItemFOnew.png</texturefocus>
@@ -1267,7 +1239,7 @@
 						<visible>Skin.HasSetting(localdriveonlybg) | Skin.HasSetting(localdriveiconandbg)</visible>
 						<visible>Skin.HasSetting(HomeMenuNolocaldrive) + !String.IsEqual(Skin.String(autochangebg),0)</visible>
 					</control>
-										<control type="radiobutton" id="2214">
+															<control type="radiobutton" id="2214">
 						<description>Hide Video Addons Button</description>
 						<include>Buttonsetting</include>
 						<label>$LOCALIZE[31111] - 视频插件</label>
@@ -1614,6 +1586,12 @@
 						<label>   -删除(复位)所有片头/片尾记录</label>
 						<onclick>RunScript(special://skin/scripts/deletjump.py)</onclick>
 					</control>
+					<control type="button" id="2136">
+						<include>Buttonsetting</include>
+						<label>播放信息页透明度选择</label>
+						<onclick>Skin.SelectBool(31468, 31390|100transinfo, 31393|90transinfo, 31394|80transinfo, 31395|70transinfo, 31469|60transinfo, 31470|50transinfo)</onclick>
+						<label2>$VAR[infotransnum]</label2>
+					</control>
 					<control type="radiobutton" id="2133">
 						<include>Buttonsetting</include>
 						<label>启用播放记录功能</label>
@@ -1740,9 +1718,16 @@
 					</control>				
 					<control type="radiobutton" id="3006">
 						<include>Buttonsetting</include>
-						<label>31966</label>
+						<label>影片开始时，显示音视频格式LOGO</label>
 						<onclick>Skin.ToggleSetting(ShowLogosFullscreen)</onclick>
 						<selected>!Skin.HasSetting(ShowLogosFullscreen)</selected>
+					</control>	
+					<control type="button" id="30061">
+						<include>Buttonsetting</include>
+						<label>  -选择LOGO在屏幕上的位置</label>
+						<onclick>Skin.SelectBool(31463, 31464|leftbottom,31465|lefttop,31466|righttop,31467|rightbottom)</onclick>
+						<label2>$VAR[logoposition]</label2>
+			            <visible>!Skin.HasSetting(ShowLogosFullscreen)</visible>
 					</control>
 					<control type="radiobutton" id="3005">
 						<include>Buttonsetting</include>

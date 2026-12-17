@@ -1,4 +1,17 @@
 # -*- coding: utf-8 -*-
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 """
 KODI播放历史记录脚本
 此脚本可以从JSON文件读取播放记录，并在KODI中显示历史列表
@@ -9,6 +22,7 @@ KODI播放历史记录脚本
 """
 import sys
 import json
+import re
 import xbmc
 import xbmcgui
 import xbmcvfs
@@ -177,6 +191,27 @@ def get_media_category(media_type, show_title):
     else:
         return '非'
 
+def get_active_media_state():
+    """检测当前是否有媒体正在播放或加载。
+
+    返回 (是否活动, 命中的条件描述)。用于退出播放后的「自动刷新」：
+    按「下一集」时新一集已经开始播放/缓冲，此时若重建并激活历史列表，
+    会打断正在播放的下一集，因此必须先检测再决定是否刷新。
+    只采用「主动播放/加载」信号，避免 Player.HasMedia 在退出瞬间的残留导致误判。
+    """
+    checks = (
+        ('Player.Playing', '正在播放'),
+        ('Player.Caching', '缓冲/加载中'),
+    )
+    active = []
+    for cond, label in checks:
+        try:
+            if xbmc.getCondVisibility(cond):
+                active.append(f"{cond}({label})")
+        except Exception:
+            pass
+    return bool(active), ', '.join(active)
+
 def activate_history_window():
     """激活包含播放历史的视频窗口"""
     # 创建一个临时播放列表来存储历史记录
@@ -216,9 +251,10 @@ def activate_history_window():
             if len(time_parts) >= 2:
                 formatted_time = f"{time_parts[0]}:{time_parts[1]}"
         
-        # 构建标题部分
-        title_part = record.get('title', 'Unknown')
-        
+        # 构建标题部分（剥掉历史脚本回写进 title 的状态标记，避免重复叠加）
+        title_part = re.sub(r'\s*\[COLOR\s+(?:yellow|green|grey|gray)\](?:未看完|播放完毕|播放时间过短)\[/COLOR\]\s*$',
+                            '', record.get('title', 'Unknown'), flags=re.IGNORECASE).strip()
+
         # 获取媒体类型、季、集信息
         media_type = record.get('type', 'video').lower()
         season = record.get('season', '')
@@ -262,7 +298,23 @@ def activate_history_window():
             final_title = f"{time_part_colored}{category_part_colored}{show_title}{season_episode_info}{title_part}"
         else:
             final_title = f"{time_part_colored}{category_part_colored}{title_part}"
-        
+
+        # 播放状态标记：把「有续播点 / 播放完毕 / 播放时间过短」直接显示出来，
+        # 老记录没有 status 字段时按 resume_time 兼容推断。
+        status = record.get('status', '')
+        if not status:
+            try:
+                status = 'resume' if float(record.get('resume_time') or 0) > 0 else ''
+            except (ValueError, TypeError):
+                status = ''
+        status_labels = {
+            'resume': '[COLOR yellow]未看完[/COLOR]',
+            'finished': '[COLOR green]播放完毕[/COLOR]',
+            'short': '[COLOR grey]播放时间过短[/COLOR]',
+        }
+        if status in status_labels:
+            final_title = f"{final_title} {status_labels[status]}"
+
         # 创建列表项
         li = xbmcgui.ListItem(label=final_title)
         
@@ -293,7 +345,14 @@ def activate_history_window():
                 pass
         if show_title:
             info_tag.setTvShowTitle(show_title)
-        
+
+        # 显式设置观看标记，避免 Kodi 依据 lastPlayed 自行渲染成「已看」。
+        # 只有真正播放完毕（status=finished）才算已看；有续播点/播放过短都按未看处理。
+        try:
+            info_tag.setPlayCount(1 if status == 'finished' else 0)
+        except Exception:
+            pass
+
         # 设置恢复点
         resume_time_str = record.get('resume_time', 0)
         total_time_str = record.get('total_time', 0)
@@ -331,7 +390,11 @@ def activate_history_window():
         
         # 设置为可播放
         li.setProperty('IsPlayable', 'true')
-        
+
+        # 显式告诉皮肤本次播放状态，避免皮肤用「不可续播 + 类别标签」误判成已看
+        if status:
+            li.setProperty('HistoryStatus', status)
+
         # 获取实际播放路径
         play_url = record.get('file', '')
         if not play_url:
@@ -364,9 +427,13 @@ def activate_history_window():
             # 添加到播放列表
             playlist.add(url=play_url, listitem=li)
     
-    # 激活视频窗口
+    # 激活视频窗口。重建播放列表后必须显式刷新容器，
+    # 否则从「播放记录」播放返回时，容器仍停留在播放时的单项列表。
     xbmc.executebuiltin('ActivateWindow(Videos,playlistvideo://,return)')
-    
+    xbmc.sleep(500)
+    xbmc.executebuiltin('Container.Refresh')
+    xbmc.log("History playlist rebuilt and container refreshed.", xbmc.LOGINFO)
+
     # 注意：已移除强制排序代码 (Container.SetSortMethod 等)
     # 依靠 Python 端的预排序和标题前缀来维持视觉顺序
 
@@ -425,6 +492,13 @@ def main():
         except ValueError:
             xbmc.log("无效的索引值", xbmc.LOGERROR)
     elif action == 'show' or action is None:
+        # 自动刷新（由退出播放的 AlarmClock 触发，带 auto=1）：
+        # 先确认没有媒体正在播放/加载，避免按「下一集」后新一集被打断。
+        if params.get('auto') == '1':
+            active, detail = get_active_media_state()
+            if active:
+                xbmc.log(f"检测到媒体正在播放/加载({detail})，取消播放历史列表自动刷新，避免打断播放。", xbmc.LOGINFO)
+                return
         # 激活包含播放历史的视频窗口
         activate_history_window()
     else:

@@ -1,3 +1,16 @@
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 import xbmc
 import time
 import re
@@ -6,28 +19,43 @@ import os
 # 配置常量
 GEN_XML_PATH = "/storage/.kodi/userdata/keymaps/gen.xml"
 CHECK_INTERVAL = 1  # 秒
+OS_RELEASE_PATH = "/etc/os-release"
 
 # 缩进配置 (可根据喜好调整)
 INDENT_PPI = "  "      # 2 spaces
 INDENT_KB = "    "     # 4 spaces
 INDENT_KEY = "      "  # 6 spaces
 
-def get_kernel_version():
-    """获取系统内核版本字符串"""
-    return xbmc.getInfoLabel("System.KernelVersion")
-
-def wait_for_valid_kernel():
+def get_os_pretty_name():
     """
-    等待直到内核版本有效。
-    无效条件：返回值为空、"busy" 或 "忙"
+    从 /etc/os-release 文件中读取 PRETTY_NAME 字段。
+    如果文件不存在或读取失败，返回 None。
+    """
+    try:
+        if not os.path.exists(OS_RELEASE_PATH):
+            return None
+        
+        with open(OS_RELEASE_PATH, 'r', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("PRETTY_NAME="):
+                    # 提取等号后的值，并去除可能存在的引号
+                    value = line.split('=', 1)[1].strip().strip('"').strip("'")
+                    return value
+    except Exception as e:
+        xbmc.log("[LEDSelect] Error reading {}: {}".format(OS_RELEASE_PATH, str(e)), xbmc.LOGERROR)
+    
+    return None
+
+def wait_for_valid_os():
+    """
+    等待直到成功读取到操作系统的 PRETTY_NAME。
     """
     while True:
-        kernel_ver = get_kernel_version()
-        if kernel_ver:
-            clean_ver = kernel_ver.strip().lower()
-            if clean_ver not in ["busy", "忙", "忙碌"]:
-                return kernel_ver
-        xbmc.log("[LEDSelect] Kernel version is invalid or busy, waiting...", xbmc.LOGDEBUG)
+        pretty_name = get_os_pretty_name()
+        if pretty_name:
+            return pretty_name
+        xbmc.log("[LEDSelect] OS info not ready, waiting...", xbmc.LOGDEBUG)
         time.sleep(CHECK_INTERVAL)
 
 def read_xml_file(filepath):
@@ -218,25 +246,20 @@ def process_gen_xml():
 def main():
     xbmc.log("[LEDSelect] Script started.", xbmc.LOGINFO)
     
-    # 1. 等待有效的内核版本
-    kernel_ver = wait_for_valid_kernel()
-    xbmc.log("[LEDSelect] Kernel Version: {}".format(kernel_ver), xbmc.LOGINFO)
+    # 1. 等待有效的操作系统信息
+    pretty_name = wait_for_valid_os()
+    xbmc.log("[LEDSelect] OS Pretty Name: {}".format(pretty_name), xbmc.LOGINFO)
     
-    kernel_lower = kernel_ver.lower()
+    name_lower = pretty_name.lower()
     
     # 2. 判断逻辑
-    if "libreelec" not in kernel_lower:
-        # 情况 1: 不包含 libreelec
+    if "libreelec" not in name_lower:
+        # 情况 1: 不包含 LibreELEC
         xbmc.log("[LEDSelect] Case 1: Not LibreELEC. Exiting.", xbmc.LOGINFO)
         return
         
-    if "hades" in kernel_lower:
-        # 情况 2: 包含 libreelec，且包含 hades
-        xbmc.log("[LEDSelect] Case 2: LibreELEC and Hades detected. Exiting.", xbmc.LOGINFO)
-        return
-        
-    # 情况 3: 包含 libreelec，且不包含 hades
-    xbmc.log("[LEDSelect] Case 3: LibreELEC without Hades. Processing keymaps.", xbmc.LOGINFO)
+    # 情况 3: 包含 LibreELEC (原情况2已删除，合并至此)
+    xbmc.log("[LEDSelect] Case 3: LibreELEC detected. Processing keymaps.", xbmc.LOGINFO)
     process_gen_xml()
 
 if __name__ == "__main__":

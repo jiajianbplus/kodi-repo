@@ -3,7 +3,7 @@
 	<defaultcontrol>9000</defaultcontrol>
 	<onload condition="String.IsEmpty(Skin.String(DefaultHomeFocusItem))">SetProperty(SetDefaultHomeItem,1,home)</onload>
 	<onload condition="!Window.Previous(Weather) + !Window.Previous(Pictures) + !Window.Previous(Games) + !Window.Previous(RadioChannels) + !Window.Previous(TVChannels) + !Window.Previous(Videos) + !Window.Previous(Music) + !Window.Previous(Programs) + !Window.Previous(Favouritesbrowser) + !Window.Previous(FileManager) + !Window.Previous(Profiles) + !Window.Previous(SystemInfo) + !Window.Previous(EventLog) + !Window.Previous(TVGuide) + !Window.Previous(TVRecordings) + !Window.Previous(TVTimerRules) + !Window.Previous(TVTimers) + !Window.Previous(TVSearch) + !Window.Previous(RadioGuide) + !Window.Previous(RadioRecordings) + !Window.Previous(RadioTimerRules) + !Window.Previous(RadioTimers) + !Window.Previous(RadioSearch) + !Window.Previous(addonbrowser) + !Window.Previous(script.globalsearch) + !Window.Previous(settings) + !Window.Previous(fullscreenvideo) + !Window.Previous(visualisation)">SetFocus(9000,$INFO[Skin.String(DefaultHomeFocus)])</onload>
-    <onload condition="!String.IsEmpty(Skin.String(plhistory))">Skin.SetString(plhistory,"")</onload>
+    <onload condition="[!String.IsEmpty(Skin.String(plhistory))]">Skin.SetString(plhistory,"")</onload>
 	<controls>	
 		<include>CommonBackground</include>
 		<control type="wraplist" id="9035">
@@ -1068,7 +1068,17 @@
 						<property name="background">$VAR[localdrivepagecustomfolder]</property>
 						<visible>Skin.HasSetting(HomeMenuNolocaldrive) | Integer.IsGreater(Container(9023).NumItems,0)</visible>
 					</item>
-					<item id="2">
+															<item id="70">
+						<label>视频插件</label>
+						<label2>bg/Videos.jpg</label2>
+						<onclick>ActivateWindow(Videos,Addons,return)</onclick>
+						<icon />
+						<thumb>icons/addon.png</thumb>
+						<property name="thumb2">icons/addon1.png</property>
+						<visible>!Skin.HasSetting(HomeMenuNovideoaddons)</visible>
+						<property name="background">bg/Videos.jpg</property>
+					</item>
+<item id="2">
 						<label>14022</label>
 						<label2>$VAR[librarypagecustombg]</label2>
 						<onclick condition="!Skin.HasSetting(libraryUseCustompath) | String.IsEmpty(Skin.String(libraryCustompath))">ActivateWindow(Videos,root)</onclick>
@@ -1079,17 +1089,7 @@
 						<property name="background">$VAR[librarypagecustomfolder]</property>
 						<visible>[!Skin.HasSetting(HomeMenuNoVideosButton) + !System.IsMaster] | [!Skin.HasSetting(MasterHomeMenuNoVideosButton) + System.IsMaster]</visible>
 					</item>
-										<item id="70">
-						<label>视频插件</label>
-						<label2>bg/Videos.jpg</label2>
-						<onclick>ActivateWindow(Videos,Addons,return)</onclick>
-						<icon />
-						<thumb>icons/addon.png</thumb>
-						<property name="thumb2">icons/addon1.png</property>
-						<visible>!Skin.HasSetting(HomeMenuNovideoaddons)</visible>
-						<property name="background">bg/Videos.jpg</property>
-					</item>
-<item id="10">
+					<item id="10">
 						<label>31954</label>
 						<label2>$VAR[moviepagecustombg]</label2>
 						<onclick condition="System.IsMaster | !Skin.HasSetting(HomeMenuMovieUsePlaylist)">ActivateWindow(Videos,MovieTitles,return)</onclick>

@@ -1,5 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 """
 LibreELEC 通用蓝牙设备一键配对（Kodi 脚本 / 命令行 双用）
 
@@ -25,6 +38,8 @@ Kodi 内行为
 -> 确认后扫描并列出所有搜到的蓝牙设备 -> 用户选择 -> 自动安装授权代理
 补丁 -> 先扫描发现设备再发起配对（首次失败自动清理主机缓存并重试一次）
 -> 显示结果。进度条、状态页、结果框全程使用中文。
+脚本一启动即显示进度条「正在收集蓝牙信息…」，覆盖补丁自检的等待时间；
+查看状态时同样先显示进度条，收集完设备信息后才弹出状态页。
 点「删除蓝牙配对」-> 列出所有已配对设备 -> 用户选择 -> 二次确认
 -> 断开连接 + 移除配对 + 清理残留绑定缓存（删除前自动备份到 /tmp）
 -> 显示结果，并提示需在设备端清除旧配对才能日后重新配对。
@@ -531,7 +546,7 @@ def status_text():
 
 # ---------------------------------------------------------------- Agent 补丁
 
-def install_agent():
+def install_agent(progress=None):
     """把当前脚本复制为规范副本，并注册开机自启的 headless 默认 Agent。"""
     os.makedirs(BASE, exist_ok=True)
     os.makedirs(UNIT_DIR + "/kodi.target.wants", exist_ok=True)
@@ -543,7 +558,11 @@ def install_agent():
     if os.path.lexists(WANTS):
         os.remove(WANTS)
     os.symlink(UNIT, WANTS)
+    if progress:
+        progress.update(45, "正在注册开机自启服务…")
     run([SYSC, "daemon-reload"], 30)
+    if progress:
+        progress.update(65, "正在启动蓝牙授权代理…")
     run([SYSC, "restart", UNIT_NAME], 40)
     sleep(2)
     return (
@@ -557,16 +576,22 @@ def install_agent():
     )
 
 
-def ensure_agent(force=False):
+def ensure_agent(force=False, progress=None):
     """脚本运行时自动确保补丁在位；已正确配置时不打断现有连接。"""
+    if progress:
+        progress.update(5, "正在收集蓝牙信息…")
     if not force:
         active = first_line(run([SYSC, "is-active", UNIT_NAME], 10))
         enabled = first_line(run([SYSC, "is-enabled", UNIT_NAME], 10))
         unit_txt = read_file(UNIT)
         if (active == "active" and enabled in ("enabled", "enabled-runtime")
                 and CANONICAL in unit_txt and " agent" in unit_txt):
+            if progress:
+                progress.update(100, "信息收集完成")
             return ""
-    return install_agent()
+    if progress:
+        progress.update(25, "正在安装授权代理补丁…")
+    return install_agent(progress)
 
 
 def uninstall_agent():
@@ -1082,7 +1107,16 @@ MENU_TITLE = "蓝牙设备（按返回键退出）"
 def dispatch(action, mac=None):
     """执行一个动作后返回；由调用方决定是否再次显示一级主选单。"""
     if action == "status":
-        show_text("蓝牙状态", status_text())
+        # 逐设备读取属性耗时数秒，先用进度条告知用户正在收集蓝牙信息
+        pr = make_progress("蓝牙状态") if KODI else None
+        if pr:
+            pr.update(0, "正在收集蓝牙信息…")
+        try:
+            text = status_text()
+        finally:
+            if pr:
+                pr.close()
+        show_text("蓝牙状态", text)
     elif action in ("remove", "unpair"):
         remove_flow(mac)
     elif action == "scan":
@@ -1133,8 +1167,16 @@ def main(argv):
             menu_loop()
         return
 
-    # 脚本执行过程中自动安装/校正 Agent 补丁（已正确时静默跳过）
-    ensure_agent(force=False)
+    # 启动即弹出进度条：补丁自检 / 信息收集可能耗时数秒，先给用户明确反馈
+    boot = make_progress("蓝牙设备") if KODI else None
+    if boot:
+        boot.update(0, "正在收集蓝牙信息…")
+    try:
+        # 脚本执行过程中自动安装/校正 Agent 补丁（已正确时静默跳过）
+        ensure_agent(force=False, progress=boot)
+    finally:
+        if boot:
+            boot.close()
 
     if KODI:
         # 带参数调用先执行指定动作一次，随后同样回到一级主选单

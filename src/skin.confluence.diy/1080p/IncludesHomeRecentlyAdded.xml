@@ -997,10 +997,12 @@
 						<bordersize>8</bordersize>
 						<texture background="true">$VAR[GlobalCaseVar,cdart/default/,]</texture>
 					</control>
-					</control>
+					</control>	
+	                <include>menuposter</include>	
 		</control>
 					</focusedlayout>
 					<content target="video" sortorder="descending" sortby="lastplayed" browse="never">special://skin/playlists/inprogress_movies.xsp</content>
+					<onclick condition="ListItem.IsCollection | ListItem.IsFolder">ActivateWindow(Videos,$INFO[ListItem.FolderPath],return)</onclick>
 				</control>
 				<control type="button">
 					<description>left Arrow</description>
@@ -1420,10 +1422,12 @@
 						<bordersize>8</bordersize>
 						<texture background="true">$VAR[GlobalCaseVar,cdart/default/,]</texture>
 					</control>
-					</control>
-		</control>
-					</focusedlayout>
+					</control>	
+	                <include>menuposter</include>	
+		        </control>
+				</focusedlayout>
 					<content target="video" sortorder="descending" sortby="dateadded" browse="never">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22playcount%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%220%22%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+					<onclick condition="ListItem.IsCollection | ListItem.IsFolder">ActivateWindow(Videos,$INFO[ListItem.FolderPath],return)</onclick>
 				</control>
 				<control type="button">
 					<description>left Arrow</description>
@@ -2039,7 +2043,8 @@
 						<bordersize>8</bordersize>
 						<texture background="true">$VAR[GlobalCaseVar,cdart/default/,]</texture>
 					</control>
-					</control>
+					</control>		
+	                 <include>menuposter</include>
 		</control>  
 					</focusedlayout>
 					<content target="video" sortorder="descending" sortby="dateadded" browse="never">special://skin/playlists/recent_tvshows.xsp</content>
@@ -2817,7 +2822,8 @@
                             <bottom>20</bottom> 
                            <texture colordiffuse="ff03b585">$VAR[Defs_checkmark]</texture>
                      </control>                             
-                     </control>	  
+                     </control>		
+	                 <include>menuposter</include>	  
                     </control>	 					 
 					</focusedlayout>
 					<content target="video" sortorder="descending" sortby="lastplayed" browse="never">special://skin/playlists/inprogress_TVShows.xsp</content>
@@ -5208,7 +5214,7 @@
 					<scrolltime>200</scrolltime>
 					<preloaditems>2</preloaditems>
 				    <scrollout>false</scrollout>
-			<itemlayout condition="!Skin.HasSetting(postHorizontal)" height="369" width="293">
+			<itemlayout condition="Skin.HasSetting(postHorizontal)" height="369" width="293">
 						<!--control type="image">
 							<description>background</description>
 							<left>0</left>
@@ -5242,7 +5248,7 @@
 						</control>
 						
 					</itemlayout>
-					<focusedlayout condition="!Skin.HasSetting(postHorizontal)" height="369" width="293">
+					<focusedlayout condition="Skin.HasSetting(postHorizontal)" height="369" width="293">
 					<control type="group">
 					<animation effect="zoom" start="100" end="104" time="200" tween="sine" easing="inout" center="160,150" reversible="false">Focus</animation>
 						<!--control type="image">
@@ -5287,7 +5293,7 @@
 						</control>
 		            </control>
 					</focusedlayout>
-					<itemlayout condition="Skin.HasSetting(postHorizontal)" height="240" width="350">
+					<itemlayout condition="!Skin.HasSetting(postHorizontal)" height="240" width="350">
 						<!--control type="image">
 							<description>background</description>
 							<left>0</left>
@@ -5320,7 +5326,7 @@
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout condition="Skin.HasSetting(postHorizontal)" height="240" width="350">
+					<focusedlayout condition="!Skin.HasSetting(postHorizontal)" height="240" width="350">
 					<control type="group">
 					<animation effect="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="170,120" reversible="false">Focus</animation>
 						<control type="image">
@@ -5696,13 +5702,14 @@
 					 <texture border="16" colordiffuse="$VAR[transselect1]">common/dialog.png</texture>
 				  </control>
 				   <control type="label">
-                     <width>1100</width>
+                     <width>800</width>
 					 <label>$INFO[Skin.String(hwtype)]  $INFO[Skin.String(memtotal)]$INFO[Skin.String(hdtotal), + ,]</label>
 					 <top>16</top>
-					 <left>0</left>
+					 <left>140</left>
 					 <align>center</align>
                      <font>font14</font>
-                    <textcolor>orange</textcolor>
+                     <textcolor>orange</textcolor>
+					 <scroll>true</scroll>
                 </control>  
 				   <control type="image">
 					 <top>10</top>
@@ -5901,13 +5908,13 @@
 					 <font>font10</font>
 					 <textcolor>black</textcolor>
 					 <focusedcolor>$VAR[iconblack]</focusedcolor>
-                     <label>手动IP</label>
+                     <label>网络/蓝牙设置</label>
 					 <aspectratio>stretch</aspectratio>
 				     <include condition="!String.IsEmpty(Skin.String(customcolor)) + !String.IsEqual(Skin.String(customcolor),white)">homebuttonct</include>
 				     <include condition="String.IsEmpty(Skin.String(customcolor)) | String.IsEqual(Skin.String(customcolor),white)">homebuttondf</include>
 		             <texturenofocus>diffuse/homebutton.png</texturenofocus>
-					  <onclick>RunScript(special://skin/scripts/ipconfig.py)</onclick>
-					  <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
+					  <onclick>RunScript(special://skin/scripts/manualip.py)</onclick>
+					  <visible>!String.IsEqual(Skin.String(authfail),1) + !System.ShowExitButton</visible>
 					 <animation effect="zoom" start="70" end="100" time="200" tween="sine" easing="inout" center="auto" reversible="false">Focus</animation>
                   </control>
 				  <control type="button" id="800022">
@@ -6001,13 +6008,6 @@
 					 <animation effect="zoom" start="70" end="100" time="200" tween="sine" easing="inout" center="auto" reversible="false">Focus</animation>
                   </control>
 			    </control>
-				<control type="grouplist">
-                     <top>340</top>
-				     <align>center</align>
-				     <itemgap>40</itemgap>
-                     <orientation>horizontal</orientation>
-                     <usecontrolcoords>true</usecontrolcoords>
-			    </control>
 				 
 				<control type="grouplist">
                      <top>370</top>
@@ -6049,7 +6049,7 @@
 				     <include condition="String.IsEmpty(Skin.String(customcolor)) | String.IsEqual(Skin.String(customcolor),white)">homebuttondf</include>
 		             <texturenofocus>diffuse/homebutton.png</texturenofocus>
 					 <onclick>RunScript(special://skin/scripts/cetranscpm.py,select)</onclick>
-					 <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
+					  <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
 					 <animation effect="zoom" start="70" end="100" time="200" tween="sine" easing="inout" center="auto" reversible="false">Focus</animation>
                   </control>
 				  <control type="button" id="800051">
@@ -6088,7 +6088,7 @@
 					 <right>20</right>
 					 <label>支持:[COLOR ff00FF00]$VAR[dvtypevar][/COLOR] $INFO[Skin.String(cpmdvmode),/ [COLOR ff00FF00]模式:,[/COLOR]] $INFO[Skin.String(cpmvsvdb),/ [COLOR ff00FF00]VSVDB:,[/COLOR]]</label>
 					 <scroll>true</scroll>
-					 <visible>!String.Contains(Skin.String(BuildDate),No) + !String.Contains(System.KernelVersion,22) + !String.Contains(System.KernelVersion,libre)</visible>
+					 <visible>!String.Contains(Skin.String(BuildDate),No) + !String.Contains(System.KernelVersion,22.0) + !String.Contains(System.KernelVersion,libre)</visible>
 				  </control>
 				  <control type="label">
 				     <width>auto</width>
@@ -6098,7 +6098,7 @@
 					 <right>20</right>
 					 <label>支持:[COLOR ff00FF00]$VAR[dvtypevar][/COLOR]</label>
 					 <scroll>true</scroll>
-					 <visible>String.Contains(Skin.String(BuildDate),No) | String.Contains(System.KernelVersion,22) | String.Contains(System.KernelVersion,libre)</visible>
+					 <visible>String.Contains(Skin.String(BuildDate),No) | String.Contains(System.KernelVersion,22.0) | String.Contains(System.KernelVersion,libre)</visible>
 				  </control>
 				   <!--control type="label">
 					 <width>auto</width>
@@ -6113,7 +6113,7 @@
 				  </control-->
 				  <control type="button" id="80006">
 					 <onup>80005</onup>
-					 <ondown>9000</ondown>
+					 <ondown>80007</ondown>
 				     <onback>9000</onback>
                      <width>auto</width>
                      <height>28</height>
@@ -6126,7 +6126,8 @@
 				     <include condition="String.IsEmpty(Skin.String(customcolor)) | String.IsEqual(Skin.String(customcolor),white)">homebuttondf</include>
 		             <texturenofocus>diffuse/homebutton.png</texturenofocus>
 					 <onclick>RunScript(special://skin/scripts/dvoption.py,set)</onclick>
-					 <visible>!String.IsEqual(Skin.String(authfail),1) + !String.Contains(Skin.String(BuildDate),No) + !String.Contains(System.KernelVersion,22) + !String.Contains(System.KernelVersion,libre)</visible>
+					 <visible>!String.IsEqual(Skin.String(authfail),1) + !String.Contains(Skin.String(BuildDate),No) + !String.Contains(System.KernelVersion,22.0) + !String.Contains(System.KernelVersion,libre) + !String.Contains(System.KernelVersion,forbxy)</visible>
+					  <visible>!System.ShowExitButton</visible>
 					 <animation effect="zoom" start="70" end="100" time="200" tween="sine" easing="inout" center="auto" reversible="false">Focus</animation>
                   </control>
 				  <control type="button" id="800061">
@@ -6142,14 +6143,13 @@
                  </control>
 			    </control>
 				  <control type="label">
-					 <top>490</top>
+					 <top>486</top>
 					 <align>center</align>
 					 <height>30</height>
-					 <font>font11</font>
+					 <font>arial11</font>
 					 <left>2</left>
 					 <right>2</right>
-					 <label>CPU使用 : $INFO[System.CPUUsage][B]-[/B]温度 : $INFO[System.CPUTemperature]</label>
-					 <scroll>true</scroll>
+					 <label>[B]CPU温度:$INFO[System.CPUTemperature] - 负载:$INFO[System.CPUUsage][/B]</label>
 				  </control>
 				 <control type="progress">
 					 <top>520</top>
@@ -6168,7 +6168,6 @@
 					 <right>20</right>
 					 <label>系统内存使用 : $INFO[system.memory(used)] [B]/[/B] $INFO[system.memory(total)] [B]-[/B] $INFO[system.memory(used.percent)] [LOWERCASE]$LOCALIZE[20162][/LOWERCASE]</label>
 					 <scroll>true</scroll>
-					 <scroll>true</scroll>
 				  </control>
 				  <control type="progress">
 					 <top>580</top>
@@ -6178,17 +6177,51 @@
 					 <info>system.memory(used)</info>
 					 <scroll>true</scroll>
 				  </control>
+				  <control type="grouplist">
+                     <top>630</top>
+					 <left>240</left>
+				     <align>center</align>
+				     <itemgap>20</itemgap>
+                     <orientation>horizontal</orientation>
 				  <control type="label">
-					 <top>630</top>
+                     <width>auto</width>
 					 <align>center</align>
 					 <height>30</height>
 					 <font>font12</font>
-					 <left>20</left>
-					 <right>20</right>
 					 <textcolor>blue</textcolor>
 					 <label>[UPPERCASE]- 媒体库信息 -[/UPPERCASE]</label>
 					 <scroll>true</scroll>
 				   </control>
+				  <control type="button" id="80007">
+					 <onup>80006</onup>
+					 <ondown>9000</ondown>
+				     <onback>9000</onback>
+                     <width>auto</width>
+                     <height>30</height>
+					 <font>font10</font>
+					 <textcolor>black</textcolor>
+					 <focusedcolor>$VAR[iconblack]</focusedcolor>
+                     <label>媒体库同步/备份</label>
+					 <aspectratio>stretch</aspectratio>
+				     <include condition="!String.IsEmpty(Skin.String(customcolor)) + !String.IsEqual(Skin.String(customcolor),white)">homebuttonct</include>
+				     <include condition="String.IsEmpty(Skin.String(customcolor)) | String.IsEqual(Skin.String(customcolor),white)">homebuttondf</include>
+		             <texturenofocus>diffuse/homebutton.png</texturenofocus>
+					 <onclick>RunScript(special://skin/scripts/librarySyn/librarySyn.py)</onclick>
+					 <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
+					 <animation effect="zoom" start="70" end="100" time="200" tween="sine" easing="inout" center="auto" reversible="false">Focus</animation>
+                  </control>
+				  <control type="button" id="800071">
+                     <top>-1000</top>
+                     <left>-1000</left>
+                     <width>1</width>
+                     <height>1</height>
+                     <texturefocus />
+                     <texturenofocus />
+					 <visible>!String.IsEqual(Skin.String(authfail),1)</visible>
+				     <onfocus>setfocus(80007)</onfocus>
+			         <onfocus>setfocus(9000)</onfocus>
+                 </control>
+				  </control>
 				  <control type="label">
 					 <top>710</top>
 					 <align>center</align>

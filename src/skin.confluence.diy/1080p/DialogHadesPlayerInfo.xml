@@ -1,0 +1,3380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Skin.String(minskinfo)
+-->
+<window>
+	<depth>0.40</depth>
+	<defaultcontrol always="true">5556</defaultcontrol>
+	<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	<onload>SetProperty(HadesPlayerInfoPage,5556,Home)</onload>
+	<onunload>ClearProperty(HadesPlayerInfoPage,Home)</onunload>
+	<controls>
+		<control type="group">
+			<visible>String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5556)</visible>
+			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+			<animation effect="slide" end="0,-20" time="150" condition="VideoPlayer.Content(LiveTV)">conditional</animation>
+			<control type="image">
+				<left>0</left>
+				<top>120</top>
+				<width>100%</width>
+				<height>835</height>
+				<texture colordiffuse="$VAR[infotranssel]">special://xbmc/system/hades/colors-white.png</texture>
+				<aspectratio>stretch</aspectratio>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>128</top>
+				<width>720</width>
+				<height>52</height>
+				<aligny>center</aligny>
+				<font>font30_title</font>
+				<shadowcolor>FF000000</shadowcolor>
+				<label>$VAR[HadesOutSignalVar]</label>
+				<align>left</align>
+				<textcolor>FFF0F0F0</textcolor>
+				<disabledcolor>40FFFFFF</disabledcolor>
+				<selectedcolor>FFFFB70F</selectedcolor>
+				<scroll>false</scroll>
+				<scrollspeed>40</scrollspeed>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>178</top>
+				<width>720</width>
+				<height>40</height>
+				<aligny>center</aligny>
+				<font>font10</font>
+				<textcolor>FFA0A0A0</textcolor>
+				<shadowcolor>FF000000</shadowcolor>
+				<label>$VAR[HadesPlayerInfoSubVar]</label>
+				<align>left</align>
+				<disabledcolor>40FFFFFF</disabledcolor>
+				<selectedcolor>FFFFB70F</selectedcolor>
+				<scroll>false</scroll>
+				<scrollspeed>40</scrollspeed>
+			</control>
+			<control type="grouplist">
+				<left>40</left>
+				<top>236</top>
+				<width>590</width>
+				<height>712</height>
+				<orientation>vertical</orientation>
+				<itemgap>0</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="group">
+					<top>0</top>
+					<width>590</width>
+					<height>46</height>
+					<visible>true</visible>
+					<control type="label">
+						<left>0</left>
+						<top>4</top>
+						<width>590</width>
+						<height>34</height>
+						<aligny>center</aligny>
+						<font>font25_title</font>
+						<textcolor>FF12A0C7</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>[UPPERCASE]视频[/UPPERCASE]</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>40</top>
+						<width>590</width>
+						<height>1</height>
+						<texture colordiffuse="40FFFFFF">special://xbmc/system/hades/colors-white.png</texture>
+						<aspectratio>stretch</aspectratio>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>true</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>格式</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesSourceFormatVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(VideoPlayer.VideoCodec)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>编解码器</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesVideoCodecVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.video.size))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>画面</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.video.size)]$INFO[Player.Process(videoscantype)]$INFO[Player.Process(videofps), · , fps]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Player.Process(videodar))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>宽高比</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Player.Process(videodar),,:1]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Player.Process(pixformat))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>像素格式</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Player.Process(pixformat)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Player.Process(videodecoder))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>解码器</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Player.Process(videodecoder)]$VAR[HadesVideoHWDecoderVar, (,)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Player.Process(deintmethod)) + !String.IsEqual(Player.Process(deintmethod),none)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>去隔行</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Player.Process(deintmethod)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.video.bitrate))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>码率</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.video.bitrate),, Mb/s]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<top>14</top>
+					<width>590</width>
+					<height>46</height>
+					<visible>true</visible>
+					<control type="label">
+						<left>0</left>
+						<top>4</top>
+						<width>590</width>
+						<height>34</height>
+						<aligny>center</aligny>
+						<font>font25_title</font>
+						<textcolor>FF12A0C7</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>[UPPERCASE]音频[/UPPERCASE]</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>40</top>
+						<width>590</width>
+						<height>1</height>
+						<texture colordiffuse="40FFFFFF">special://xbmc/system/hades/colors-white.png</texture>
+						<aspectratio>stretch</aspectratio>
+					</control>
+				</control>
+				<control type="label">
+					<width>590</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>font10</font>
+					<textcolor>FFA0A0A0</textcolor>
+					<shadowcolor>FF000000</shadowcolor>
+					<label>无</label>
+					<visible>String.IsEmpty(VideoPlayer.AudioCodec)</visible>
+					<align>left</align>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<selectedcolor>FFFFB70F</selectedcolor>
+					<scroll>false</scroll>
+					<scrollspeed>40</scrollspeed>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(VideoPlayer.AudioCodec)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>编解码器</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesAudioCodecVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(VideoPlayer.AudioChannels)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>声道</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[VideoPlayer.AudioChannels]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Player.Process(audiochannels))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>声场布局</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Player.Process(audiochannels)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Player.Process(audio.object.count))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>全景声</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesAudioObjectsVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Player.Process(audiodialoguelevel))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>对白电平</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Player.Process(audiodialoguelevel)]$INFO[Player.Process(audiodialnormsent), (发送为 ,)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Player.Process(audiodialnormgain))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>对白增益</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Player.Process(audiodialnormgain)]$INFO[Player.Process(audiodialnormsent), (发送为 ,)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.audio.srcrate))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>采样格式</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesInfoSampleVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Player.Process(audiodecoder))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>解码器</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Player.Process(audiodecoder)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>58</height>
+					<visible>!String.IsEmpty(VideoPlayer.AudioCodec)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>590</width>
+						<height>28</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>发送为</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>26</top>
+						<width>590</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesAudioOutVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>58</height>
+					<visible>!String.IsEmpty(VideoPlayer.AudioCodec) + !String.IsEmpty(Window(Home).Property(hades.audio.channels))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>590</width>
+						<height>28</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>输出信号</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>26</top>
+						<width>590</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesAudioSignalVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(VideoPlayer.AudioCodec) + !String.IsEmpty(Window(Home).Property(hades.audio.bitrate))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>码率</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.audio.bitrate),, Kb/s]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(VideoPlayer.AudioLanguage)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>语言</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[VideoPlayer.AudioLanguage]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>字幕</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[VideoPlayer.SubtitlesLanguage]$VAR[HadesSubtitleCodecVar, · ,]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<align>left</align>
+			</control>
+			<control type="grouplist">
+				<left>665</left>
+				<top>236</top>
+				<width>590</width>
+				<height>712</height>
+				<orientation>vertical</orientation>
+				<itemgap>0</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="group">
+					<top>0</top>
+					<width>590</width>
+					<height>46</height>
+					<visible>String.IsEqual(VideoPlayer.HdrType,dolbyvision)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>4</top>
+						<width>590</width>
+						<height>34</height>
+						<aligny>center</aligny>
+						<font>font25_title</font>
+						<textcolor>FF12A0C7</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>[UPPERCASE]杜比视界[/UPPERCASE]</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>40</top>
+						<width>590</width>
+						<height>1</height>
+						<texture colordiffuse="40FFFFFF">special://xbmc/system/hades/colors-white.png</texture>
+						<aspectratio>stretch</aspectratio>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>String.IsEqual(VideoPlayer.HdrType,dolbyvision) + String.IsEqual(Window(Home).Property(hades.dv.state),native)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>输出</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesDVOutputVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>58</height>
+					<visible>String.IsEqual(VideoPlayer.HdrType,dolbyvision) + !String.IsEqual(Window(Home).Property(hades.dv.state),native)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>590</width>
+						<height>28</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>输出</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>26</top>
+						<width>590</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesDVOutputVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>58</height>
+					<visible>String.IsEqual(VideoPlayer.HdrType,dolbyvision) + !String.IsEqual(Window(Home).Property(hades.dv.state),native)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>590</width>
+						<height>28</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>原因</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>26</top>
+						<width>590</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesDVReasonVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>String.IsEqual(VideoPlayer.HdrType,dolbyvision) + !String.IsEmpty(VideoPlayer.HdrDetail)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>配置档</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[VideoPlayer.HdrDetail,P]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>[String.IsEqual(Window(Home).Property(hades.dv.state),native) | String.IsEqual(Window(Home).Property(hades.dv.state),hdr10) | String.IsEqual(Window(Home).Property(hades.dv.state),sdr)] + !String.IsEmpty(Window(Home).Property(hades.dv.layers))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>层</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesDVLayersShortVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.fel))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>FEL 残差</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.fel),, (10 s)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>58</height>
+					<visible>String.IsEqual(VideoPlayer.HdrType,dolbyvision) + !String.IsEqual(Window(Home).Property(hades.dv.state),native) + !String.IsEmpty(Window(Home).Property(hades.dv.display))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>590</width>
+						<height>28</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>显示器</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>26</top>
+						<width>590</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesDVDisplayVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.shown))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>最近 10 秒</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.shown),, 帧]$INFO[Window(Home).Property(hades.dv.notshown), · , 失败]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.gap))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>最长间隔</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.gap),, ms]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.l1changes))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>L1 变化</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.l1changes)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<top>14</top>
+					<width>590</width>
+					<height>46</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.blocks))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>4</top>
+						<width>590</width>
+						<height>34</height>
+						<aligny>center</aligny>
+						<font>font25_title</font>
+						<textcolor>FF12A0C7</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>[UPPERCASE]RPU 元数据[/UPPERCASE]</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>40</top>
+						<width>590</width>
+						<height>1</height>
+						<texture colordiffuse="40FFFFFF">special://xbmc/system/hades/colors-white.png</texture>
+						<aspectratio>stretch</aspectratio>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.source))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>源显示器</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.source),, nits]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.l1))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>L1 最小 / 平均 / 最大</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.l1),, nits]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.l1pq))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>L1 PQ</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.l1pq)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>58</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.l2))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>590</width>
+						<height>28</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>L2 调整</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>26</top>
+						<width>590</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesDVL2Var]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.l5))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>RPU 中的 L5</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.l5)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>String.IsEqual(Window(Home).Property(hades.dv.l5origin),rpu)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>已发送 L5</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.l5sent)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>String.IsEqual(Window(Home).Property(hades.dv.l5origin),picture)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>已发送 L5（已生成）</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.l5sent)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>String.IsEqual(Window(Home).Property(hades.dv.l5origin),drawn)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>已发送 L5（含黑边以外部分）</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.l5sent)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.l6))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>L6 MaxCLL / MaxFALL</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.l6),, nits]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>58</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.blocks))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>590</width>
+						<height>28</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>RPU 数据块</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>26</top>
+						<width>590</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.blocks)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>58</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.sent))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>590</width>
+						<height>28</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>已发送数据块</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>26</top>
+						<width>590</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.sent)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.notsent))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>未发送</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesDVNotSentVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.cmsent))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>已发送内容映射</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesDVCmSentVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>String.IsEqual(Window(Home).Property(hades.dv.trims),out)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>调整项</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>按设置已省略</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>String.IsEqual(Window(Home).Property(hades.dv.origin),hdr10plus)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>RPU</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>由 HDR10+ 元数据生成</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>String.IsEqual(Window(Home).Property(hades.dv.origin),measured)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>RPU</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>由 Hades 从画面测量</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>String.IsEqual(Window(Home).Property(hades.dv.origin),measuredauto)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>RPU</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>由 Hades 从画面测量（此输出无法发送 HDR10）</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<top>14</top>
+					<width>590</width>
+					<height>46</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.out.cll))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>4</top>
+						<width>590</width>
+						<height>34</height>
+						<aligny>center</aligny>
+						<font>font25_title</font>
+						<textcolor>FF12A0C7</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>[UPPERCASE]已发送 HDR 元数据[/UPPERCASE]</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>40</top>
+						<width>590</width>
+						<height>1</height>
+						<texture colordiffuse="40FFFFFF">special://xbmc/system/hades/colors-white.png</texture>
+						<aspectratio>stretch</aspectratio>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.out.cll))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>母版显示器</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesOutMasteringVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.out.cll))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>基色</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesOutPrimariesVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.out.cll))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>MaxCLL / MaxFALL</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesOutCllVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.out.hdr10plus))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>HDR10+ 平均 / 99%</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.out.hdr10plus.average)] / $INFO[Window(Home).Property(hades.out.hdr10plus.p99),, nits]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.out.hdr10plus))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>HDR10+ 目标显示器</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesOutHdr10PlusTargetVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.out.hdr10plus))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>HDR10+ 曲线</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesOutHdr10PlusCurveVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.out.adapt))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>HDR10 与 HDR10+ 已适配显示器</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesOutAdaptVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<top>0</top>
+					<width>590</width>
+					<height>46</height>
+					<visible>!String.IsEqual(VideoPlayer.HdrType,dolbyvision) + String.IsEmpty(Window(Home).Property(hades.out.cll))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>4</top>
+						<width>590</width>
+						<height>34</height>
+						<aligny>center</aligny>
+						<font>font25_title</font>
+						<textcolor>FF12A0C7</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>[UPPERCASE]HDR[/UPPERCASE]</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>40</top>
+						<width>590</width>
+						<height>1</height>
+						<texture colordiffuse="40FFFFFF">special://xbmc/system/hades/colors-white.png</texture>
+						<aspectratio>stretch</aspectratio>
+					</control>
+				</control>
+				<control type="label">
+					<width>590</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>font10</font>
+					<textcolor>FFA0A0A0</textcolor>
+					<shadowcolor>FF000000</shadowcolor>
+					<label>此视频没有 HDR 或杜比视界元数据。</label>
+					<visible>String.IsEmpty(VideoPlayer.HdrType) + String.IsEmpty(Window(Home).Property(hades.out.cll))</visible>
+					<align>left</align>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<selectedcolor>FFFFB70F</selectedcolor>
+					<scroll>false</scroll>
+					<scrollspeed>40</scrollspeed>
+				</control>
+				<control type="label">
+					<width>590</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>font10</font>
+					<textcolor>FFA0A0A0</textcolor>
+					<shadowcolor>FF000000</shadowcolor>
+					<label>未向显示器发送 HDR 元数据。</label>
+					<visible>!String.IsEmpty(VideoPlayer.HdrType) + !String.IsEqual(VideoPlayer.HdrType,dolbyvision) + String.IsEmpty(Window(Home).Property(hades.out.cll)) + String.IsEqual(Window(Home).Property(hades.out.signal),sdr)</visible>
+					<align>left</align>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<selectedcolor>FFFFB70F</selectedcolor>
+					<scroll>false</scroll>
+					<scrollspeed>40</scrollspeed>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(VideoPlayer.HdrType) + !String.IsEqual(VideoPlayer.HdrType,dolbyvision) + String.IsEmpty(Window(Home).Property(hades.out.cll)) + String.IsEmpty(Window(Home).Property(hades.out.signal))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>已发送 HDR 元数据</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>未知</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<align>left</align>
+			</control>
+			<control type="grouplist">
+				<left>1290</left>
+				<top>236</top>
+				<width>590</width>
+				<height>712</height>
+				<orientation>vertical</orientation>
+				<itemgap>0</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="group">
+					<top>0</top>
+					<width>590</width>
+					<height>46</height>
+					<visible>true</visible>
+					<control type="label">
+						<left>0</left>
+						<top>4</top>
+						<width>590</width>
+						<height>34</height>
+						<aligny>center</aligny>
+						<font>font25_title</font>
+						<textcolor>FF12A0C7</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>[UPPERCASE]视频输出[/UPPERCASE]</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>40</top>
+						<width>590</width>
+						<height>1</height>
+						<texture colordiffuse="40FFFFFF">special://xbmc/system/hades/colors-white.png</texture>
+						<aspectratio>stretch</aspectratio>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>true</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>显示器</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesOutDisplayVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.out.connector))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>输出</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.out.connector)]$INFO[Window(Home).Property(hades.out.driver), · ,]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.out.mode))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>模式</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.out.mode)]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>true</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>信号</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesOutSignalVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>true</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>色度</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesOutColorspaceVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>String.IsEqual(Window(Home).Property(hades.out.signal),dv)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>传输</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>RGB 8 位 · 杜比视界 12 位 4:2:2</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEqual(Window(Home).Property(hades.out.signal),dv)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>帧缓冲</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesOutFbVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>58</height>
+					<visible>true</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>590</width>
+						<height>28</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>输出位深</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>26</top>
+						<width>590</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesOutDepthVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<top>14</top>
+					<width>590</width>
+					<height>46</height>
+					<visible>true</visible>
+					<control type="label">
+						<left>0</left>
+						<top>4</top>
+						<width>590</width>
+						<height>34</height>
+						<aligny>center</aligny>
+						<font>font25_title</font>
+						<textcolor>FF12A0C7</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>[UPPERCASE]处理与系统[/UPPERCASE]</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>40</top>
+						<width>590</width>
+						<height>1</height>
+						<texture colordiffuse="40FFFFFF">special://xbmc/system/hades/colors-white.png</texture>
+						<aspectratio>stretch</aspectratio>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.gpu))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>GPU（10 秒）</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.gpu),, ms]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.headroom))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>余量</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.dv.headroom),, ms]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.path))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>无图形界面绘制</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesDVPathVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.ahead))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>预取帧</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesDVAheadVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.step))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>保真度降级</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesInfoDVStepVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.menus))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>杜比视界菜单</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesInfoDVMenusVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.sys.cpu))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>CPU</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Window(Home).Property(hades.sys.cpu),,%]$INFO[System.CPUTemperature, · ,]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.sys.gpuread))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>GPU</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$VAR[HadesSysGpuVar]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>true</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>内存</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[System.Memory(used.percent)]$INFO[Window(Home).Property(hades.sys.memory), · , MB]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Player.CacheLevel)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>播放器缓存</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Player.CacheLevel,,%]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Player.Process(videoqueuelevel))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>视频缓冲</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Player.Process(videoqueuelevel),,%]$INFO[Player.Process(videoqueuedatalevel), · 数据 ,%]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<control type="group">
+					<width>590</width>
+					<height>30</height>
+					<visible>!String.IsEmpty(Player.Process(audioqueuelevel)) + !String.IsEmpty(VideoPlayer.AudioCodec)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>250</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFA0A0A0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>音频缓冲</label>
+						<align>left</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>340</width>
+						<height>30</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>FFF0F0F0</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<label>$INFO[Player.Process(audioqueuelevel),,%]$INFO[Player.Process(audioqueuedatalevel), · 数据 ,%]</label>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll>false</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+				</control>
+				<align>left</align>
+			</control>
+		</control>
+		<control type="group">
+			<bottom>0</bottom>
+			<height>250</height>
+			<animation effect="slide" end="0,-20" time="150" condition="VideoPlayer.Content(LiveTV)">conditional</animation>
+			<control type="image">
+				<left>0</left>
+				<width>100%</width>
+				<top>-220</top>
+				<height>330</height>
+				<texture colordiffuse="$VAR[infotranssel]">special://xbmc/system/hades/colors-white.png</texture>
+				<visible>!String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5556)</visible>
+				<aspectratio>stretch</aspectratio>
+			</control>
+			<control type="grouplist">
+				<left>50</left>
+				<top>-204</top>
+				<visible>String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5555)</visible>
+				<control type="label">
+					<width>885</width>
+					<height>50</height>
+					<aligny>bottom</aligny>
+					<label>[COLOR FF12A0C7]杜比视界输出（此视频）:[/COLOR]</label>
+					<font>font14</font>
+					<shadowcolor>FF000000</shadowcolor>
+					<visible>!String.IsEmpty(Player.Process(videodvoutputchoice))</visible>
+					<align>left</align>
+					<textcolor>FFF0F0F0</textcolor>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<selectedcolor>FFFFB70F</selectedcolor>
+					<scroll>false</scroll>
+					<scrollspeed>40</scrollspeed>
+				</control>
+				<control type="button" id="5560">
+					<width>885</width>
+					<height>50</height>
+					<textoffsetx>15</textoffsetx>
+					<label>$INFO[Player.Process(videodvoutputchoice)]</label>
+					<font>font14</font>
+					<texturenofocus />
+					<onup>5550</onup>
+					<ondown>Close</ondown>
+					<onclick>PlayerControl(HadesDVOutput)</onclick>
+					<visible>!String.IsEmpty(Player.Process(videodvoutputchoice))</visible>
+					<texturefocus border="21" colordiffuse="FF12A0C7">special://xbmc/system/hades/buttons-button-fo.png</texturefocus>
+					<textcolor>FFF0F0F0</textcolor>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<aligny>center</aligny>
+					<pulseonselect>no</pulseonselect>
+				</control>
+				<control type="label">
+					<width>885</width>
+					<height>50</height>
+					<aligny>bottom</aligny>
+					<label>[COLOR FF12A0C7]传输:[/COLOR] $VAR[HadesDVTransportVar]</label>
+					<font>font14</font>
+					<shadowcolor>FF000000</shadowcolor>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.transport))</visible>
+					<align>left</align>
+					<textcolor>FFF0F0F0</textcolor>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<selectedcolor>FFFFB70F</selectedcolor>
+					<scroll>false</scroll>
+					<scrollspeed>40</scrollspeed>
+				</control>
+				<control type="label">
+					<width>885</width>
+					<height>50</height>
+					<aligny>bottom</aligny>
+					<label>[COLOR FF12A0C7]信号:[/COLOR] 无抖动的 8 位 RGB（杜比视界 4:2:2 12 位）</label>
+					<font>font14</font>
+					<shadowcolor>FF000000</shadowcolor>
+					<visible>String.IsEqual(Window(Home).Property(hades.dv.state),native)</visible>
+					<align>left</align>
+					<textcolor>FFF0F0F0</textcolor>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<selectedcolor>FFFFB70F</selectedcolor>
+					<scroll>false</scroll>
+					<scrollspeed>40</scrollspeed>
+				</control>
+				<control type="label">
+					<width>885</width>
+					<height>50</height>
+					<aligny>bottom</aligny>
+					<label>[COLOR FF12A0C7]信令:[/COLOR] HDMI 1.4b 厂商信息帧</label>
+					<font>font14</font>
+					<shadowcolor>FF000000</shadowcolor>
+					<visible>String.IsEqual(Window(Home).Property(hades.dv.vsif),hdmi14b)</visible>
+					<align>left</align>
+					<textcolor>FFF0F0F0</textcolor>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<selectedcolor>FFFFB70F</selectedcolor>
+					<scroll>false</scroll>
+					<scrollspeed>40</scrollspeed>
+				</control>
+				<itemgap>0</itemgap>
+				<align>left</align>
+			</control>
+			<control type="grouplist">
+				<left>985</left>
+				<top>-204</top>
+				<visible>String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5555)</visible>
+				<control type="label">
+					<width>885</width>
+					<height>50</height>
+					<aligny>bottom</aligny>
+					<label>[COLOR FF12A0C7]显示器:[/COLOR] $VAR[HadesDVDisplayVar]</label>
+					<font>font14</font>
+					<shadowcolor>FF000000</shadowcolor>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.display))</visible>
+					<align>left</align>
+					<textcolor>FFF0F0F0</textcolor>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<selectedcolor>FFFFB70F</selectedcolor>
+					<scroll>false</scroll>
+					<scrollspeed>40</scrollspeed>
+				</control>
+				<control type="label">
+					<width>885</width>
+					<height>50</height>
+					<aligny>bottom</aligny>
+					<label>[COLOR FF12A0C7]视频缩放方法:[/COLOR] 不用于杜比视界</label>
+					<font>font14</font>
+					<shadowcolor>FF000000</shadowcolor>
+					<visible>String.IsEqual(Window(Home).Property(hades.dv.state),native) | String.IsEqual(Window(Home).Property(hades.dv.state),hdr10)</visible>
+					<align>left</align>
+					<textcolor>FFF0F0F0</textcolor>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<selectedcolor>FFFFB70F</selectedcolor>
+					<scroll>false</scroll>
+					<scrollspeed>40</scrollspeed>
+				</control>
+				<control type="label">
+					<width>885</width>
+					<height>50</height>
+					<aligny>bottom</aligny>
+					<label>[COLOR FF12A0C7]GPU 旁路:[/COLOR] $INFO[Window(Home).Property(hades.dv.passes)]</label>
+					<font>font14</font>
+					<shadowcolor>FF000000</shadowcolor>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.dv.passes))</visible>
+					<align>left</align>
+					<textcolor>FFF0F0F0</textcolor>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<selectedcolor>FFFFB70F</selectedcolor>
+					<scroll>false</scroll>
+					<scrollspeed>40</scrollspeed>
+				</control>
+				<itemgap>0</itemgap>
+				<align>left</align>
+			</control>
+			<control type="grouplist" id="5550">
+				<right>20</right>
+				<top>-310</top>
+				<width>1500</width>
+				<height>100</height>
+				<align>right</align>
+				<orientation>horizontal</orientation>
+				<itemgap>-10</itemgap>
+				<onup>Close</onup>
+				<ondown condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5555) + Control.IsVisible(5560)">5560</ondown>
+				<ondown condition="!String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5555) | !Control.IsVisible(5560)">Close</ondown>
+				<usecontrolcoords>true</usecontrolcoords>
+				<animation effect="slide" end="0,-395" time="200" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5556)">conditional</animation>
+				<control type="button" id="5556">
+					<width>auto</width>
+					<height>100</height>
+					<textoffsetx>40</textoffsetx>
+					<label>概览</label>
+					<visible>Player.HasVideo</visible>
+					<onfocus>SetProperty(HadesPlayerInfoPage,5556,Home)</onfocus>
+					<texturefocus border="21" colordiffuse="FF5FC6E2">special://xbmc/system/hades/buttons-button-fo.png</texturefocus>
+					<texturenofocus border="21" colordiffuse="FF12A0C7">special://xbmc/system/hades/buttons-button-fo.png</texturenofocus>
+					<font>font13</font>
+					<textcolor>FFF0F0F0</textcolor>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<aligny>center</aligny>
+					<pulseonselect>no</pulseonselect>
+				</control>
+				<control type="button" id="5555">
+					<width>auto</width>
+					<height>100</height>
+					<textoffsetx>40</textoffsetx>
+					<label>杜比视界</label>
+					<visible>!String.IsEmpty(Player.Process(videodvoutputchoice)) | [String.IsEqual(VideoPlayer.HdrType,dolbyvision) + [!String.IsEmpty(Window(Home).Property(hades.dv.transport)) | String.IsEqual(Window(Home).Property(hades.dv.vsif),hdmi14b) | !String.IsEmpty(Window(Home).Property(hades.dv.display)) | String.IsEqual(Window(Home).Property(hades.dv.state),native) | String.IsEqual(Window(Home).Property(hades.dv.state),hdr10) | !String.IsEmpty(Window(Home).Property(hades.dv.passes))]]</visible>
+					<onfocus>SetProperty(HadesPlayerInfoPage,5555,Home)</onfocus>
+					<texturefocus border="21" colordiffuse="FF5FC6E2">special://xbmc/system/hades/buttons-button-fo.png</texturefocus>
+					<texturenofocus border="21" colordiffuse="FF12A0C7">special://xbmc/system/hades/buttons-button-fo.png</texturenofocus>
+					<font>font13</font>
+					<textcolor>FFF0F0F0</textcolor>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<aligny>center</aligny>
+					<pulseonselect>no</pulseonselect>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

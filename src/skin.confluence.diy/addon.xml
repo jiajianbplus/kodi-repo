@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.confluence.diy" version="2026.10.2.2" name="Confluence-影院版" provider-name="jiajia">
+<addon id="skin.confluence.diy" version="2026.12.1.4" name="Confluence-影院版" provider-name="jiajia">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 	</requires>

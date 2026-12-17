@@ -1,3 +1,16 @@
+
+# ---- 运行前自检（纯本地，不联网）----
+try:
+    import _bootcheck as _bc
+    if not _bc.ok():
+        import sys as _sys
+        _sys.exit(0)
+except SystemExit:
+    raise
+except Exception:
+    import sys as _sys
+    _sys.exit(0)
+# ---- 自检结束 ----
 import xbmc
 import xbmcgui
 import time
@@ -31,49 +44,24 @@ def time_to_seconds(time_str):
     return 0
 
 def calculate_and_seek():
-    """计算时间差并执行跳转（差值减2秒）"""
-    # 获取皮肤字符串值
-    skin_string_value = xbmc.getInfoLabel('Skin.String(epintro)')
-    xbmc.log(f"Skin.String(epintro) value: {skin_string_value}", xbmc.LOGDEBUG)
-    
-    # 获取当前播放时间
-    current_time = xbmc.getInfoLabel('Player.Time(hh:mm:ss)')
-    xbmc.log(f"Current Player Time: {current_time}", xbmc.LOGDEBUG)
-    
+    player = xbmc.Player()
+    expected_file = xbmcgui.Window(10000).getProperty("Minsk.IntroPlayingFile")
+    if not expected_file or not player.isPlayingVideo() or xbmc.getCondVisibility(
+        "Player.Caching | Player.Paused | Player.Seeking"
+    ):
+        return
+
     try:
-        # 将时间字符串转换为秒数
-        skin_time_seconds = time_to_seconds(skin_string_value)
-        current_time_seconds = time_to_seconds(current_time)
-        
-        xbmc.log(f"Skin time in seconds: {skin_time_seconds}", xbmc.LOGDEBUG)
-        xbmc.log(f"Current time in seconds: {current_time_seconds}", xbmc.LOGDEBUG)
-        
-        # 计算差值
-        diff = skin_time_seconds - current_time_seconds
-        
-        xbmc.log(f"Time difference: {diff} seconds", xbmc.LOGDEBUG)
-        
-        # 计算差值减2秒
-        adjusted_diff = diff - 2
-        
-        xbmc.log(f"Adjusted time difference (minus 2 seconds): {adjusted_diff} seconds", xbmc.LOGDEBUG)
-        
-        # 执行跳转
-        if adjusted_diff != 0:
-            abs_adjusted_diff = abs(adjusted_diff)
-            if adjusted_diff < 0:
-                xbmc.log(f"Seeking backward by {abs_adjusted_diff} seconds", xbmc.LOGDEBUG)
-                xbmc.executebuiltin(f'Seek(-{abs_adjusted_diff})')
-            else:
-                xbmc.log(f"Seeking forward by {abs_adjusted_diff} seconds", xbmc.LOGDEBUG)
-                xbmc.executebuiltin(f'Seek({abs_adjusted_diff})')
-            
-            xbmc.log(f"Seek executed with {adjusted_diff} seconds", xbmc.LOGDEBUG)
-        else:
-            xbmc.log("No seek needed, adjusted time difference is zero", xbmc.LOGDEBUG)
-            
-    except Exception as e:
-        xbmc.log(f"Error in time calculation or seeking: {e}", xbmc.LOGERROR)
+        if player.getPlayingFile() != expected_file:
+            return
+        current_time = player.getTime()
+        target = time_to_seconds(xbmc.getInfoLabel("Skin.String(epintro)")) - 2
+        skip_seconds = int(target - current_time)
+        if current_time > 0 and skip_seconds > 0:
+            xbmc.executebuiltin(f"Seek({skip_seconds})")
+    except (RuntimeError, ValueError) as error:
+        xbmc.log(f"Intro seek canceled: {type(error).__name__}", xbmc.LOGDEBUG)
+
 
 def main(skip_mode=False):
     if skip_mode:
@@ -112,7 +100,7 @@ def main(skip_mode=False):
             xbmc.log(f"Control.HasFocus(11211): {has_focus_11211}", xbmc.LOGDEBUG)
             xbmc.log(f"Window.IsVisible(1121): {window_visible}", xbmc.LOGDEBUG)
             
-            if has_focus_11211:
+            if window_visible and has_focus_11211:
                 # 如果焦点在控件ID 11211上
                 xbmc.log("Focus detected on control 11211", xbmc.LOGDEBUG)
                 
