@@ -1,0 +1,20 @@
+#!/bin/sh
+
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2023-present Team LibreELEC (https://libreelec.tv)
+
+. /etc/profile
+
+oe_setup_addon service.clouddrive
+
+DATA_DIR="$ADDON_HOME"
+mkdir -p "$DATA_DIR"
+
+# CloudDrive2 用 CLOUDDRIVE_HOME 指定配置/缓存目录，放在可写的 addon_data 下，
+# 这样重装或升级插件时账号、云盘绑定、挂载点都不会丢。
+export CLOUDDRIVE_HOME="$DATA_DIR"
+
+chmod a+x "$ADDON_DIR"/bin/* 2>/dev/null
+cd "$ADDON_DIR/bin" || exit 1
+
+exec "$ADDON_DIR/bin/clouddrive"

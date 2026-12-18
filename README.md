@@ -70,11 +70,14 @@ kodi-repo/
 | `script.hdmi.frl` | 3.3.0 | HDMI + DP Link 链路检测（读 TMDS / FRL1-6 / DP 速率，仅 Linux，致谢耶罗大佬） |
 | `script.bilitv` | 0.3.4 | 哔哩哔哩 B 站 TV 版（扫码登录 / 分集 / 弹幕，依赖 `script.module.qrcode`，致谢 `.大佬`） |
 | `plugin.program.systemtools` | 1.0.9 | System Tools 系统工具箱（致谢繁华大佬） |
-| `service.clouddrive2` | 1.2.3 | CloudDrive2 网盘挂载服务（`bin/clouddrive` 为 armv7 32 位，仅 ARM 盒子，致谢明斯克） |
+| `service.clouddrive2` | 1.2.3 | CloudDrive2 服务端 · **ARM armv7 专用**（`bin/clouddrive` 45.6 MB 32 位，仅 ARM 盒子，致谢明斯克） |
+| `service.clouddrive` | 22.1.1.0 | CloudDrive2 服务端 · **x86_64 专用**（LibreELEC / Kodi 22，`bin/clouddrive` 22.1 MB 64 位，systemd 拉起，Web 端口 19798） |
 | `repository.juku` | 1.0.1 | 剧库插件源（第三方源，致谢云佬） |
 | `repository.forbxy.ghproxy` | 1.3.0 | forbxy 插件源 GHProxy 版（第三方源，致谢晓佬） |
 
-共计 21 条。最后两个是**别人的仓库源**，上架只是方便统一安装入口，装了它们的用户后续更新走原作者服务器。
+共计 22 条。最后两个是**别人的仓库源**，上架只是方便统一安装入口，装了它们的用户后续更新走原作者服务器。
+
+> **两个 CloudDrive2 别装错**：`service.clouddrive` 是 **x86_64**（LibreELEC / Kodi 22 的 Intel/AMD 机器，`bin/clouddrive` 22.1 MB），`service.clouddrive2` 是 **ARM armv7**（CoreELEC / Amlogic 盒子，`bin/clouddrive` 45.6 MB）。两者 id 不同、架构不同，Kodi 没法按 CPU 架构过滤（`<platform>` 只区分操作系统），装错了服务起不来，`kodi.log` 里会是 `Exec format error` 或 `cannot execute binary file`。ARM 盒子只能装 `service.clouddrive2`，x86_64 只能装 `service.clouddrive`。
 
 ### 配套 App（不是 Kodi 插件）
 
@@ -104,7 +107,7 @@ kodi-repo/
 1. 设置 → 系统 → 插件 → **允许未知来源**（Kodi 19+ 必须开，否则装不上第三方仓库）；
 2. 把 `repository.jiajianbplus-<版本号>.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；版本号以第 7–8 行链接为准（当前 **1.2.5**，仓库插件每次发版都会变，旧版本 zip 会被 CI 清掉）；
 3. Kodi → 插件 → 左上角盒子图标 → **从 zip 文件安装** → 选中该 zip；
-4. 回到 插件 → **从仓库安装** → 即可看到上面那 20 个插件（仓库插件本身除外）。
+4. 回到 插件 → **从仓库安装** → 即可看到上面那 21 个插件（仓库插件本身除外）。
 
 之后每次发版，Kodi 启动时和每天检查一次 `addons.xml`，发现更高 version 提示更新；也可手动 插件 → 左侧「检查更新」。
 

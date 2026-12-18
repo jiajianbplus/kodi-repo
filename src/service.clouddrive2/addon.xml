@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="service.clouddrive2"
-       name="Clouddrive2-明斯克"
+       name="Clouddrive2-明斯克 (ARM armv7)"
        version="1.2.3"
        provider-name="明斯克，CE使用交流群(532568068)">
   <requires>
@@ -11,10 +11,11 @@
     <provides></provides>
   </extension>
   <extension point="xbmc.addon.metadata">
-    <summary>Clouddrive2-明斯克</summary>
+    <summary>Clouddrive2-明斯克 · ARM armv7 专用</summary>
     <description>
 		Clouddrive2-明斯克
-    
+      架构限定：内置主程序为 32 位 ARM（armv7）ELF，只能在 ARM 盒子（CoreELEC / Amlogic 等）运行。
+      x86_64 设备（LibreELEC / Kodi 22 等）请改装 service.clouddrive（x86_64 版），装错会启动失败。
         致谢：本服务由明斯克维护，感谢分享。</description>
     <disclaimer>
 

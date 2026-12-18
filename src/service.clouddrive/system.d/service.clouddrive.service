@@ -1,0 +1,16 @@
+[Unit]
+Description=CloudDrive2 Service
+After=network-online.service
+
+[Service]
+ExecStart=/bin/sh -c "exec sh /storage/.kodi/addons/service.clouddrive/bin/clouddrive.start"
+WorkingDirectory=/storage/.kodi/addons/service.clouddrive/bin
+Environment=HOME=/storage
+Environment=CLOUDDRIVE_HOME=/storage/.kodi/userdata/addon_data/service.clouddrive
+TimeoutStopSec=10
+Restart=always
+RestartSec=2
+StartLimitInterval=0
+
+[Install]
+WantedBy=kodi.target

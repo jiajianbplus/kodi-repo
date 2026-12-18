@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.clouddrive"
+       name="CloudDrive2 0.8.15 (x86_64)"
+       version="22.1.1.0"
+       provider-name="Cebox / LibreELEC x86_64">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.service" library="default.py">
+    <provides></provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary>CloudDrive2 服务端 · x86_64 专用（LibreELEC / Kodi 22）</summary>
+    <description>
+      CloudDrive2 0.8.15 服务端，适用于 LibreELEC / Kodi 22 的 x86_64 设备。
+      安装后由 systemd 拉起，Web 管理界面默认端口 19798。
+      配置目录保存在 addon_data/service.clouddrive，插件升级不会丢失。
+      架构限定：内置主程序为 64 位 x86-64 ELF，只能在 Intel / AMD 设备运行。
+      ARM 设备（CoreELEC、Amlogic 盒子等）请改装 service.clouddrive2（armv7 版），装错会启动失败。
+    </description>
+    <disclaimer></disclaimer>
+    <platform>linux</platform>
+    <news>
+      适配 LibreELEC x86_64 与 Kodi 22：内置 CloudDrive2 0.8.15 x86_64 主程序；
+      配置与日志独立存放，重装插件不丢配置；服务随 Kodi 启动。
+    </news>
+    <assets>
+      <icon>resources/icon.png</icon>
+      <fanart>resources/fanart.png</fanart>
+      <screenshot>resources/screenshot-01.png</screenshot>
+    </assets>
+  </extension>
+</addon>
