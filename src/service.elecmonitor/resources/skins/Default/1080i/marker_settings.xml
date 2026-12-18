@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="14102">
+  <defaultcontrol always="true">304</defaultcontrol>
+  <coordinates>
+    <system>1</system>
+  </coordinates>
+  <controls>
+    <control type="image" id="300">
+      <left>500</left>
+      <top>140</top>
+      <width>920</width>
+      <height>760</height>
+      <texture>special://home/addons/service.elecmonitor/resources/media/mk_menu_panel.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="301">
+      <left>552</left>
+      <top>186</top>
+      <width>816</width>
+      <height>48</height>
+      <font>font37</font>
+      <align>left</align>
+      <textcolor>FFFFFFFF</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+    </control>
+    <control type="label" id="302">
+      <left>552</left>
+      <top>242</top>
+      <width>816</width>
+      <height>36</height>
+      <font>font12</font>
+      <align>left</align>
+      <textcolor>FFBCD4E6</textcolor>
+    </control>
+    <control type="label" id="303">
+      <left>552</left>
+      <top>286</top>
+      <width>816</width>
+      <height>32</height>
+      <font>font10</font>
+      <align>left</align>
+      <textcolor>FF8CA8BE</textcolor>
+    </control>
+    <control type="button" id="304">
+      <left>700</left>
+      <top>344</top>
+      <width>520</width>
+      <height>54</height>
+      <texturefocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn_focus.png</texturefocus>
+      <texturenofocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn.png</texturenofocus>
+      <label>重新标记片头</label>
+      <align>center</align>
+      <font>font12</font>
+      <textcolor>FFE1EEF8</textcolor>
+      <focusedcolor>FF041C2A</focusedcolor>
+    </control>
+    <control type="button" id="305">
+      <left>700</left>
+      <top>410</top>
+      <width>520</width>
+      <height>54</height>
+      <texturefocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn_focus.png</texturefocus>
+      <texturenofocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn.png</texturenofocus>
+      <label>重新标记片尾</label>
+      <align>center</align>
+      <font>font12</font>
+      <textcolor>FFE1EEF8</textcolor>
+      <focusedcolor>FF041C2A</focusedcolor>
+    </control>
+    <control type="button" id="306">
+      <left>700</left>
+      <top>476</top>
+      <width>520</width>
+      <height>54</height>
+      <texturefocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn_focus.png</texturefocus>
+      <texturenofocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn.png</texturenofocus>
+      <label>清除本季片头</label>
+      <align>center</align>
+      <font>font12</font>
+      <textcolor>FFE1EEF8</textcolor>
+      <focusedcolor>FF041C2A</focusedcolor>
+    </control>
+    <control type="button" id="307">
+      <left>700</left>
+      <top>542</top>
+      <width>520</width>
+      <height>54</height>
+      <texturefocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn_focus.png</texturefocus>
+      <texturenofocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn.png</texturenofocus>
+      <label>清除本季片尾</label>
+      <align>center</align>
+      <font>font12</font>
+      <textcolor>FFE1EEF8</textcolor>
+      <focusedcolor>FF041C2A</focusedcolor>
+    </control>
+    <control type="button" id="308">
+      <left>700</left>
+      <top>608</top>
+      <width>520</width>
+      <height>54</height>
+      <texturefocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn_focus.png</texturefocus>
+      <texturenofocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn.png</texturenofocus>
+      <label>清除本季片头与片尾</label>
+      <align>center</align>
+      <font>font12</font>
+      <textcolor>FFE1EEF8</textcolor>
+      <focusedcolor>FF041C2A</focusedcolor>
+    </control>
+    <control type="button" id="309">
+      <left>700</left>
+      <top>674</top>
+      <width>520</width>
+      <height>54</height>
+      <texturefocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn_focus.png</texturefocus>
+      <texturenofocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn.png</texturenofocus>
+      <label>恢复本剧片头片尾提示</label>
+      <align>center</align>
+      <font>font12</font>
+      <textcolor>FFE1EEF8</textcolor>
+      <focusedcolor>FF041C2A</focusedcolor>
+    </control>
+    <control type="button" id="310">
+      <left>700</left>
+      <top>740</top>
+      <width>520</width>
+      <height>54</height>
+      <texturefocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn_focus.png</texturefocus>
+      <texturenofocus>special://home/addons/service.elecmonitor/resources/media/mk_menu_btn.png</texturenofocus>
+      <label>关闭</label>
+      <align>center</align>
+      <font>font12</font>
+      <textcolor>FFB4C8D8</textcolor>
+      <focusedcolor>FF041C2A</focusedcolor>
+    </control>
+    <control type="image" id="311">
+      <left>300</left>
+      <top>976</top>
+      <width>1320</width>
+      <height>10</height>
+      <texture>special://home/addons/service.elecmonitor/resources/media/mk_bar_bg.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="312">
+      <left>300</left>
+      <top>976</top>
+      <width>1320</width>
+      <height>10</height>
+      <texture>special://home/addons/service.elecmonitor/resources/media/mk_bar_fill.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="313">
+      <left>300</left>
+      <top>990</top>
+      <width>1320</width>
+      <height>32</height>
+      <font>font12</font>
+      <align>center</align>
+      <textcolor>FFE1EEF8</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+    </control>
+  </controls>
+</window>

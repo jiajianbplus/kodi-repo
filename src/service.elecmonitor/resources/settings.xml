@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<settings>
+  <category label="32000">
+    <setting id="port" type="number" label="32001" default="8099"/>
+  </category>
+</settings>

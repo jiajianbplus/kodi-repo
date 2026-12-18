@@ -37,6 +37,7 @@ kodi-repo/
 │     ├─ addon.xml
 │     ├─ service.py
 │     └─ resources/...
+├─ apps/                                # 配套 App（APK 等，不是插件，随 dist 一起发布）
 ├─ build/make_repo.py                   # 打包 + 生成 addons.xml / md5
 ├─ build/new_addon.py                   # 新插件骨架生成
 ├─ build/import_zip.py                  # 现成 zip 导入
@@ -53,6 +54,7 @@ kodi-repo/
 |---|---|---|
 | `repository.jiajianbplus` | 1.2.5 | 仓库插件本身，单源（gh-proxy） |
 | `service.ysp.live` | 1.3.24 | ysp-live 央视频直播网关（依赖 `pvr.iptvsimple` ≥ 20.0.0） |
+| `service.elecmonitor` | 4.4 | 播放信息监控 · 手机副屏（浏览器开 `http://本机IP:8099/` 看播放信息并暂停/拖进度/切集，含 115 网盘入口，配套 APK 见下，致谢小白大佬） |
 | `plugin.video.hongguo` | 1.1.3 | 红果短剧（短剧/漫剧/AI 剧、真果鉴多站源） |
 | `plugin.video.simplelive-arm64` | 0.3.0 | Simple Live 直播 · ARM64（Amlogic/CoreELEC 盒子） |
 | `plugin.video.simplelive-arm32` | 0.3.0 | Simple Live 直播 · ARM32（armv7 老设备） |
@@ -72,7 +74,24 @@ kodi-repo/
 | `repository.juku` | 1.0.1 | 剧库插件源（第三方源，致谢云佬） |
 | `repository.forbxy.ghproxy` | 1.3.0 | forbxy 插件源 GHProxy 版（第三方源，致谢晓佬） |
 
-共计 20 条。最后两个是**别人的仓库源**，上架只是方便统一安装入口，装了它们的用户后续更新走原作者服务器。
+共计 21 条。最后两个是**别人的仓库源**，上架只是方便统一安装入口，装了它们的用户后续更新走原作者服务器。
+
+### 配套 App（不是 Kodi 插件）
+
+`service.elecmonitor` 配套的安卓手机端不在 `addons.xml` 里 —— Kodi 仓库只认带 `addon.xml` 的插件包，APK 塞进去清单会校验失败，装的时候也只会报「不是有效插件」。所以它单独放在仓库的 `apps/` 目录，由 CI 原样拷到 `docs/apps/`，跟着 dist 一起发布：
+
+| 用途 | 地址 |
+|---|---|
+| 播放信息监控 · 手机端 2.8 APK（加速） | `https://gh-proxy.com/https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/apps/elecmonitor-phone-2.8.apk` |
+| 同上 · raw 直链 | `https://raw.githubusercontent.com/jiajianbplus/kodi-repo/dist/apps/elecmonitor-phone-2.8.apk` |
+
+装法：
+
+1. 手机浏览器打开上面的链接下载 APK（70 KB，极小），允许「安装未知应用」后装上；
+2. 插件在 Kodi 里跑起来后，手机和盒子/PC 需在**同一局域网**，用 `http://盒子IP:8099/` 也能直接看（纯网页版，不装 APK 也能用）；
+3. APK 只是把那个网页包成原生壳 + 桌面小组件，用来常驻/加桌面快捷方式。
+
+以后 APK 更新：把新文件丢进 `apps/`（建议命名 `<插件简称>-phone-<版本>.apk`），改本表地址，push 即可 —— `apps/**` 已在 CI 的触发路径里，会自动重新部署。
 
 > **巨库为什么要分三个包**：它每个平台的构建都把自己的 daemon 打进了根级 `bin/`（linux 是 `daemon-linux-amd64`、windows 是 `daemon-windows-amd64.exe`、android 是两个 `.so`），三份版本号也不一致（0.81.12 / 0.81.4 / 0.79.1），合并不了。Kodi 会按 `<platform>` 过滤，所以在 x86_64 机器上只看得到 windows/linux-x64，在 aarch64 盒子上只看得到 android 那条。
 
@@ -85,7 +104,7 @@ kodi-repo/
 1. 设置 → 系统 → 插件 → **允许未知来源**（Kodi 19+ 必须开，否则装不上第三方仓库）；
 2. 把 `repository.jiajianbplus-<版本号>.zip` 下载到本地（盒子可用浏览器下 / `adb push` / U 盘）；版本号以第 7–8 行链接为准（当前 **1.2.5**，仓库插件每次发版都会变，旧版本 zip 会被 CI 清掉）；
 3. Kodi → 插件 → 左上角盒子图标 → **从 zip 文件安装** → 选中该 zip；
-4. 回到 插件 → **从仓库安装** → 即可看到上面那 17 个插件（仓库插件本身除外）。
+4. 回到 插件 → **从仓库安装** → 即可看到上面那 20 个插件（仓库插件本身除外）。
 
 之后每次发版，Kodi 启动时和每天检查一次 `addons.xml`，发现更高 version 提示更新；也可手动 插件 → 左侧「检查更新」。
 

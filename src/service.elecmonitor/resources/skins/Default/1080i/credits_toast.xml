@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="14101">
+  <defaultcontrol always="true">201</defaultcontrol>
+  <coordinates>
+    <system>1</system>
+  </coordinates>
+  <controls>
+    <control type="image" id="200">
+      <left>1342</left>
+      <top>872</top>
+      <width>560</width>
+      <height>192</height>
+      <texture>special://home/addons/service.elecmonitor/resources/media/mk_toast.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="202">
+      <left>1432</left>
+      <top>916</top>
+      <width>320</width>
+      <height>44</height>
+      <font>font32</font>
+      <align>left</align>
+      <textcolor>FFFFFFFF</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <label>片尾快到了</label>
+    </control>
+    <control type="label" id="203">
+      <left>1432</left>
+      <top>961</top>
+      <width>290</width>
+      <height>30</height>
+      <font>font10</font>
+      <align>left</align>
+      <textcolor>FFAAC6DA</textcolor>
+      <label>距结束约 3 分钟</label>
+    </control>
+    <control type="label" id="204">
+      <left>1432</left>
+      <top>994</top>
+      <width>300</width>
+      <height>30</height>
+      <font>font10</font>
+      <align>left</align>
+      <textcolor>FF8CA8BE</textcolor>
+      <label>按【确定】打开标记窗</label>
+    </control>
+    <control type="button" id="201">
+      <left>1750</left>
+      <top>954</top>
+      <width>108</width>
+      <height>48</height>
+      <texturefocus>special://home/addons/service.elecmonitor/resources/media/mk_toast_btn_focus.png</texturefocus>
+      <texturenofocus>special://home/addons/service.elecmonitor/resources/media/mk_toast_btn.png</texturenofocus>
+      <label>确定</label>
+      <align>center</align>
+      <font>font12</font>
+      <textcolor>FF041C2A</textcolor>
+      <focusedcolor>FF041C2A</focusedcolor>
+    </control>
+  </controls>
+</window>

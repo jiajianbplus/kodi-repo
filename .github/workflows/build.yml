@@ -6,6 +6,8 @@ on:
     paths:
       - "src/**"
       - "build/**"
+      - "apps/**"
+      - "README.md"
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
@@ -36,6 +38,18 @@ jobs:
 
       - name: 清理构建缓存文件（不对外发布）
         run: rm -f docs/.build-cache.json
+
+      # 配套的非插件资源（安卓 App 等），原样带到 docs/apps 下一起发布
+      - name: 附带配套 App
+        run: |
+          if [ -d apps ]; then
+            mkdir -p docs/apps
+            cp -a apps/. docs/apps/
+            echo "--- apps ---"
+            ls -la docs/apps
+          else
+            echo "apps/ 不存在，跳过"
+          fi
 
       - name: 构建产物预览
         run: |

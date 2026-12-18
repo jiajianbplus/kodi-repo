@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.elecmonitor" name="播放信息监控插件" version="4.4" provider-name="我是小白">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+
+  <!-- Kodi 启动时自动运行，退出时随之停止 -->
+  <extension point="xbmc.service" library="service.py" start="startup"/>
+
+  <!-- 115 播放路由：起播走 plugin://service.elecmonitor/play，由插件自己给
+       ListItem 设标题。直链直接交给 Player.Open 时 Kodi 只能拿 URL 文件名当
+       片名，115 的 m3u8 文件名是 pickcode，设备端就显示成一串 id（3.35 修）。 -->
+  <extension point="xbmc.python.pluginsource" library="plugin_entry.py">
+    <provides>video audio</provides>
+  </extension>
+
+  <extension point="xbmc.addon.metadata">
+    <summary lang="zh_CN">手机副屏监控 · 播放信息监控（LibreELEC / CoreELEC / Windows）</summary>
+    <summary lang="en_GB">Phone second-screen dashboard with playback info</summary>
+    <description lang="zh_CN">把手机变成这台机器的副屏：显示运行时间、内存、CPU/GPU 占用，并把当前播放内容（电影 / 剧集 / 音乐）的海报、评分、HDR、分辨率、声道和简介同步到手机上，可直接暂停、拖动进度条定位、切集、查看待看列表；新增 115 网盘入口，支持扫码 / Cookie 登录后浏览并播放网盘音频；任意入口起播都会把整条列表交给播放器，右侧完整显示播放列表，支持手动滚动、顺序连播与上一集/下一集，列表只高亮当前播放项。[CR]安装后在 Kodi 的「程序插件」里运行一次即可，之后每次开机自动启动。手机浏览器访问 http://本机IP:8099/ 查看。[CR]同一份安装包兼容 LibreELEC（x86_64）、CoreELEC（ARM）与 Windows 版 Kodi，启动时自动识别平台：能读到真实传感器就显示实测值，读不到（如 ARM 的温度上限、Windows 的功耗/风扇）则回退为估算或「—」，不影响其它功能。致谢小白大佬。</description>
+    <description lang="en_GB">Turns a phone into a second screen: uptime, memory, CPU/GPU usage, plus now-playing poster, rating, HDR, resolution, channels and plot, with play/pause and episode navigation. Open http://HOST-IP:8099/ on the phone.</description>
+    <license>GPL-2.0-only</license>
+    <disclaimer lang="zh_CN">本插件只读取系统指标和 Kodi 播放状态，不修改影片库、不写入系统分区。</disclaimer>
+  </extension>
+</addon>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="14100">
+  <defaultcontrol always="true">101</defaultcontrol>
+  <coordinates>
+    <system>1</system>
+  </coordinates>
+  <controls>
+    <control type="image" id="100">
+      <left>300</left>
+      <top>730</top>
+      <width>1320</width>
+      <height>320</height>
+      <texture>special://home/addons/service.elecmonitor/resources/media/mk_panel.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="102">
+      <left>398</left>
+      <top>780</top>
+      <width>1080</width>
+      <height>48</height>
+      <font>font37</font>
+      <align>left</align>
+      <textcolor>FFFFFFFF</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+    </control>
+    <control type="label" id="103">
+      <left>398</left>
+      <top>836</top>
+      <width>1120</width>
+      <height>36</height>
+      <font>font12</font>
+      <align>left</align>
+      <textcolor>FFBCD4E6</textcolor>
+    </control>
+    <control type="image" id="106">
+      <left>398</left>
+      <top>884</top>
+      <width>1124</width>
+      <height>10</height>
+      <texture>special://home/addons/service.elecmonitor/resources/media/mk_bar_bg.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="107">
+      <left>398</left>
+      <top>884</top>
+      <width>1124</width>
+      <height>10</height>
+      <texture>special://home/addons/service.elecmonitor/resources/media/mk_bar_fill.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="108">
+      <left>398</left>
+      <top>898</top>
+      <width>1124</width>
+      <height>30</height>
+      <font>font10</font>
+      <align>left</align>
+      <textcolor>FFAAC6DA</textcolor>
+    </control>
+    <control type="button" id="101">
+      <left>398</left>
+      <top>944</top>
+      <width>280</width>
+      <height>64</height>
+      <texturefocus>special://home/addons/service.elecmonitor/resources/media/mk_btn1_focus.png</texturefocus>
+      <texturenofocus>special://home/addons/service.elecmonitor/resources/media/mk_btn1.png</texturenofocus>
+      <label>确定</label>
+      <align>center</align>
+      <font>font12</font>
+      <textcolor>FFE1EEF8</textcolor>
+      <focusedcolor>FF041C2A</focusedcolor>
+    </control>
+    <control type="button" id="104">
+      <left>700</left>
+      <top>944</top>
+      <width>202</width>
+      <height>64</height>
+      <texturefocus>special://home/addons/service.elecmonitor/resources/media/mk_btn2_focus.png</texturefocus>
+      <texturenofocus>special://home/addons/service.elecmonitor/resources/media/mk_btn2.png</texturenofocus>
+      <label>不再提示</label>
+      <align>center</align>
+      <font>font12</font>
+      <textcolor>FFE1EEF8</textcolor>
+      <focusedcolor>FF041C2A</focusedcolor>
+    </control>
+    <control type="button" id="105">
+      <left>924</left>
+      <top>944</top>
+      <width>196</width>
+      <height>64</height>
+      <texturefocus>special://home/addons/service.elecmonitor/resources/media/mk_btn3_focus.png</texturefocus>
+      <texturenofocus>special://home/addons/service.elecmonitor/resources/media/mk_btn3.png</texturenofocus>
+      <label>暂不标记</label>
+      <align>center</align>
+      <font>font12</font>
+      <textcolor>FFB4C8D8</textcolor>
+      <focusedcolor>FF041C2A</focusedcolor>
+    </control>
+  </controls>
+</window>
