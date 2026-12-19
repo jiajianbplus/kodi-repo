@@ -53,7 +53,7 @@ kodi-repo/
 | addon id | 版本 | 说明 |
 |---|---|---|
 | `repository.jiajianbplus` | 1.2.5 | 仓库插件本身，单源（gh-proxy） |
-| `service.ysp.live` | 1.3.24 | ysp-live 央视频直播网关（依赖 `pvr.iptvsimple` ≥ 20.0.0） |
+| `service.ysp.live` | 1.3.24 | ysp-live 央视频直播网关（依赖 `pvr.iptvsimple` ≥ 20.0.0）因华视界源使用个人token停更 |
 | `service.elecmonitor` | 4.4 | 播放信息监控 · 手机副屏（浏览器开 `http://本机IP:8099/` 看播放信息并暂停/拖进度/切集，含 115 网盘入口，配套 APK 见下，致谢小白大佬） |
 | `plugin.video.hongguo` | 1.1.3 | 红果短剧（短剧/漫剧/AI 剧、真果鉴多站源） |
 | `plugin.video.simplelive-arm64` | 0.3.0 | Simple Live 直播 · ARM64（Amlogic/CoreELEC 盒子） |
